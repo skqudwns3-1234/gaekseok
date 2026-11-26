@@ -1,0 +1,210 @@
+/*
+ * 객석 공통 스타일 (0-4)
+ * Bootstrap 5.3.3이 뼈대. 여기서는 Bootstrap이 열어 둔 CSS 변수를 덮어쓰고(글꼴·색·모서리),
+ * 시안(Home3·HomeMobile3)의 수치(높이·선 색·바탕)만 더한다. 근거: docs/design-rationale.md 3절
+ */
+
+:root {
+  /* 시안 색 (보라 하나 + 무채색) */
+  --gs-purple: #55489E;
+  --gs-purple-dark: #3B3075;
+  --gs-ink: #111111;
+  --gs-sub: #555555;
+  --gs-line: #D6D6D6;
+  --gs-line-light: #E2E2E2;
+  --gs-bg-soft: #F4F4F4;
+
+  /* Bootstrap 변수 덮어쓰기 */
+  --bs-body-font-family: 'Pretendard', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --bs-body-color: #111111;
+  --bs-link-color: #55489E;
+  --bs-link-color-rgb: 85, 72, 158;
+  --bs-link-hover-color: #3B3075;
+  --bs-link-hover-color-rgb: 59, 48, 117;
+  --bs-border-color: #D6D6D6;
+  --bs-border-radius: 0;
+  --bs-border-radius-sm: 0;
+  --bs-border-radius-lg: 0;
+  --bs-border-radius-xl: 0;
+  --bs-border-radius-xxl: 0;
+  --bs-border-radius-pill: 0;
+}
+
+/* 폭 1200px 가운데 */
+.container.gs-container {
+  max-width: 1200px;
+}
+
+/* ---------- 머리 1줄: 로고 · 검색 · 내 메뉴 ---------- */
+.gs-header {
+  background: #FFFFFF;
+  border-bottom: 1px solid var(--gs-line);
+}
+
+.gs-top {
+  padding-top: 10px;
+  padding-bottom: 10px;
+  column-gap: 32px;
+  row-gap: 10px;
+}
+
+.gs-logo {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--gs-ink);
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.8px;
+  text-decoration: none;
+}
+
+.gs-logo:hover {
+  color: var(--gs-ink);
+}
+
+/* 모바일 검색·메뉴 버튼 (터치 대상 44px) */
+.gs-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  background: transparent;
+  color: var(--gs-ink);
+  font-size: 20px;
+}
+
+.gs-search {
+  width: 100%;
+}
+
+.gs-search-box {
+  flex-wrap: nowrap;
+  border: 1px solid var(--gs-ink);
+  background: #FFFFFF;
+}
+
+/* 테두리를 바깥 상자가 맡으므로 입력칸 자체의 테두리·그림자는 없앰. 대신 상자에 포커스 표시 */
+.gs-search-box .form-control {
+  height: 44px;
+  border: 0;
+  font-size: 15px;
+}
+
+.gs-search-box .form-control:focus {
+  box-shadow: none;
+}
+
+.gs-search-box:focus-within {
+  outline: 2px solid var(--gs-purple);
+  outline-offset: 2px;
+}
+
+.gs-search-btn {
+  width: 48px;
+  height: 44px;
+  border: 0;
+  color: var(--gs-ink);
+}
+
+/* 내 메뉴: 모바일에서는 펼친 목록, 큰 화면에서는 오른쪽 작은 회색 글자 */
+.gs-util {
+  width: 100%;
+}
+
+.gs-util-link {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--gs-sub);
+  font-size: 15px;
+  text-decoration: none;
+}
+
+.gs-util-link:hover {
+  color: var(--gs-ink);
+  text-decoration: underline;
+}
+
+/* ---------- 머리 2줄: 주 메뉴 ---------- */
+.gs-gnb {
+  border-top: 1px solid var(--gs-line-light);
+}
+
+.gs-gnb .nav-item {
+  flex: 1 1 0;
+}
+
+.gs-gnb .nav-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  padding: 0 8px;
+  color: var(--gs-ink);
+  font-size: 15px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.gs-gnb .nav-link:hover {
+  color: var(--gs-purple);
+}
+
+.gs-gnb .nav-link.active {
+  color: var(--gs-purple);
+  font-weight: 700;
+}
+
+/* ---------- 큰 화면 (Bootstrap lg = 992px 이상) ---------- */
+@media (min-width: 992px) {
+  .gs-search {
+    flex: 1 1 360px;
+    width: auto;
+    max-width: 520px;
+    margin: 0 auto;
+  }
+
+  .gs-util {
+    width: auto;
+    align-items: center;
+  }
+
+  .gs-util-link {
+    display: inline-flex;
+    padding: 0 10px;
+    font-size: 13px;
+  }
+
+  .gs-gnb .nav-item {
+    flex: 0 0 auto;
+  }
+
+  .gs-gnb .nav-link {
+    min-height: 52px;
+    padding: 0 28px;
+    font-size: 16px;
+  }
+}
+
+/* ---------- 바닥: 출처 ---------- */
+.gs-footer {
+  padding: 20px 0;
+  background: var(--gs-bg-soft);
+  border-top: 1px solid var(--gs-line);
+  color: var(--gs-sub);
+  font-size: 13px;
+}
+
+.gs-footer a {
+  color: var(--gs-sub);
+}
+
+.gs-footer a:hover {
+  color: var(--gs-ink);
+}

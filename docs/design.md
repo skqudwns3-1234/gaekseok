@@ -1,6 +1,6 @@
 # 객석 설계 문서
 
-> 버전 0.4 (**A. 데이터베이스 확정**, P035 · 0.4 연결 주소 시간 제한 P075) · requirements v1.1을 이어받는다 · AI 초안 → 사용자 검토 → 확정
+> 버전 0.5 (**A. 데이터베이스 확정**, P035 · 0.4 연결 주소 시간 제한 P075 · 0.5 공통 조각·인코딩 필터 P082) · requirements v1.1을 이어받는다 · AI 초안 → 사용자 검토 → 확정
 > A절의 결정 근거(KOBIS 실측 K1~K28, 결정 D1~D16)는 `docs/db-design-review.md`. B절(백엔드)·C절(화면)은 아직 빈 틀
 > 외부 Open API의 요청·응답과 서블릿 주소 목록은 `docs/api-spec.md`에 따로 둔다. 이 문서는 안쪽 구조를 다룬다.
 
@@ -254,11 +254,11 @@ erDiagram
 6. 실패하면 — 저장해 둔 데이터로 화면, 사용자 안내
 
 ## 9. 공통 처리
-- 인코딩: 필터로 요청·응답 UTF-8
+- 인코딩: 필터로 요청·응답 UTF-8 — `filter/EncodingFilter` `@WebFilter("/*")`, `setCharacterEncoding`만 하고 응답 형식(contentType)은 건드리지 않음 (CSS·JS가 HTML로 나가지 않게). 서버 설정(Tomcat `conf/web.xml`)을 막아도 POST 한글이 지켜지는 것을 확인 (0-4, P083–P084)
 - 입력 검사: Servlet에서, 실패하면 폼으로 돌아가 값 유지 + 안내
 - 오류 화면: `web.xml` error-page (404·500), 화면에 스택 트레이스 안 보이기
 - 로그: [무엇을 남기고 무엇은 남기지 않나 — 인증키·비밀번호 금지]
-- [로그인: 세션 — 하게 되면]
+- 로그인: 세션 속성 이름 **`loginMember`** (P082). navbar가 이 값이 있느냐로 메뉴를 두 갈래로 보여 줌. 넣는 값의 형태는 4단계 회원에서 정함
 
 ---
 
@@ -278,7 +278,16 @@ erDiagram
 | JSP | request로 받는 값 | 폼·파라미터 | JSTL 사용 | Bootstrap 컴포넌트 |
 |---|---|---|---|---|
 
-- 공통 조각: `header.jsp`, `footer.jsp` (`<jsp:include>` / `<%@ include %>`)
+- **공통 조각 (0-4, P081–P082)** — `WEB-INF/views/common/`, `<jsp:include>` + `<jsp:param>`으로 끼움. 조각마다 `pageEncoding="UTF-8"` 필수(빠지면 그 조각의 한글만 깨짐, Z4)
+
+| 조각 | 받는 값 (`jsp:param`) | 하는 일 | Bootstrap·스타일 |
+|---|---|---|---|
+| `header.jsp` | `title` (없으면 "객석") | `<!DOCTYPE>`·`<html lang="ko">`·`<head>`(CSS 4개)·`<body>` 열기. 탭 제목 "{title} — 객석" | Bootstrap 5.3.3 CSS, Bootstrap Icons 1.11.3, Pretendard v1.3.9 dynamic-subset, `assets/css/gaekseok.css` |
+| `navbar.jsp` | `menu` (`boxoffice`·`movies`·`compare`·`stats`), 검색어 `q`는 주소에서 | 1줄: 글자 로고·검색창(GET `/movies?q=`)·내 메뉴(`sessionScope.loginMember`로 로그인/회원가입 ↔ 내 영화·로그아웃). 2줄: 주 메뉴 4개, 현재 메뉴 보라 굵게 + `aria-current` | `collapse d-lg-flex`(모바일은 돋보기·햄버거 버튼으로 펼침), `input-group`, `dropdown`, `nav` |
+| `footer.jsp` | 없음 | 출처 문구 + KOBIS 링크(FR-19) + 과제 안내 한 줄, Bootstrap JS, `</body></html>` 닫기 | `mt-auto`(본문이 짧아도 바닥에), bootstrap.bundle 5.3.3 |
+
+- 디자인 규칙은 `assets/css/gaekseok.css` 한 파일 — Bootstrap CSS 변수(글꼴·글자색·링크색·선 색·모서리 0)를 덮어쓰고, 시안 Home3·HomeMobile3의 높이·선·바탕 수치만 더함. 폭 1200px, 큰 화면 기준 992px(lg)
+- 메뉴 주소는 `spec/00_overview` 임시 주소 — api-spec B절에서 확정
 - 상태 화면: 데이터 없음 · 검색 결과 없음 · 외부 API 실패
 
 ---
@@ -340,6 +349,7 @@ erDiagram
 ## 15. 설계 검토 및 변경 기록
 | 버전 | 날짜 | 무엇을·왜 | P번호 |
 |---|---|---|---|
+| 0.5 | 2026-11-26 | 9절 인코딩 필터 방식·세션 이름 `loginMember`, 11절 공통 조각 표(header·navbar·footer)와 디자인 규칙 파일 — 0-4 구현 결과를 반영. A절 표는 그대로 | P081–P084 |
 | 0.4 | 2026-11-26 | 6절 연결 주소에 `connectTimeout=5000` 추가 — MySQL이 응답하지 않을 때 화면이 끝없이 기다리지 않게 (0-3 DBUtil H4, 체크리스트 2.11). 표 정의는 그대로 | P074–P075 |
 | 0.3 | 2026-11-23 | **A. 데이터베이스(4~6절) 확정** — 0.2 내용 그대로. 남은 DQ2(상영 종료 기준)는 데이터 수집 뒤, DQ3(DTO 타입)은 B절에서 정함 | P035 |
 | 0.2 | 2026-11-23 | A. 데이터베이스 초안 — ERD, 표 9개 정의, 스키마 규칙. KOBIS 실측 점검(`db-design-review.md`)을 거쳐 D1~D16을 AI 추천대로 결정. 수업 밖 개념 5개는 DQ1 — 쓰기로 결정(P034) | P029–P034 |
