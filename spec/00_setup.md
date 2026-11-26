@@ -54,7 +54,7 @@ DB 표 9개가 만들어지고, Maven 웹 프로젝트가 Tomcat 11에서 돌며
 |---|---|---|---|---|
 | 0-1 ✅ | DB | `db/001_init.sql` 표 9개 + `db/test/001_check.sql` 확인 스크립트 | 001 실행·두 번 실행 시 멈춤·확인 스크립트 결과가 기대와 같음 → **완료** (DT-01~17, `db/test/001_check_result.txt`) | P042–P046 |
 | 0-2 ✅ | Maven 틀 | `pom.xml`(jakarta servlet·jsp·jstl, mysql-connector-j 9.3.0, org.json 20250517, jBCrypt), 폴더, `.gitignore`, `db.properties.example`, 임시 `index.jsp`, `git init` | Eclipse에서 Tomcat 11로 실행 → **완료** (`/gaekseok/` 한글·Tomcat/11.0.25, X7 한글 깨짐 일으켜 확인, X8 비밀 값 확인, E03 Eclipse 새로고침 설정) | P068–P071 |
-| 0-3 | util | `DBUtil` + `db.properties` | 연결해 `SELECT 1`·한글 한 줄 | |
+| 0-3 ✅ | util | `DBUtil` + `db.properties` + 확인 클래스 `DBUtilCheck`(남김) | 연결해 `SELECT 1`·한글 한 줄 → **완료** (UT-01~10 통과, Y4 5초 제한 실측 5,227ms, 사용자 Eclipse 실행 "모두 통과" P077) | P073–P077 |
 | 0-4 | filter·JSP | 인코딩 필터 + 공통 header·navbar·footer(출처) | 한글 폼 전송이 안 깨짐 | |
 | 0-5 | Servlet·JSP | "DB 한 줄 → Servlet → JSP" | 브라우저에서 보임 | |
 | 0-6 | 전체 점검 | 체크리스트로 0단계 코드 전체 훑기 | 예외 표 전부 | |
@@ -69,3 +69,4 @@ DB 표 9개가 만들어지고, Maven 웹 프로젝트가 Tomcat 11에서 돌며
 | 2026-11-24 | 0-1 완료: 001 실행(표 9개)·두 번 실행 시 1007로 멈춤·확인 스크립트 기대와 모두 일치. 서버가 막아야 할 것 5가지는 `exception-checklist.md` 4절로 | P044–P046 |
 | 2026-11-26 | 0-2 요청: S0-1 `com.boxoffice`·프로젝트 `gaekseok`, S0-2 로컬 Git, MyDiary 버전 + org.json, web.xml 없음, 임시 index.jsp. 계획(예외 X1~X10) 승인 → 적용. 비밀 값 확인: 제외 규칙 4개 동작, 올라갈 파일 37개에 키 파일·키 값·비밀번호 줄 없음 | P068–P069 |
 | 2026-11-26 | 0-2 완료: 사용자 Import·실행 확인, X7(인코딩 선언 지우기 → 깨짐 → 되돌림) 확인, E03(Eclipse가 바깥 변경을 모름 → 자동 새로고침 설정). 0-4 참고: Tomcat 11 `conf/web.xml`이 요청·응답을 이미 UTF-8로 둠 | P070–P071 |
+| 2026-11-26 | 0-3 요청: 처음 한 번 읽기·SQLException + 원인 머리말·UTF-8 + trim·connectTimeout 5초·확인 클래스·비밀번호는 사용자. 승인 때 Y4는 응답 없는 주소로, DBUtilCheck 남김. 적용 중 BOM 떼기 추가(Y13). design.md 0.4, test-cases 0.3(UT-01~10) | P074–P076 |

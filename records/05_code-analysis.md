@@ -13,6 +13,8 @@
 | DB 테스트 | `db/test/run_001_check.cmd` | 위 스크립트를 `--force`로 끝까지 실행하고 결과를 `001_check_result.txt`에 저장 | `-e "source"`로는 `--force`가 안 먹어서 첫 오류에서 멈췄음(E01) → 파일을 표준 입력으로 넣으려고 `.cmd`로 | P046 |
 | 빌드 | `pom.xml` | 라이브러리 목록과 빌드 방법. m2e가 읽어 라이브러리를 받고 `war`를 보고 웹 프로젝트로 설정 | Servlet·JSP API는 Tomcat에 있어 `provided`(컴파일 때만), JSTL·MySQL 드라이버·org.json·jBCrypt는 Tomcat에 없어 `WEB-INF/lib`에 함께 배포 | P068–P069 |
 | 확인용 | `src/main/webapp/index.jsp` (임시) | `<c:out>`으로 한글·Tomcat 버전·주소 앞부분 표시 | 한 줄로 Tomcat 11·JSTL·한글 응답을 함께 확인. 0-5에서 Servlet → `WEB-INF/views`로 바꾼다 | P068–P070 |
+| util | `com.boxoffice.util.DBUtil` | `db.properties`를 처음 한 번 읽어 기억하고, `getConnection()`이 부를 때마다 `DriverManager`로 새 연결을 줌. 실패는 `SQLException` + 머리말 `[DB 설정 파일 없음]`·`[DB 설정 값 없음]`·`[DB 드라이버 없음]`·`[DB 로그인 실패]`(1045)·`[DB 없음]`(1049)·`[DB 연결 불가]`(SQLState 08)·`[DB 오류]` | DAO는 연결 정보가 어디서 오는지 몰라도 되고 닫기만 책임짐. 수업 DreamTour처럼 `null`을 돌려주면 DAO에서 NPE로 원인이 가려져서 예외로 던짐. **static 블록에서 예외를 던지지 않고 원인 문장만 기억** — 던지면 첫 번째는 `ExceptionInInitializerError`, 그다음부터는 원인 없는 `NoClassDefFoundError`가 나서 왜 실패했는지 알 수 없음 | P074–P076 |
+| 확인용 | `src/test/java/.../DBUtilCheck` | `main`으로 연결·한글·표 9개·날짜·문자셋을 읽기만 해서 확인 | 0-5 Servlet 전에 util 층만 따로 검증. `src/test`라서 war에 안 들어감. `001_check.sql`처럼 남겨 두고 언제든 다시 돌림 | P075–P076 |
 | 설정 | `src/main/resources/db.properties.example` | DB 주소(3306·boxoffice·UTF-8·Asia/Seoul)·사용자 예시, 비밀번호 칸은 비움 | 진짜 파일(`db.properties`)은 Git에서 빼고 예시만 올려, 다른 PC에서도 복사해 값만 채우면 되게 | P068–P069 |
 
 ## 3. 외부 API → JSON 파싱 → DB 저장 흐름
@@ -28,7 +30,7 @@
 ## 5. 새로 배운 개념 (수업에서 안 배운 것)
 | 개념 | 어디에 쓰였나 | 왜 필요했나 | 배운 것만으로 하는 대안 | P번호 |
 |---|---|---|---|---|
-| `java.util.Properties`로 설정 파일 읽기 | DB 연결(`DBUtil`), KOBIS 키 (예정) | 키·비밀번호를 코드와 Git에서 빼기 위해 | 수업처럼 코드에 직접 적기 | P008 |
+| `java.util.Properties`로 설정 파일 읽기 | DB 연결(`DBUtil`, 0-3 적용), KOBIS 키 (예정) | 키·비밀번호를 코드와 Git에서 빼기 위해. 0-3에서 알게 된 점: ① `src/main/resources` → 배포 때 `WEB-INF/classes` = **클래스패스**라서 `getClassLoader().getResourceAsStream("db.properties")`로 읽음 ② 기본 `load(InputStream)`은 ISO-8859-1 → UTF-8로 읽어야 한글이 안 깨짐 ③ 값 끝 공백을 지우지 않음 → `trim()` ④ 파일 맨 앞 BOM이 첫 키 이름에 붙음 → 떼어 냄 | 수업처럼 코드에 직접 적기 | P008, P075 |
 | Chart.js (CDN) | 영화 상세 흥행 추이, 개봉 N일차 비교, 취향 리포트 (예정) | 차별점인 "관객 곡선 겹쳐 보기"를 표만으로는 전달하기 어려워서 | 표만 보여 주기 | P018 |
 | JSP를 `WEB-INF/views`에 두기 | 모든 화면 (예정) | JSP를 주소로 직접 못 열게 해서 Servlet → JSP 흐름을 지키기 위해 | 수업처럼 `webapp` 바로 아래 | P008 |
 | 트랜잭션 (`setAutoCommit(false)` · `commit` · `rollback`) | 하루치 10줄 저장, 영화 상세 저장, 관람 기록 + 찜 자동 해제 (예정, DQ1 결정 P034) | 여러 줄·여러 표를 바꿀 때 일부만 저장되는 것을 막기 위해 (BR-05·13) | 실패하면 그 날짜 줄을 직접 DELETE — 도중에 서버가 꺼지면 반쪽 데이터가 남음 | P032 |

@@ -1,6 +1,6 @@
 # 객석 설계 문서
 
-> 버전 0.3 (**A. 데이터베이스 확정**, P035) · requirements v1.1을 이어받는다 · AI 초안 → 사용자 검토 → 확정
+> 버전 0.4 (**A. 데이터베이스 확정**, P035 · 0.4 연결 주소 시간 제한 P075) · requirements v1.1을 이어받는다 · AI 초안 → 사용자 검토 → 확정
 > A절의 결정 근거(KOBIS 실측 K1~K28, 결정 D1~D16)는 `docs/db-design-review.md`. B절(백엔드)·C절(화면)은 아직 빈 틀
 > 외부 Open API의 요청·응답과 서블릿 주소 목록은 `docs/api-spec.md`에 따로 둔다. 이 문서는 안쪽 구조를 다룬다.
 
@@ -235,7 +235,7 @@ erDiagram
 - 표를 지우거나 데이터를 지우는 스크립트는 따로 두고, 실행하기 전에 사용자에게 확인 (CLAUDE.md)
 - 관리자 지정: 화면에서 가입한 뒤 `UPDATE members SET role = 'ADMIN' WHERE login_id = ?`를 직접 실행 (비밀번호 해시를 SQL에 적지 않기 위해)
 - DB 이름 `boxoffice`, 계정은 수업처럼 root (D8). 비밀번호는 `db.properties`(Git 제외)
-- 연결 주소: `jdbc:mysql://localhost:3306/boxoffice?characterEncoding=UTF-8&connectionTimeZone=Asia/Seoul` — 시간대를 맞추지 않으면 DATE가 하루 밀릴 수 있음 (`serverTimezone`은 같은 뜻의 옛 이름)
+- 연결 주소: `jdbc:mysql://localhost:3306/boxoffice?characterEncoding=UTF-8&connectionTimeZone=Asia/Seoul&connectTimeout=5000` — 시간대를 맞추지 않으면 DATE가 하루 밀릴 수 있음 (`serverTimezone`은 같은 뜻의 옛 이름). `connectTimeout`은 연결을 5초까지만 기다림 (0.4, P075)
 
 ---
 
@@ -340,6 +340,7 @@ erDiagram
 ## 15. 설계 검토 및 변경 기록
 | 버전 | 날짜 | 무엇을·왜 | P번호 |
 |---|---|---|---|
+| 0.4 | 2026-11-26 | 6절 연결 주소에 `connectTimeout=5000` 추가 — MySQL이 응답하지 않을 때 화면이 끝없이 기다리지 않게 (0-3 DBUtil H4, 체크리스트 2.11). 표 정의는 그대로 | P074–P075 |
 | 0.3 | 2026-11-23 | **A. 데이터베이스(4~6절) 확정** — 0.2 내용 그대로. 남은 DQ2(상영 종료 기준)는 데이터 수집 뒤, DQ3(DTO 타입)은 B절에서 정함 | P035 |
 | 0.2 | 2026-11-23 | A. 데이터베이스 초안 — ERD, 표 9개 정의, 스키마 규칙. KOBIS 실측 점검(`db-design-review.md`)을 거쳐 D1~D16을 AI 추천대로 결정. 수업 밖 개념 5개는 DQ1 — 쓰기로 결정(P034) | P029–P034 |
 | 0.1 | 2026-11-23 | 빈 틀 + 1절 기술 구성 | P008 |
