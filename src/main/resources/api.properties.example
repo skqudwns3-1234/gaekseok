@@ -1,0 +1,4 @@
+# KOBIS(영화진흥위원회) Open API 설정 — 예시 파일
+# 사용법: 이 파일을 같은 폴더에 api.properties 로 복사한 뒤, 아래 값을 본인 키로 바꾼다.
+# api.properties 는 .gitignore 에 들어 있어 Git에 올라가지 않는다. 키를 채팅·문서·코드에 적지 않는다.
+kobis.key=여기에_발급받은_키
