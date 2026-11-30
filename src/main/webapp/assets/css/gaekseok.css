@@ -30,6 +30,13 @@
   --bs-border-radius-pill: 0;
 }
 
+/* 한글은 단어(띄어쓰기) 단위로 줄을 바꾼다 — "주세/요." 대신 "주세요."가 통째로 (0-6, 체크리스트 2.5).
+   칸보다 긴 영어·주소는 칸 안에서 끊어 가로 스크롤을 막는다 */
+body {
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
 /* 폭 1200px 가운데 */
 .container.gs-container {
   max-width: 1200px;
@@ -59,8 +66,11 @@
   text-decoration: none;
 }
 
-.gs-logo:hover {
-  color: var(--gs-ink);
+/* hover는 마우스가 있는 기기에서만 — 터치 기기에서 누른 뒤 색이 남지 않게 (0-6, 체크리스트 2.5) */
+@media (hover: hover) {
+  .gs-logo:hover {
+    color: var(--gs-ink);
+  }
 }
 
 /* 모바일 검색·메뉴 버튼 (터치 대상 44px) */
@@ -126,9 +136,11 @@
   text-decoration: none;
 }
 
-.gs-util-link:hover {
-  color: var(--gs-ink);
-  text-decoration: underline;
+@media (hover: hover) {
+  .gs-util-link:hover {
+    color: var(--gs-ink);
+    text-decoration: underline;
+  }
 }
 
 /* ---------- 머리 2줄: 주 메뉴 ---------- */
@@ -152,8 +164,10 @@
   white-space: nowrap;
 }
 
-.gs-gnb .nav-link:hover {
-  color: var(--gs-purple);
+@media (hover: hover) {
+  .gs-gnb .nav-link:hover {
+    color: var(--gs-purple);
+  }
 }
 
 .gs-gnb .nav-link.active {
@@ -203,8 +217,38 @@
 
 .gs-footer a {
   color: var(--gs-sub);
+  /* 누르는 범위만 44px 이상으로 (0-6 R2). 글자 링크(inline)의 위아래 padding은 줄 배치를 바꾸지 않는다 */
+  padding-block: 15px;
 }
 
-.gs-footer a:hover {
-  color: var(--gs-ink);
+/* 주 버튼 — 보라, 모서리 0, 높이 44px (0-6 오류 화면 "홈으로"에서 처음 씀) */
+.gs-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 20px;
+  background: var(--gs-purple);
+  color: #FFFFFF;
+  font-weight: 700;
+  text-decoration: none;
+  border-radius: 0;
+}
+
+/* 마우스가 있는 기기에서만 — 터치 기기에서 눌린 색이 남지 않게 (체크리스트 2.5) */
+@media (hover: hover) {
+  .gs-btn-primary:hover {
+    background: var(--gs-purple-dark);
+    color: #FFFFFF;
+  }
+}
+
+.gs-btn-primary:focus-visible {
+  outline: 2px solid var(--gs-ink);
+  outline-offset: 2px;
+}
+
+@media (hover: hover) {
+  .gs-footer a:hover {
+    color: var(--gs-ink);
+  }
 }

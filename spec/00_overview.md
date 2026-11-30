@@ -6,7 +6,7 @@
 ## 만드는 순서
 | 순서 | 파일 | 기능 (FR) | DB | DAO·API | Servlet | JSP | 일정 (PRD 13절) | 상태 |
 |---|---|---|---|---|---|---|---|---|
-| 0 | `00_setup` | 프로젝트 틀: **DB 스키마(001)**, Maven 프로젝트, DBUtil 연결, 인코딩 필터, 공통 레이아웃·출처 푸터(FR-19), **"DB 한 줄 → Servlet → JSP"** | 9개 표 전부 | DBUtil | 연결 확인용 1개 | 공통 header·navbar·footer | 11/26 | **진행 중** — 0-1 DB 스키마 (P046)·0-2 Maven 틀 (P071) 완료, 다음 0-3 DBUtil |
+| 0 | `00_setup` | 프로젝트 틀: **DB 스키마(001)**, Maven 프로젝트, DBUtil 연결, 인코딩 필터, 공통 레이아웃·출처 푸터(FR-19), **"DB 한 줄 → Servlet → JSP"** | 9개 표 전부 | DBUtil | 연결 확인용 1개 | 공통 header·navbar·footer | 11/26 | **완료** (P096) — 0-1 DB 스키마 (P046)·0-2 Maven 틀 (P071)·0-3 DBUtil (P077)·0-4 필터·공통 레이아웃 (P085)·0-5 DB 한 줄 → JSP (P092)·0-6 전체 점검·오류 화면 (P096). 다음: api-spec B절·design B·C절 → 01 수집 |
 | 1 | `01_collect` | FR-01 기간 수집 · FR-02 없는 날짜 자동 보충 · FR-03 영화 상세 수집 | movies(+자식 3), daily_box_offices, collect_logs | KobisClient, 파싱, MovieDao·BoxOfficeDao·CollectLogDao | `/admin/collect` | 수집 화면 | 11/27 | |
 | 2 | `02_boxoffice` | FR-04 날짜별 박스오피스 · FR-05 홈 · (FR-17 NEW·역주행 배지) | daily_box_offices, movies | BoxOfficeDao | `/`, `/boxoffice` | 홈, 박스오피스 | 11/28 | |
 | 3 | `03_movies` | FR-06 영화 찾기 · FR-07 영화 상세 + 흥행 추이 | movies(+자식 3), daily_box_offices | MovieDao | `/movies`, `/movies/detail` | 영화 찾기, 상세 | 11/28 | |
