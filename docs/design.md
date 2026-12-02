@@ -1,6 +1,6 @@
 # 객석 설계 문서
 
-> 버전 0.18 (**A. 데이터베이스 확정**, P035 · 0.4 연결 주소 시간 제한 P075 · 0.5 공통 조각·인코딩 필터 P082 · 0.6 첫 주소 P090 · 0.7 오류 화면 P096) · requirements v1.1을 이어받는다 · AI 초안 → 사용자 검토 → 확정
+> 버전 0.19 (**A. 데이터베이스 확정**, P035 · 0.4 연결 주소 시간 제한 P075 · 0.5 공통 조각·인코딩 필터 P082 · 0.6 첫 주소 P090 · 0.7 오류 화면 P096) · requirements v1.1을 이어받는다 · AI 초안 → 사용자 검토 → 확정
 > A절의 결정 근거(KOBIS 실측 K1~K28, 결정 D1~D16)는 `docs/db-design-review.md`. B절(백엔드)·C절(화면)은 아직 빈 틀
 > 외부 Open API의 요청·응답과 서블릿 주소 목록은 `docs/api-spec.md`에 따로 둔다. 이 문서는 안쪽 구조를 다룬다.
 
@@ -270,6 +270,7 @@ erDiagram
 | dao | `WatchRecordDao` · `WishDao` | 관람 기록·찜. 한 건은 늘 회원 조건과 함께 | `findMine` · `existsSameDay` · `fillMine` … | WatchService, WishService |
 | service | `WatchService` | 입력 검사, 저장(찜 지우기와 한 트랜잭션), 관람 시점 | `check` · `add` · `update` · `list` · `mine` | Watch·MovieDetail 서블릿 |
 | service | `WishService` | 켜기·끄기·목록 | `add` · `remove` · `list` | WishServlet |
+| service | `EndingRule` | 종료 임박 판단(BR-08) — DB 없이 계산만 | `apply` · `basisText` · `staleText` · `URGENT` | WishService |
 | controller | `WatchListServlet` · `WatchEditServlet` · `WatchDeleteServlet` · `WishServlet` · `MyMovieServlet` | 화면 / 처리 뒤 redirect | `doGet` · `doPost` | `/my/…` |
 | controller | `MyPage` | 회원 번호·번호 다듬기·한 번 안내(되돌릴 찜 포함)·보던 쪽을 서블릿들이 같이 씀 | `memberId` · `id` · `flash` · `listUrl` | 위 서블릿들 |
 
@@ -409,7 +410,7 @@ GET /boxoffice?date=2026-05-02
 | 번호 | 질문 | 선택지 | AI 추천과 이유 | 결정 (P번호) |
 |---|---|---|---|---|
 | DQ1 | **수업 실습 코드에 없던 것**을 써도 되나 — ① 트랜잭션(`setAutoCommit(false)`·`commit`·`rollback`) ② FK·`ON DELETE` ③ 복합 PK ④ CHECK ⑤ `INSERT … ON DUPLICATE KEY UPDATE`(영화 기본 줄 "없으면 넣기") | 쓴다 / 수업 범위만 (① 실패하면 그 날짜 줄을 직접 DELETE ② 연결은 서비스 코드에서만 확인 ③ 번호 id + UNIQUE ④ 서버 검사만 ⑤ SELECT로 확인 뒤 INSERT) | **쓴다** — ①이 없으면 10줄 중 일부만 저장되거나 기록은 실패했는데 찜만 지워질 수 있음(BR-05·13). ②~④는 코드 실수를 DB가 마지막에 막아 줌. ⑤는 자동 보충과 관리자 수집이 같은 새 영화를 동시에 넣을 때 날짜 전체가 실패하는 것을 막음 | **쓴다** (P033–P034). 핵심 정리는 `records/05_code-analysis.md` 5.1 |
-| DQ2 | 상영 종료 임박 기준 (BR-08, PRD Q8) | requirements BR-08 후보 ⓐⓑⓒ | 데이터를 수집한 뒤 실제 스크린 수 변화를 보고 정함 | |
+| DQ2 | 상영 종료 임박 기준 (BR-08, PRD Q8) | requirements BR-08 후보 ⓐⓑⓒ | 저장된 334일로 재서 정함 — 같은 요일 50%↓ 또는 10위 밖 14일 안 (requirements BR-08) | **결정 (P143–P144)** |
 | DQ3 | DTO의 날짜·평점 Java 타입 | `java.sql.Date`(MyDiary와 같음) / `LocalDate` · 평점 `double` | B절(클래스 설계) 때 | 날짜는 **`LocalDate`** (P104, C3). 평점은 05에서 |
 
 ## 14. 요구사항 → 설계 추적
@@ -419,7 +420,7 @@ GET /boxoffice?date=2026-05-02
 | FR-02 자동 보충 | daily_box_offices, movies, collect_logs | HomeServlet·BoxOfficeServlet | BoxOfficeService → CollectService.fillDay · RetryGuard | `home.jsp`·`boxoffice.jsp` |
 | FR-03 영화 상세 수집 | movies, movie_genres·nations·directors | — | CollectService · MovieDao.updateDetail | — |
 | FR-04 날짜별 박스오피스 | daily_box_offices + movies | BoxOfficeServlet | BoxOfficeService · ReleaseDay · BoxOfficeDao | `boxoffice.jsp`, `rank-table`·`rank-changes` |
-| FR-05 홈 | daily_box_offices, movies, movie_genres·directors, (wishes는 07) | HomeServlet | BoxOfficeService · BoxOfficeDao · MovieDao | `home.jsp` |
+| FR-05 홈 | daily_box_offices, movies, movie_genres·directors, wishes(07) | HomeServlet | BoxOfficeService · BoxOfficeDao · MovieDao | `home.jsp` |
 | FR-06 영화 찾기 | movies, movie_genres·nations, daily_box_offices(누적·최고 순위) | MovieListServlet | MovieService · MovieDao.count/search | `movies.jsp` |
 | FR-07 영화 상세 | movies(+자식 3), daily_box_offices | MovieDetailServlet | MovieService · MovieDao.findByCode · BoxOfficeDao.findByMovie | `movie-detail.jsp`, `trend.js` |
 | FR-08 N일차 비교 | daily_box_offices, movies | CompareServlet | CompareService · ReleaseDay | `compare.jsp`, `compare.js` |
@@ -427,7 +428,7 @@ GET /boxoffice?date=2026-05-02
 | FR-10·11 회원 | members | JoinServlet·LoginServlet·LogoutServlet, LoginFilter | MemberService · MemberDao | `member/join.jsp`·`member/login.jsp`, `navbar.jsp` |
 | FR-12·18 관람 기록 | watch_records, movies, daily_box_offices, wishes(자동 해제), members(잠금) | WatchListServlet·WatchEditServlet·WatchDeleteServlet | WatchService · WatchRecordDao | `my/watched.jsp`·`watch-edit.jsp`·`watch-delete.jsp` |
 | FR-13 찜 | wishes, movies, members(잠금) | WishServlet·MyMovieServlet, MovieDetailServlet | WishService · WishDao | `my/wish.jsp`, `movie-detail.jsp` |
-| FR-14 종료 임박 | wishes, daily_box_offices | | | |
+| FR-14 종료 임박 | wishes, daily_box_offices | HomeServlet·WishServlet | WishService · EndingRule · WishDao.findAll | `home.jsp` 카드, `my/wish.jsp` 배지 |
 | FR-15 취향 리포트 | watch_records, movie_genres·nations·directors, daily_box_offices | | | |
 | FR-16 통계 (선택) | daily_box_offices, movie_genres | | | |
 | FR-17 NEW·역주행 | daily_box_offices, movies | HomeServlet·BoxOfficeServlet | BoxOfficeService.isComeback | `rank-table.jsp` |
@@ -435,6 +436,7 @@ GET /boxoffice?date=2026-05-02
 ## 15. 설계 검토 및 변경 기록
 | 버전 | 날짜 | 무엇을·왜 | P번호 |
 |---|---|---|---|
+| 0.19 | 2026-12-02 | DQ2 결정, 7·14절 07 상영 종료 임박 | P144 |
 | 0.18 | 2026-12-02 | 7절 `MyPage` — 05 전체 점검 X1·X2 | P139 |
 | 0.17 | 2026-12-01 | 7·9·10·11·14절 05 관람 기록·보고 싶은 영화 | P137 |
 | 0.16 | 2026-12-01 | 7·9절 04 전체 점검 (NoStoreFilter, need 표시, 오류 문구) | P135 |

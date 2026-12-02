@@ -1,0 +1,368 @@
+
+
+
+
+
+
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>홈 — 객석</title>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css">
+
+<link rel="stylesheet" href="gaekseok.css">
+<link rel="stylesheet" href="07_new.css">
+</head>
+<body class="d-flex flex-column min-vh-100">
+
+
+
+
+
+<header class="gs-header">
+  <div class="container gs-container gs-top d-flex flex-wrap align-items-center">
+    <a class="gs-logo" href="/gaekseok/">객석</a>
+
+    
+    <div class="d-flex d-lg-none ms-auto">
+      <button type="button" class="gs-icon-btn" data-bs-toggle="collapse" data-bs-target="#gsSearch"
+              aria-controls="gsSearch" aria-expanded="false" aria-label="영화 검색 열기">
+        <i class="bi bi-search" aria-hidden="true"></i>
+      </button>
+      <button type="button" class="gs-icon-btn" data-bs-toggle="collapse" data-bs-target="#gsMy"
+              aria-controls="gsMy" aria-expanded="false" aria-label="내 메뉴 열기">
+        <i class="bi bi-list" aria-hidden="true"></i>
+      </button>
+    </div>
+
+    
+    <form id="gsSearch" class="collapse d-lg-flex gs-search" role="search" action="/gaekseok/movies" method="get">
+      <label for="gsQ" class="visually-hidden">영화 제목 검색</label>
+      <div class="input-group gs-search-box">
+        <input id="gsQ" class="form-control" type="search" name="q" placeholder="영화 제목으로 찾기"
+               value="">
+        <button class="btn gs-search-btn" type="submit" aria-label="검색">
+          <i class="bi bi-search" aria-hidden="true"></i>
+        </button>
+      </div>
+    </form>
+
+    <nav id="gsMy" class="collapse d-lg-flex gs-util" aria-label="내 메뉴">
+      
+        
+        
+          <span class="gs-util-name">홍길동 님</span><div class="dropdown"><button type="button" class="gs-util-link dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">내 영화</button><ul class="dropdown-menu dropdown-menu-end"><li><a class="dropdown-item" href="#">관람 기록</a></li><li><a class="dropdown-item" href="#">보고 싶은 영화</a></li></ul></div><form class="gs-logout"><button type="button" class="gs-util-link">로그아웃</button></form></nav>
+  </div>
+
+  <nav class="gs-gnb" aria-label="주 메뉴">
+    <div class="container gs-container">
+      <ul class="nav justify-content-center flex-nowrap">
+        <li class="nav-item"><a class="nav-link active" href="/gaekseok/boxoffice" aria-current="page">박스오피스</a></li>
+        <li class="nav-item"><a class="nav-link" href="/gaekseok/movies">영화 찾기</a></li>
+        <li class="nav-item"><a class="nav-link" href="/gaekseok/compare">흥행 비교</a></li>
+        <li class="nav-item"><a class="nav-link" href="/gaekseok/stats">통계</a></li>
+      </ul>
+    </div>
+  </nav>
+</header>
+
+
+<main class="flex-grow-1">
+  
+    
+    
+      <section class="gs-hero" aria-labelledby="heroTitle">
+        <div class="container gs-container">
+          <div class="gs-hero-head">
+            <h1 id="heroTitle">오늘의 박스오피스</h1>
+            <p>2026.12.01 (화) 기준 · 영화진흥위원회 집계 <a href="/gaekseok/boxoffice">날짜 바꾸기</a></p>
+          </div>
+          <div class="gs-hero-main">
+            <div class="gs-hero-movie">
+              <p class="gs-hero-rank">1위</p>
+              <p class="gs-hero-title" id="heroMovie"><a class="stretched-link" href="/gaekseok/movies/detail?code=20247221">폭설</a></p>
+              
+              <p class="gs-hero-sub">박선우, 홍의정 감독<span class="bar" aria-hidden="true">|</span>미스터리, 드라마<span class="bar" aria-hidden="true">|</span>개봉 14일차</p>
+            </div>
+            <dl class="gs-hero-nums">
+              <div><dt>그날 관객</dt><dd><b>28,528</b>명</dd></div>
+              <div class="acc"><dt>누적 관객</dt><dd><b>867,620</b>명</dd></div>
+              <div><dt>스크린</dt><dd><b>975</b>개</dd></div>
+            </dl>
+          </div>
+        </div>
+      </section>
+
+      <div class="container gs-container py-4">
+        
+        <div class="gs-cols">
+          <section aria-labelledby="topTitle">
+            <div class="gs-top-head">
+              <h2 id="topTitle"><a href="/gaekseok/boxoffice">박스오피스 TOP 10 <span aria-hidden="true">›</span></a></h2>
+              <a class="gs-more" href="/gaekseok/boxoffice">날짜별로 보기</a>
+            </div>
+            
+
+
+<table class="gs-rank" id="rankTable">
+  <caption class="visually-hidden">2026.12.01 (화) 박스오피스 순위</caption>
+  <thead>
+    <tr>
+      <th scope="col" class="rk">순위</th><th scope="col">영화</th>
+      <th scope="col" class="r">그날 관객</th><th scope="col" class="r lg">누적 관객</th><th scope="col" class="r lg">스크린</th>
+    </tr>
+  </thead>
+  <tbody>
+    
+      <tr>
+        <td class="rk">
+          <b>1</b>
+          
+          <span class="gs-chg same"><span aria-hidden="true">–</span><span class="visually-hidden">변동 없음</span></span>
+        </td>
+        <td class="gs-cell-link">
+          <a class="gs-ttl stretched-link" href="/gaekseok/movies/detail?code=20247221">폭설</a>
+          
+          
+          <div class="gs-sub">2026.11.18 개봉 · 14일차</div>
+          <div class="gs-sub sm">스크린 975</div>
+        </td>
+        <td class="r"><span class="num">28,528</span><div class="gs-sub sm">누적 867,620</div></td>
+        <td class="r lg">867,620</td>
+        <td class="r lg">975</td>
+      </tr>
+    
+      <tr>
+        <td class="rk">
+          <b>2</b>
+          
+          <span class="gs-chg same"><span aria-hidden="true">–</span><span class="visually-hidden">변동 없음</span></span>
+        </td>
+        <td class="gs-cell-link">
+          <a class="gs-ttl stretched-link" href="/gaekseok/movies/detail?code=20244970">슬픈 열대</a>
+          
+          
+          <div class="gs-sub">2026.11.25 개봉 · 7일차</div>
+          <div class="gs-sub sm">스크린 729</div>
+        </td>
+        <td class="r"><span class="num">12,033</span><div class="gs-sub sm">누적 156,313</div></td>
+        <td class="r lg">156,313</td>
+        <td class="r lg">729</td>
+      </tr>
+    
+      <tr>
+        <td class="rk">
+          <b>3</b>
+          
+          <span class="gs-chg same"><span aria-hidden="true">–</span><span class="visually-hidden">변동 없음</span></span>
+        </td>
+        <td class="gs-cell-link">
+          <a class="gs-ttl stretched-link" href="/gaekseok/movies/detail?code=20264608">헥스: 마녀왕국</a>
+          
+          
+          <div class="gs-sub">2026.11.25 개봉 · 7일차</div>
+          <div class="gs-sub sm">스크린 674</div>
+        </td>
+        <td class="r"><span class="num">8,660</span><div class="gs-sub sm">누적 179,438</div></td>
+        <td class="r lg">179,438</td>
+        <td class="r lg">674</td>
+      </tr>
+    
+      <tr>
+        <td class="rk">
+          <b>4</b>
+          
+          <span class="gs-chg same"><span aria-hidden="true">–</span><span class="visually-hidden">변동 없음</span></span>
+        </td>
+        <td class="gs-cell-link">
+          <a class="gs-ttl stretched-link" href="/gaekseok/movies/detail?code=20267121">헝거게임 50번째 추첨의 날</a>
+          
+          
+          <div class="gs-sub">2026.11.18 개봉 · 14일차</div>
+          <div class="gs-sub sm">스크린 470</div>
+        </td>
+        <td class="r"><span class="num">4,150</span><div class="gs-sub sm">누적 162,477</div></td>
+        <td class="r lg">162,477</td>
+        <td class="r lg">470</td>
+      </tr>
+    
+      <tr>
+        <td class="rk">
+          <b>5</b>
+          
+          <span class="gs-chg same"><span aria-hidden="true">–</span><span class="visually-hidden">변동 없음</span></span>
+        </td>
+        <td class="gs-cell-link">
+          <a class="gs-ttl stretched-link" href="/gaekseok/movies/detail?code=20261807">극장판 치이카와: 인어 섬의 비밀</a>
+          
+          
+          <div class="gs-sub">2026.09.30 개봉 · 63일차</div>
+          <div class="gs-sub sm">스크린 465</div>
+        </td>
+        <td class="r"><span class="num">3,973</span><div class="gs-sub sm">누적 3,177,914</div></td>
+        <td class="r lg">3,177,914</td>
+        <td class="r lg">465</td>
+      </tr>
+    
+      <tr>
+        <td class="rk">
+          <b>6</b>
+          
+          <span class="gs-chg up"><span aria-hidden="true">▲1</span><span class="visually-hidden">1계단 오름</span></span>
+        </td>
+        <td class="gs-cell-link">
+          <a class="gs-ttl stretched-link" href="/gaekseok/movies/detail?code=20268264">임영웅ㅣ아임 히어로 더 스타디움 2</a>
+          
+          
+          <div class="gs-sub">2026.11.18 개봉 · 14일차</div>
+          <div class="gs-sub sm">스크린 137</div>
+        </td>
+        <td class="r"><span class="num">2,702</span><div class="gs-sub sm">누적 98,341</div></td>
+        <td class="r lg">98,341</td>
+        <td class="r lg">137</td>
+      </tr>
+    
+      <tr>
+        <td class="rk">
+          <b>7</b>
+          
+          <span class="gs-chg down"><span aria-hidden="true">▼1</span><span class="visually-hidden">1계단 내림</span></span>
+        </td>
+        <td class="gs-cell-link">
+          <a class="gs-ttl stretched-link" href="/gaekseok/movies/detail?code=20264957">폴2: 데드포인트</a>
+          
+          
+          <div class="gs-sub">2026.11.11 개봉 · 21일차</div>
+          <div class="gs-sub sm">스크린 389</div>
+        </td>
+        <td class="r"><span class="num">2,577</span><div class="gs-sub sm">누적 282,163</div></td>
+        <td class="r lg">282,163</td>
+        <td class="r lg">389</td>
+      </tr>
+    
+      <tr>
+        <td class="rk">
+          <b>8</b>
+          
+          <span class="gs-chg same"><span aria-hidden="true">–</span><span class="visually-hidden">변동 없음</span></span>
+        </td>
+        <td class="gs-cell-link">
+          <a class="gs-ttl stretched-link" href="/gaekseok/movies/detail?code=20263271">미트 페어런츠 4</a>
+          
+          
+          <div class="gs-sub">2026.11.25 개봉 · 7일차</div>
+          <div class="gs-sub sm">스크린 322</div>
+        </td>
+        <td class="r"><span class="num">1,872</span><div class="gs-sub sm">누적 27,796</div></td>
+        <td class="r lg">27,796</td>
+        <td class="r lg">322</td>
+      </tr>
+    
+      <tr>
+        <td class="rk">
+          <b>9</b>
+          
+          <span class="gs-chg up"><span aria-hidden="true">▲1</span><span class="visually-hidden">1계단 오름</span></span>
+        </td>
+        <td class="gs-cell-link">
+          <a class="gs-ttl stretched-link" href="/gaekseok/movies/detail?code=20167904">라라랜드</a>
+          
+          <span class="gs-tag">재개봉</span>
+          <div class="gs-sub">2016.12.07 개봉 · 21일차</div>
+          <div class="gs-sub sm">스크린 158</div>
+        </td>
+        <td class="r"><span class="num">1,500</span><div class="gs-sub sm">누적 3,926,384</div></td>
+        <td class="r lg">3,926,384</td>
+        <td class="r lg">158</td>
+      </tr>
+    
+      <tr>
+        <td class="rk">
+          <b>10</b>
+          
+          <span class="gs-chg down"><span aria-hidden="true">▼1</span><span class="visually-hidden">1계단 내림</span></span>
+        </td>
+        <td class="gs-cell-link">
+          <a class="gs-ttl stretched-link" href="/gaekseok/movies/detail?code=20050082">이터널 선샤인</a>
+          
+          <span class="gs-tag">재개봉</span>
+          <div class="gs-sub">2005.11.10 개봉 · 5일차</div>
+          <div class="gs-sub sm">스크린 105</div>
+        </td>
+        <td class="r"><span class="num">1,416</span><div class="gs-sub sm">누적 617,911</div></td>
+        <td class="r lg">617,911</td>
+        <td class="r lg">105</td>
+      </tr>
+    
+  </tbody>
+</table>
+<p class="gs-legend">단위: 명, 개 · <span class="gs-chg up inline">▲</span> 오름 · <span class="gs-chg down inline">▼</span> 내림 · <span class="gs-chg new inline">NEW</span> 전날 순위에 없던 영화 · <span class="gs-tag">재개봉</span> 이번 재개봉에서 처음 10위에 든 날부터 셈</p>
+
+          </section>
+          <div>
+            
+            
+              <section class="gs-alert" aria-labelledby="alertTitle" id="alert"><h2 class="gs-section-title" id="alertTitle">곧 내려갈 수 있는 찜한 영화 <b>3</b></h2><ul><li><a class="gs-ttl stretched-link" href="#">라라랜드</a> <span class="gs-year">(2016)</span><div class="gs-sub"><span class="gs-flag">종료 임박</span> 스크린 7일 전 379 → 158 (−58%)</div></li><li><a class="gs-ttl stretched-link" href="#">최종면접</a> <span class="gs-year">(2026)</span><div class="gs-sub"><span class="gs-flag">종료 임박</span> 10위 밖 7일째 · 마지막 11.24 8위</div></li><li><a class="gs-ttl stretched-link" href="#">진격의 거인: 자유의 날개</a> <span class="gs-year">(2015)</span><div class="gs-sub"><span class="gs-flag">종료 임박</span> 10위 밖 2일째 · 마지막 11.29 9위</div></li></ul><p class="gs-alert-foot"><span>11.28 박스오피스 기준 · 4일 전 자료라 지금과 다를 수 있어요</span><a class="gs-more" href="#">보고 싶은 영화 모두 보기 ›</a></p></section>
+            
+            
+              
+
+
+<section class="gs-section" aria-labelledby="changeTitle" id="rankChanges">
+  <h2 class="gs-section-title" id="changeTitle">전날과 달라진 순위</h2>
+  <dl class="gs-changes">
+    <div>
+      <dt>새로 진입</dt>
+      <dd>
+        
+          <span class="gs-sub">없음</span>
+          
+        
+      </dd>
+    </div>
+    <div>
+      <dt>10위 밖으로</dt>
+      <dd>
+        
+          <span class="gs-sub">없음</span>
+          
+        
+      </dd>
+    </div>
+  </dl>
+</section>
+
+            
+            
+              <section class="gs-news" aria-labelledby="newsTitle" id="news">
+                <h2 class="gs-section-title" id="newsTitle">최근 관객 돌파</h2>
+                <ul>
+                  <li><a class="gs-ttl stretched-link" href="/gaekseok/movies/detail?code=20261807">극장판 치이카와: 인어 섬의 비밀</a> <b>300만</b><div class="gs-sub">2026.11.21 · 53일차</div></li><li><a class="gs-ttl stretched-link" href="/gaekseok/movies/detail?code=20256161">타짜: 벨제붑의 노래</a> <b>200만</b><div class="gs-sub">2026.10.26 · 34일차</div></li><li><a class="gs-ttl stretched-link" href="/gaekseok/movies/detail?code=20261807">극장판 치이카와: 인어 섬의 비밀</a> <b>200만</b><div class="gs-sub">2026.10.24 · 25일차</div></li>
+                </ul>
+              </section>
+            
+          </div>
+        </div>
+      </div>
+    
+  
+</main>
+
+
+
+<footer class="gs-footer mt-auto">
+  <div class="container gs-container d-flex flex-wrap justify-content-between gap-2">
+    <span>데이터 출처: <a href="https://www.kobis.or.kr/kobisopenapi/homepg/main/main.do" target="_blank" rel="noopener noreferrer">영화진흥위원회 영화관입장권 통합전산망 오픈API</a></span>
+    <span>웹서비스 개발 과제용 비상업 서비스입니다</span>
+  </div>
+</footer>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
+

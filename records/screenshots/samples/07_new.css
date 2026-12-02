@@ -1,0 +1,9 @@
+/* 07 샘플에서 새로 더한 것 */
+.gs-flag{display:inline-block;margin-right:4px;padding:0 6px;border:1px solid #111111;background:#111111;color:#FFFFFF;font-size:12px;font-weight:700;line-height:18px;vertical-align:1px}
+.gs-flag.line{background:none;color:#111111}
+.gs-alert{margin-bottom:32px}.gs-alert .gs-section-title{border-top-color:#111111}
+.gs-alert ul{margin:0;padding:0;list-style:none}.gs-alert li{position:relative;padding:11px 0;border-bottom:1px solid var(--gs-line-light);font-size:14px}
+.gs-alert .gs-sub{margin-top:4px}
+.gs-alert-foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0 12px;margin:4px 0 0;color:var(--gs-sub);font-size:13px}
+.gs-legend .gs-flag{margin-left:2px}
+@media (max-width:991.98px){.gs-cols>div{display:contents}.gs-alert{order:-1}}

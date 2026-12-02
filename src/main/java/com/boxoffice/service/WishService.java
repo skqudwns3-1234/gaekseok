@@ -2,13 +2,18 @@ package com.boxoffice.service;
 
 import java.sql.Connection;
 import java.sql.SQLException;
+import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.List;
 
 import com.boxoffice.dao.MemberDao;
 import com.boxoffice.dao.MovieDao;
 import com.boxoffice.dao.WishDao;
+import com.boxoffice.dto.EndingAlerts;
 import com.boxoffice.dto.Movie;
 import com.boxoffice.dto.WishRow;
+import com.boxoffice.service.EndingRule.Level;
 import com.boxoffice.util.DBUtil;
 
 /** 보고 싶은 영화 (05_watch-wish, FR-13). 켜기와 끄기를 따로 받아 두 번 눌러도 뒤집히지 않는다 (Y1) */
@@ -67,9 +72,46 @@ public class WishService {
         }
     }
 
+    /** 찜 목록 — 영화마다 종료 임박 단계와 이유가 붙어 있다 (07) */
     public List<WishRow> list(int memberId) throws SQLException {
+        List<WishRow> rows;
         try (Connection conn = DBUtil.getConnection()) {
-            return wishDao.findAll(conn, memberId);
+            rows = wishDao.findAll(conn, memberId);
         }
+        for (WishRow row : rows) {
+            EndingRule.apply(row, row.getBasis());
+        }
+        warningsFirst(rows);
+        return rows;
+    }
+
+    /** 종료 임박 → 내려갔을 수 있어요 → 나머지. 같은 단계 안에서는 담은 순 그대로 (07 Q1) — sort는 같은 값의 순서를 바꾸지 않는다 */
+    static void warningsFirst(List<WishRow> rows) {
+        rows.sort(Comparator.comparingInt(row -> row.getLevel() == Level.SOON ? 0 : row.getLevel() == Level.GONE ? 1 : 2));
+    }
+
+    /** 홈 카드 — 종료 임박이 없으면 null (카드를 숨김, AC-05-2) */
+    public EndingAlerts alerts(int memberId) throws SQLException {
+        return alerts(list(memberId), WatchService.today());
+    }
+
+    /** 홈 카드. 이미 읽은 찜 목록에서 만든다 — HomeServlet은 찜이 0편인지도 같이 본다 (07 Q2) */
+    public static EndingAlerts alerts(List<WishRow> rows, LocalDate today) {
+        List<WishRow> soon = new ArrayList<>();
+        for (WishRow row : rows) {
+            if (row.getLevel() == Level.SOON) {
+                soon.add(row);
+            }
+        }
+        if (soon.isEmpty()) {
+            return null;
+        }
+        soon.sort(EndingRule.URGENT);
+        EndingAlerts alerts = new EndingAlerts();
+        alerts.setTotal(soon.size());
+        alerts.setItems(new ArrayList<>(soon.subList(0, Math.min(EndingAlerts.MAX, soon.size()))));
+        alerts.setBasisText(EndingRule.basisText(soon.get(0).getBasis()));
+        alerts.setStaleText(EndingRule.staleText(soon.get(0).getBasis(), today));
+        return alerts;
     }
 }

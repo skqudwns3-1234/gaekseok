@@ -3,7 +3,9 @@
 <%--
   홈 (02_boxoffice, FR-05, 시안 Home3·HomeMobile3). HomeServlet이 넘겨주는 값:
     box(BoxOfficePage) — DB를 읽었을 때만 / dbError — 못 읽었을 때만
-  나중에 넣는 것: 종료 임박(07)
+    alerts(EndingAlerts) — 로그인했고 종료 임박인 찜이 있을 때만 (07, 없으면 카드를 숨김 AC-05-2)
+    noWish — 로그인했는데 찜이 0편일 때만 (07 Q2, 기능을 알리는 한 줄)
+  휴대폰에서는 카드가 TOP 10보다 먼저 온다 (CSS .gs-alert order, 3차 시안 순서)
 --%>
 <c:set var="ctx" value="${pageContext.request.contextPath}" />
 <jsp:include page="/WEB-INF/views/common/header.jsp">
@@ -67,13 +69,29 @@
             </div>
             <jsp:include page="/WEB-INF/views/common/rank-table.jsp" />
           </section>
-          <div>
-            <%-- 로그인 안 했을 때만 (AC-05-3, HomeGuest3 자리). 종료 임박 경고(07)를 안 만들면 이 안내도 뺀다 --%>
+          <div class="gs-home-side">
+            <%-- 로그인 안 했을 때 (AC-05-3, HomeGuest3 자리) --%>
             <c:if test="${empty sessionScope.loginMember}">
               <section class="gs-guest" aria-labelledby="guestTitle" id="guest">
                 <h2 class="gs-section-title" id="guestTitle">곧 내려갈 수 있는 찜한 영화</h2>
                 <p>로그인하면 보고 싶은 영화가 곧 내려갈 때 여기서 알려 드려요.</p>
                 <p class="gs-guest-btns"><a class="gs-btn-primary" href="${ctx}/login">로그인</a><a class="gs-btn-line" href="${ctx}/join">회원가입</a></p>
+              </section>
+            </c:if>
+            <c:if test="${noWish}">
+              <section class="gs-guest" aria-labelledby="noWishTitle" id="noWish">
+                <h2 class="gs-section-title" id="noWishTitle">곧 내려갈 수 있는 찜한 영화</h2>
+                <p>보고 싶은 영화를 담아 두면 곧 내려갈 것 같을 때 여기서 알려 드려요.</p>
+                <p class="gs-guest-btns"><a class="gs-btn-line" href="${ctx}/movies">영화 찾기</a></p>
+              </section>
+            </c:if>
+            <c:if test="${not empty alerts}">
+              <section class="gs-alert" aria-labelledby="alertTitle" id="alert">
+                <h2 class="gs-section-title" id="alertTitle">곧 내려갈 수 있는 찜한 영화 <b>${alerts.total}편</b></h2>
+                <ul>
+                  <c:forEach var="a" items="${alerts.items}"><li><a class="gs-ttl stretched-link" href="${ctx}/movies/detail?code=${a.movieCd}"><c:out value="${a.movieNm}" /></a> <span class="gs-year">(<c:out value="${a.yearText}" />)</span><div class="gs-sub"><span class="gs-flag">종료 임박</span> <c:out value="${a.reason}" /></div></li></c:forEach>
+                </ul>
+                <p class="gs-alert-foot"><span><c:out value="${alerts.basisText}" /><c:if test="${not empty alerts.staleText}"> · <c:out value="${alerts.staleText}" /></c:if></span><a class="gs-more" href="${ctx}/my/wish"><c:choose><c:when test="${alerts.more}">${alerts.total}편 모두 보기 ›</c:when><c:otherwise>보고 싶은 영화 모두 보기 ›</c:otherwise></c:choose></a></p>
               </section>
             </c:if>
             <c:if test="${box.comparable}">

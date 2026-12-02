@@ -19,6 +19,6 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css">
 <%-- CSS를 고치면 v 값을 바꾼다 — 안 바꾸면 브라우저가 저장해 둔 옛 파일을 쓴다 (01_collect에서 겪음) --%>
-<link rel="stylesheet" href="${pageContext.request.contextPath}/assets/css/gaekseok.css?v=1202a">
+<link rel="stylesheet" href="${pageContext.request.contextPath}/assets/css/gaekseok.css?v=1202b">
 </head>
 <body class="d-flex flex-column min-vh-100">

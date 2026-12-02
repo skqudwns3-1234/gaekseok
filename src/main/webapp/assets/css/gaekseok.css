@@ -1726,6 +1726,86 @@ a.gs-ttl {
   }
 }
 
+/* ---------- 상영 종료 임박 (07_ending-alert, 3차 시안 P052 — 검정 라벨, 색만이 아니라 글자로도) ---------- */
+.gs-flag {
+  display: inline-block;
+  margin-right: 4px;
+  padding: 0 6px;
+  border: 1px solid #111111;
+  background: #111111;
+  color: #FFFFFF;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 18px;
+  vertical-align: 1px;
+}
+
+.gs-flag.line {
+  background: none;
+  color: #111111;
+}
+
+.gs-alert {
+  margin-bottom: 32px;
+}
+
+.gs-alert ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.gs-alert li {
+  position: relative;
+  padding: 11px 0;
+  border-bottom: 1px solid var(--gs-line-light);
+  font-size: 14px;
+}
+
+.gs-alert .gs-ttl {
+  display: -webkit-inline-box;
+  overflow: hidden;
+  vertical-align: bottom;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.gs-alert .gs-sub {
+  margin-top: 4px;
+}
+
+.gs-alert-foot {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0 12px;
+  margin: 4px 0 0;
+  color: var(--gs-sub);
+  font-size: 13px;
+}
+
+.gs-legend .gs-flag {
+  margin-left: 2px;
+}
+
+@media (hover: hover) {
+  .gs-alert li:hover .gs-ttl {
+    text-decoration: underline;
+  }
+}
+
+/* 휴대폰: 카드를 TOP 10보다 먼저 (띠 → 종료 임박 → TOP 10). 옆 칸의 묶음을 풀어 순서를 정한다 */
+@media (max-width: 991.98px) {
+  .gs-home-side {
+    display: contents;
+  }
+
+  .gs-alert {
+    order: -1;
+  }
+}
+
 /* ---------- 날짜 이동·안내 ---------- */
 .gs-datenav {
   display: flex;

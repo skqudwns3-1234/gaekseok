@@ -2,7 +2,11 @@ package com.boxoffice.controller;
 
 import java.io.IOException;
 import java.sql.SQLException;
+import java.util.List;
 
+import com.boxoffice.dto.WishRow;
+import com.boxoffice.service.EndingRule;
+import com.boxoffice.service.WatchService;
 import com.boxoffice.service.WishService;
 import com.boxoffice.service.WishService.Result;
 
@@ -25,7 +29,12 @@ public class WishServlet extends HttpServlet {
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
         try {
-            request.setAttribute("wishes", service.list(MyPage.memberId(request)));
+            List<WishRow> wishes = service.list(MyPage.memberId(request));
+            request.setAttribute("wishes", wishes);
+            if (!wishes.isEmpty()) {
+                request.setAttribute("wishBasis", EndingRule.basisText(wishes.get(0).getBasis()));
+                request.setAttribute("wishStale", EndingRule.staleText(wishes.get(0).getBasis(), WatchService.today()));
+            }
             MyPage.takeFlash(request);
             show(request, response);
         } catch (SQLException e) {

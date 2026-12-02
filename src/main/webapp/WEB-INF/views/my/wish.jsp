@@ -2,7 +2,7 @@
 <%@ taglib prefix="c" uri="jakarta.tags.core" %>
 <%--
   보고 싶은 영화 (05_watch-wish, FR-13). WishServlet이 넘겨주는 값:
-    wishes(WishRow 목록) — DB를 읽었을 때만 / dbError / myFlash
+    wishes(WishRow 목록, 종료 임박 단계·이유 포함 — 07) · wishBasis · wishStale — DB를 읽었을 때만 / dbError / myFlash
 --%>
 <c:set var="ctx" value="${pageContext.request.contextPath}" />
 <jsp:include page="/WEB-INF/views/common/header.jsp">
@@ -33,7 +33,7 @@
         </div>
       </c:when>
       <c:otherwise>
-        <div class="gs-top-head"><h2 id="count">${wishes.size()}편</h2><span class="gs-sub">최근에 담은 순</span></div>
+        <div class="gs-top-head"><h2 id="count">${wishes.size()}편</h2><span class="gs-sub">경고 먼저, 그 안은 최근에 담은 순 · <c:out value="${wishBasis}" /><c:if test="${not empty wishStale}"> · <c:out value="${wishStale}" /></c:if></span></div>
         <table class="gs-rank gs-wish" id="wishTable" role="table">
           <caption class="visually-hidden">보고 싶은 영화</caption>
           <thead role="rowgroup">
@@ -42,7 +42,7 @@
           <tbody role="rowgroup">
             <c:forEach var="row" items="${wishes}">
               <tr role="row">
-                <td role="cell"><a class="gs-ttl" href="${ctx}/movies/detail?code=${row.movieCd}"><c:out value="${row.movieNm}" /></a> <span class="gs-year">(<c:out value="${row.yearText}" />)</span><div class="gs-sub"><c:out value="${row.stateText}" /></div></td>
+                <td role="cell"><a class="gs-ttl" href="${ctx}/movies/detail?code=${row.movieCd}"><c:out value="${row.movieNm}" /></a> <span class="gs-year">(<c:out value="${row.yearText}" />)</span><div class="gs-sub"><c:choose><c:when test="${row.level eq 'SOON'}"><span class="gs-flag">종료 임박</span> </c:when><c:when test="${row.level eq 'GONE'}"><span class="gs-flag line">내려갔을 수 있어요</span> </c:when></c:choose><c:out value="${row.reason}" /></div></td>
                 <td role="cell" class="lg gs-date"><c:out value="${row.openText}" /></td>
                 <td role="cell" class="r lg"><c:out value="${row.audiAccText}" /></td>
                 <td role="cell" class="r"><div class="gs-acts"><a href="${ctx}/my/watched/edit?code=${row.movieCd}">기록하기<span class="visually-hidden"> — <c:out value="${row.movieNm}" /></span></a><form method="post" action="${ctx}/my/wish" data-lock-once><input type="hidden" name="action" value="remove"><input type="hidden" name="code" value="${row.movieCd}"><input type="hidden" name="from" value="list"><button type="submit">빼기<span class="visually-hidden"> — <c:out value="${row.movieNm}" /></span></button></form></div></td>
@@ -51,6 +51,7 @@
           </tbody>
         </table>
         <p class="gs-legend">단위: 명 · 누적 관객은 10위 안에 있던 마지막 날까지의 값</p>
+        <p class="gs-legend" id="flagLegend"><span class="gs-flag">종료 임박</span> 스크린이 7일 전 같은 요일보다 절반 넘게 줄었거나 10위 밖으로 나간 지 14일 안 · <span class="gs-flag line">내려갔을 수 있어요</span> 10위 밖 15일 넘음</p>
       </c:otherwise>
     </c:choose>
     <script src="${ctx}/assets/js/form-lock.js?v=1201a"></script>

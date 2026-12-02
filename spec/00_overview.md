@@ -7,13 +7,13 @@
 | 순서 | 파일 | 기능 (FR) | DB | DAO·API | Servlet | JSP | 일정 (PRD 13절) | 상태 |
 |---|---|---|---|---|---|---|---|---|
 | 0 | `00_setup` | 프로젝트 틀: **DB 스키마(001)**, Maven 프로젝트, DBUtil 연결, 인코딩 필터, 공통 레이아웃·출처 푸터(FR-19), **"DB 한 줄 → Servlet → JSP"** | 9개 표 전부 | DBUtil | 연결 확인용 1개 | 공통 header·navbar·footer | 11/26 | **완료** (P096) — 0-1 DB 스키마 (P046)·0-2 Maven 틀 (P071)·0-3 DBUtil (P077)·0-4 필터·공통 레이아웃 (P085)·0-5 DB 한 줄 → JSP (P092)·0-6 전체 점검·오류 화면 (P096). 다음: api-spec B절·design B·C절 → 01 수집 |
-| 1 | `01_collect` | FR-01 기간 수집 · FR-02 없는 날짜 자동 보충 · FR-03 영화 상세 수집 | movies(+자식 3), daily_box_offices, collect_logs | KobisClient, 파싱, MovieDao·BoxOfficeDao·CollectLogDao | `/admin/collect` | 수집 화면 | 11/30 | **전체 점검까지 끝** (P114) — 커밋 대기. 자료는 244일(2026-04-01~11-30, 빈 날 없음 — P119) |
-| 2 | `02_boxoffice` | FR-04 날짜별 박스오피스 · FR-05 홈 · FR-02 화면 · (FR-17 NEW·역주행 배지) | daily_box_offices, movies | BoxOfficeDao·MovieDao, BoxOfficeService | `/`, `/boxoffice` | 홈, 박스오피스 | 12/01 | **전체 점검까지 끝** (P121) — 커밋 대기 |
-| 3 | `03_movies` | FR-06 영화 찾기 · FR-07 영화 상세 + 흥행 추이 | movies(+자식 3), daily_box_offices | MovieDao | `/movies`, `/movies/detail` | 영화 찾기, 상세 | 12/01 | **전체 점검까지 끝** (P126) — 커밋 대기 |
-| 4 | `04_member` | FR-10 회원가입 · FR-11 로그인·로그아웃 | members | MemberDao | `/join`, `/login`, `/logout` | 가입, 로그인 | 12/02 | **적용·확인 끝** (P133) — 사용자 써 보기·전체 점검 대기 |
-| 5 | `05_watch-wish` | FR-12 관람 기록 · FR-13 보고 싶은 영화 · (FR-18 관람 시점) | watch_records, wishes | WatchRecordDao·WishDao | `/my/watched`, `/my/wish` | 관람 기록, 찜 | 12/03 | |
-| 6 | `06_compare` | ★ FR-08 개봉 N일차 비교 · ★ FR-09 관객 돌파 기록 | daily_box_offices | (계산) | `/compare` | 흥행 비교, 상세·홈의 돌파 | 12/02 | **전체 점검까지 끝** (P130) — 커밋 대기 |
-| 7 | `07_ending-alert` | ★ FR-14 상영 종료 임박 경고 — BR-08 기준(DQ2)을 수집한 데이터로 여기서 정함 | wishes, daily_box_offices | (계산) | (홈·찜 안에서) | 경고 카드·배지 | 12/03 | |
+| 1 | `01_collect` | FR-01 기간 수집 · FR-02 없는 날짜 자동 보충 · FR-03 영화 상세 수집 | movies(+자식 3), daily_box_offices, collect_logs | KobisClient, 파싱, MovieDao·BoxOfficeDao·CollectLogDao | `/admin/collect` | 수집 화면 | 11/30 | **끝** (전체 점검 P114) — 커밋 `1db86ef` |
+| 2 | `02_boxoffice` | FR-04 날짜별 박스오피스 · FR-05 홈 · FR-02 화면 · (FR-17 NEW·역주행 배지) | daily_box_offices, movies | BoxOfficeDao·MovieDao, BoxOfficeService | `/`, `/boxoffice` | 홈, 박스오피스 | 12/01 | **끝** (전체 점검 P121) — 커밋 `1db86ef` |
+| 3 | `03_movies` | FR-06 영화 찾기 · FR-07 영화 상세 + 흥행 추이 | movies(+자식 3), daily_box_offices | MovieDao | `/movies`, `/movies/detail` | 영화 찾기, 상세 | 12/01 | **끝** (전체 점검 P126) — 커밋 `1db86ef` |
+| 4 | `04_member` | FR-10 회원가입 · FR-11 로그인·로그아웃 | members | MemberDao | `/join`, `/login`, `/logout` | 가입, 로그인 | 12/02 | **끝** (전체 점검 P135) — 커밋 `1db86ef` |
+| 5 | `05_watch-wish` | FR-12 관람 기록 · FR-13 보고 싶은 영화 · (FR-18 관람 시점) | watch_records, wishes | WatchRecordDao·WishDao | `/my/watched`, `/my/wish` | 관람 기록, 찜 | 12/03 | **끝** (전체 점검 P139) — 커밋 `1db86ef` |
+| 6 | `06_compare` | ★ FR-08 개봉 N일차 비교 · ★ FR-09 관객 돌파 기록 | daily_box_offices | (계산) | `/compare` | 흥행 비교, 상세·홈의 돌파 | 12/02 | **끝** (전체 점검 P130) — 커밋 `1db86ef` |
+| 7 | `07_ending-alert` | ★ FR-14 상영 종료 임박 경고 — BR-08 기준(DQ2)을 수집한 데이터로 여기서 정함 | wishes, daily_box_offices | (계산) | (홈·찜 안에서) | 경고 카드·배지 | 12/03 | **끝** (전체 점검 P146) — 커밋 전 |
 | 8 | `08_report` | ★ FR-15 내 취향 리포트 | watch_records, movie_genres·nations·directors, daily_box_offices | (집계) | `/my/report` | 취향 리포트 | 12/04 | |
 | 9 | `09_stats` | (선택) FR-16 통계 | daily_box_offices, movie_genres | (집계) | `/stats` | 통계 | 시간 되면 | |
 

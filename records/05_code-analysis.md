@@ -60,6 +60,8 @@
 | Service | `WatchService` · `WishService` | 검사, 저장 트랜잭션, 관람 시점 / 켜기·끄기 | 트랜잭션 시작·되돌리기를 `inTransaction` 하나에 모아 쓰기·고치기가 같이 씀 | P137 |
 | Servlet | `WatchListServlet` · `WatchEditServlet` · `WatchDeleteServlet` · `WishServlet` · `MyMovieServlet` · `MyPage` | 화면 / 처리 뒤 redirect / 같이 쓰는 것 | 쓰기와 고치기는 폼과 검사가 같아 한 서블릿. 회원 번호는 `MyPage.memberId`로만 꺼냄 | P137 |
 | 화면 | `my/watched.jsp` · `watch-edit.jsp` · `watch-delete.jsp` · `wish.jsp` | 회원 화면 | 모바일에서 줄을 grid로 바꾸므로 `role`을 적어 표라는 뜻을 남김 | P137 |
+| Service | `EndingRule` | 종료 임박 판단(BR-08) | DB 없이 계산만 해서 확인 클래스로 경계(50%·14일·50개)를 모두 돌려 봄. 숫자 기준은 상수로 이름을 붙여 근거를 주석에 | P144 |
+| DTO | `EndingAlerts` · `WishRow`(고침) | 홈 카드 / 찜 한 줄에 판단 재료와 결과 | 재료는 DAO가 한 번의 SQL로, 결과는 규칙이 채움 — JSP는 글자만 꺼냄 | P144 |
 | 화면 | `member/join.jsp` · `member/login.jsp` · `navbar.jsp`(바뀜) | 폼, 머리 메뉴 | 비밀번호 칸은 늘 비움, 로그아웃은 POST 버튼 | P133 |
 | 설정 | `web.xml` `session-config` | 쿠키 `HttpOnly`·`SameSite=Lax`, 세션 30분 | 스크립트·다른 사이트가 세션을 쓰기 어렵게 | P133 |
 | DTO | `BoxOfficeRow` · `BoxOfficePage` · `FillResult` | 순위표 한 줄 / 화면 하나 / 받아 본 결과 | JSTL이 `LocalDate`·쉼표 숫자를 브라우저 언어대로 바꿔서, 화면 글자를 getter에서 만들어 어디서나 같은 모양으로 | P115–P116 |
@@ -182,3 +184,5 @@ try {
 | 람다와 함수형 인터페이스 (`conn -> { … }`) | `WatchService.inTransaction` (05) | 트랜잭션 시작·commit·rollback을 한 번만 적음 | 메서드마다 try/catch/rollback을 되풀이 | P137 |
 | `BigDecimal` | `WatchRecord.rating` (05) | 소수 첫째 자리를 정확히 (DB `DECIMAL(2,1)`과 짝) | `double` — 3.3이 정확히 담기지 않음 | P137 |
 | `enum`으로 결과 돌려주기 | `WatchService.Saved`, `WishService.Result` (05) | 저장됨·같은 날·없음·회원 없음을 이름으로 구분 | 숫자·문자열 | P137 |
+| `Comparator` 이어 붙이기 (`comparingInt(...).reversed().thenComparing(...)`) | `EndingRule.URGENT` (07) | "10위 밖 오래된 순, 그다음 많이 준 순"을 한 줄로 | `compareTo`를 직접 구현 | P144 |
+| CSS `display: contents` · `order` | `gaekseok.css` 홈 옆 칸 (07) | 휴대폰에서만 카드를 TOP 10 위로 — HTML은 그대로 | 카드를 두 번 쓰고 하나씩 숨김 | P144 |
