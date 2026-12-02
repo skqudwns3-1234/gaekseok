@@ -1806,6 +1806,146 @@ a.gs-ttl {
   }
 }
 
+/* ---------- 내 취향 리포트 (08_report, 3차 시안 P056) ---------- */
+.gs-report .gs-hero-nums {
+  margin-top: 20px;
+}
+
+.gs-report-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 12px 24px;
+}
+
+.gs-hero-nums .gs-note {
+  margin: 2px 0 0;
+  color: #BDBDBD;
+  font-size: 12px;
+  font-weight: 400;
+}
+
+.gs-hero-nums .gs-word {
+  font-size: 26px;
+  overflow-wrap: anywhere;
+}
+
+.gs-hero-nums .gs-match {
+  color: #BDB7F0;
+}
+
+/* 줄 머리는 표 머리(회색 바탕)와 다르게 흰 바탕 — 장르 이름이 본문으로 읽히게 (08 T6) */
+.gs-rank.gs-genre th[scope="row"] {
+  background: none;
+  color: var(--gs-ink);
+  font-size: 15px;
+  font-weight: 500;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.gs-genre td {
+  padding-top: 8px;
+  padding-bottom: 8px;
+}
+
+.gs-bars {
+  width: 45%;
+}
+
+.gs-bar {
+  display: block;
+  height: 8px;
+}
+
+.gs-bar.me {
+  background: var(--gs-purple);
+}
+
+.gs-bar.pub {
+  margin-top: 3px;
+  background: #B5B5B5;
+}
+
+.gs-legend-inline {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--gs-sub);
+  font-size: 13px;
+}
+
+.gs-key.me {
+  width: 14px;
+  height: 8px;
+  background: var(--gs-purple);
+}
+
+.gs-key.pub {
+  width: 14px;
+  height: 8px;
+  margin-left: 8px;
+  background: #B5B5B5;
+}
+
+.gs-side-list {
+  margin-bottom: 32px;
+}
+
+.gs-side-list ol,
+.gs-side-list ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.gs-side-list li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--gs-line-light);
+  font-size: 14px;
+}
+
+.gs-side-list li > span:first-child {
+  flex: none;
+  min-width: 64px;
+  max-width: 50%;
+  overflow-wrap: anywhere;
+}
+
+.gs-side-list li b {
+  margin-left: auto;
+  white-space: nowrap;
+}
+
+.gs-side-list .gs-bars.one {
+  flex: 1;
+  width: auto;
+}
+
+.gs-side-list li .gs-sub {
+  min-width: 30px;
+  margin: 0;
+  text-align: right;
+}
+
+.gs-side-list p.gs-sub {
+  margin-top: 8px;
+}
+
+@media (max-width: 767.98px) {
+  .gs-bars {
+    width: 38%;
+  }
+
+  .gs-hero-nums .gs-word {
+    font-size: 22px;
+  }
+}
+
 /* ---------- 날짜 이동·안내 ---------- */
 .gs-datenav {
   display: flex;

@@ -1,0 +1,13 @@
+/* 08 샘플에서 새로 더한 것 */
+.gs-report .gs-hero-nums{margin-top:20px}
+.gs-report-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:12px 24px}
+.gs-hero-nums .gs-note{margin:2px 0 0;color:#BDBDBD;font-size:12px;font-weight:400}
+.gs-hero-nums .gs-word{font-size:26px}.gs-hero-nums .gs-match{color:#BDB7F0}
+.gs-genre th[scope=row]{font-weight:500;white-space:nowrap}.gs-genre td{padding-top:8px;padding-bottom:8px}.gs-genre .rest th{color:var(--gs-sub)}
+.gs-bars{width:45%}.gs-bars .gs-bar{display:block;height:8px;min-width:0}.gs-bar.me{background:var(--gs-purple)}.gs-bar.pub{margin-top:3px;background:#B5B5B5}
+.gs-legend-inline{display:inline-flex;align-items:center;gap:6px;color:var(--gs-sub);font-size:13px}.gs-key.me{width:14px;height:8px;background:var(--gs-purple)}.gs-key.pub{width:14px;height:8px;background:#B5B5B5;margin-left:8px}
+.gs-side-list{margin-bottom:32px}.gs-side-list ol,.gs-side-list ul{margin:0;padding:0;list-style:none}
+.gs-side-list li{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--gs-line-light);font-size:14px}.gs-side-list li>span:first-child{flex:none;min-width:64px}
+.gs-side-list li b{margin-left:auto;white-space:nowrap}.gs-side-list .gs-bars.one{flex:1;width:auto}.gs-side-list .gs-sub{margin:0;min-width:30px;text-align:right}
+.gs-side-list p.gs-sub{margin-top:8px;text-align:left}
+@media (max-width:767.98px){.gs-bars{width:38%}.gs-hero-nums .gs-word{font-size:22px}}

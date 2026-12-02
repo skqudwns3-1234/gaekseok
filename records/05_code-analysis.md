@@ -62,6 +62,9 @@
 | 화면 | `my/watched.jsp` · `watch-edit.jsp` · `watch-delete.jsp` · `wish.jsp` | 회원 화면 | 모바일에서 줄을 grid로 바꾸므로 `role`을 적어 표라는 뜻을 남김 | P137 |
 | Service | `EndingRule` | 종료 임박 판단(BR-08) | DB 없이 계산만 해서 확인 클래스로 경계(50%·14일·50개)를 모두 돌려 봄. 숫자 기준은 상수로 이름을 붙여 근거를 주석에 | P144 |
 | DTO | `EndingAlerts` · `WishRow`(고침) | 홈 카드 / 찜 한 줄에 판단 재료와 결과 | 재료는 DAO가 한 번의 SQL로, 결과는 규칙이 채움 — JSP는 글자만 꺼냄 | P144 |
+| DTO | `ReportPage` · `Share` | 리포트 화면 / 한 줄 | 막대 폭을 DTO가 숫자로만 만들어 `style`에 다른 글자가 들어갈 길을 없앰 | P149 |
+| DAO | `ReportDao` | 리포트 재료 | 영화마다 마지막 평점을 "더 늦은 기록이 없는 줄"(`NOT EXISTS`)로 고름 — 같은 날 두 번이면 번호가 큰 것 | P149 |
+| Service | `ReportRule` · `ReportService` | 계산 / 읽기 | 07 `EndingRule`과 같은 나눔 — 계산은 DB 없이 확인 클래스로, 서비스는 읽어서 넘기기만 | P149 |
 | 화면 | `member/join.jsp` · `member/login.jsp` · `navbar.jsp`(바뀜) | 폼, 머리 메뉴 | 비밀번호 칸은 늘 비움, 로그아웃은 POST 버튼 | P133 |
 | 설정 | `web.xml` `session-config` | 쿠키 `HttpOnly`·`SameSite=Lax`, 세션 30분 | 스크립트·다른 사이트가 세션을 쓰기 어렵게 | P133 |
 | DTO | `BoxOfficeRow` · `BoxOfficePage` · `FillResult` | 순위표 한 줄 / 화면 하나 / 받아 본 결과 | JSTL이 `LocalDate`·쉼표 숫자를 브라우저 언어대로 바꿔서, 화면 글자를 getter에서 만들어 어디서나 같은 모양으로 | P115–P116 |
@@ -186,3 +189,4 @@ try {
 | `enum`으로 결과 돌려주기 | `WatchService.Saved`, `WishService.Result` (05) | 저장됨·같은 날·없음·회원 없음을 이름으로 구분 | 숫자·문자열 | P137 |
 | `Comparator` 이어 붙이기 (`comparingInt(...).reversed().thenComparing(...)`) | `EndingRule.URGENT` (07) | "10위 밖 오래된 순, 그다음 많이 준 순"을 한 줄로 | `compareTo`를 직접 구현 | P144 |
 | CSS `display: contents` · `order` | `gaekseok.css` 홈 옆 칸 (07) | 휴대폰에서만 카드를 TOP 10 위로 — HTML은 그대로 | 카드를 두 번 쓰고 하나씩 숨김 | P144 |
+| `RoundingMode.HALF_UP` (`BigDecimal.divide`) | `ReportRule` 평균 평점 (08) | 4.15를 4.2로 — 실수(`double`)는 4.1499…로 내려갈 수 있음(샘플에서 실제로 4.1이 나옴) | `Math.round(x * 10) / 10.0` | P149 |

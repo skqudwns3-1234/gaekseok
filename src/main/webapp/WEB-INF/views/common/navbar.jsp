@@ -49,7 +49,7 @@
             <ul class="dropdown-menu dropdown-menu-end">
               <li><a class="dropdown-item" href="${ctx}/my/watched">관람 기록</a></li>
               <li><a class="dropdown-item" href="${ctx}/my/wish">보고 싶은 영화</a></li>
-              <%-- 취향 리포트(/my/report)는 08에서 만들면 넣는다 (P137) --%>
+              <li><a class="dropdown-item" href="${ctx}/my/report">취향 리포트</a></li>
             </ul>
           </div>
           <form class="gs-logout" method="post" action="${ctx}/logout"><button type="submit" class="gs-util-link">로그아웃</button></form>

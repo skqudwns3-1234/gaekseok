@@ -1,0 +1,85 @@
+
+
+
+
+
+
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>취향 리포트 — 객석</title>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css">
+
+<link rel="stylesheet" href="gaekseok.css">
+<link rel="stylesheet" href="08_new.css">
+</head>
+<body class="d-flex flex-column min-vh-100">
+
+
+
+
+
+<header class="gs-header">
+  <div class="container gs-container gs-top d-flex flex-wrap align-items-center">
+    <a class="gs-logo" href="/gaekseok/">객석</a>
+
+    
+    <div class="d-flex d-lg-none ms-auto">
+      <button type="button" class="gs-icon-btn" data-bs-toggle="collapse" data-bs-target="#gsSearch"
+              aria-controls="gsSearch" aria-expanded="false" aria-label="영화 검색 열기">
+        <i class="bi bi-search" aria-hidden="true"></i>
+      </button>
+      <button type="button" class="gs-icon-btn" data-bs-toggle="collapse" data-bs-target="#gsMy"
+              aria-controls="gsMy" aria-expanded="false" aria-label="내 메뉴 열기">
+        <i class="bi bi-list" aria-hidden="true"></i>
+      </button>
+    </div>
+
+    
+    <form id="gsSearch" class="collapse d-lg-flex gs-search" role="search" action="/gaekseok/movies" method="get">
+      <label for="gsQ" class="visually-hidden">영화 제목 검색</label>
+      <div class="input-group gs-search-box">
+        <input id="gsQ" class="form-control" type="search" name="q" placeholder="영화 제목으로 찾기"
+               value="">
+        <button class="btn gs-search-btn" type="submit" aria-label="검색">
+          <i class="bi bi-search" aria-hidden="true"></i>
+        </button>
+      </div>
+    </form>
+
+    <nav id="gsMy" class="collapse d-lg-flex gs-util" aria-label="내 메뉴">
+      
+        
+        
+          <span class="gs-util-name">홍길동 님</span><div class="dropdown"><button type="button" class="gs-util-link dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">내 영화</button><ul class="dropdown-menu dropdown-menu-end"><li><a class="dropdown-item" href="#">관람 기록</a></li><li><a class="dropdown-item" href="#">보고 싶은 영화</a></li><li><a class="dropdown-item" href="#">취향 리포트</a></li></ul></div><form class="gs-logout"><button type="button" class="gs-util-link">로그아웃</button></form></nav>
+  </div>
+
+  <nav class="gs-gnb" aria-label="주 메뉴">
+    <div class="container gs-container">
+      <ul class="nav justify-content-center flex-nowrap">
+        <li class="nav-item"><a class="nav-link" href="/gaekseok/boxoffice">박스오피스</a></li>
+        <li class="nav-item"><a class="nav-link" href="/gaekseok/movies">영화 찾기</a></li>
+        <li class="nav-item"><a class="nav-link" href="/gaekseok/compare">흥행 비교</a></li>
+        <li class="nav-item"><a class="nav-link" href="/gaekseok/stats">통계</a></li>
+      </ul>
+    </div>
+  </nav>
+</header>
+
+
+<main class="flex-grow-1"><section class="gs-hero gs-detail gs-report" aria-labelledby="reportTitle"><div class="container gs-container"><nav aria-label="위치"><ol class="gs-crumb"><li><a href="#">홈</a></li><li><a href="#">내 영화</a></li><li class="now" aria-current="page">취향 리포트</li></ol></nav><div class="gs-report-head"><div><h1 class="gs-hero-title" id="reportTitle">내 취향 리포트</h1><p class="gs-hero-sub">관람 기록 14회 · 2026.01.30 ~ 2026.11.28</p></div><a class="gs-btn-light" href="#">관람 기록 보기</a></div><dl class="gs-hero-nums four"><div><dt>본 영화</dt><dd><b>12</b>편</dd><dd class="gs-note">N차 관람은 1편</dd></div><div><dt>평균 평점</dt><dd><b>4.1</b> / 5.0</dd><dd class="gs-note">영화마다 마지막 평점</dd></div><div><dt>가장 많이 본 장르</dt><dd><b class="gs-word">드라마</b> 4.7편</dd></div><div><dt>대중과 겹치는 정도</dt><dd><b class="gs-match">69</b>%</dd><dd class="gs-note">대중과 꽤 비슷해요</dd></div></dl></div></section><div class="container gs-container py-4"><nav class="gs-tabs gs-my-tabs" aria-label="내 영화"><a href="#">관람 기록</a><a href="#">보고 싶은 영화</a><a href="#" class="on" aria-current="page">취향 리포트</a></nav><div class="gs-cols"><section aria-labelledby="genreTitle"><div class="gs-top-head"><h2 id="genreTitle">장르 — 나 vs 대중</h2><span class="gs-legend-inline"><span class="gs-key me"></span>나 <span class="gs-key pub"></span>대중(같은 기간 10위 안 관객)</span></div><table class="gs-rank gs-genre"><caption class="visually-hidden">장르별 내가 본 편수와 대중 관객 비율</caption><thead><tr><th scope="col">장르</th><th scope="col"><span class="visually-hidden">막대</span></th><th scope="col" class="r">나</th><th scope="col" class="r">대중</th></tr></thead><tbody><tr><th scope="row">드라마</th><td class="gs-bars"><span class="gs-bar me" style="width:38.9%"></span><span class="gs-bar pub" style="width:24.9%"></span></td><td class="r"><b>4.7편</b> <span class="gs-sub">39%</span></td><td class="r gs-sub">25%</td></tr><tr><th scope="row">액션</th><td class="gs-bars"><span class="gs-bar me" style="width:15.3%"></span><span class="gs-bar pub" style="width:15.5%"></span></td><td class="r"><b>1.8편</b> <span class="gs-sub">15%</span></td><td class="r gs-sub">16%</td></tr><tr><th scope="row">멜로/로맨스</th><td class="gs-bars"><span class="gs-bar me" style="width:11.1%"></span><span class="gs-bar pub" style="width:0.9%"></span></td><td class="r"><b>1.3편</b> <span class="gs-sub">11%</span></td><td class="r gs-sub">1%</td></tr><tr><th scope="row">애니메이션</th><td class="gs-bars"><span class="gs-bar me" style="width:8.3%"></span><span class="gs-bar pub" style="width:10.8%"></span></td><td class="r"><b>1편</b> <span class="gs-sub">8%</span></td><td class="r gs-sub">11%</td></tr><tr><th scope="row">스릴러</th><td class="gs-bars"><span class="gs-bar me" style="width:8.3%"></span><span class="gs-bar pub" style="width:9.4%"></span></td><td class="r"><b>1편</b> <span class="gs-sub">8%</span></td><td class="r gs-sub">9%</td></tr><tr><th scope="row">사극</th><td class="gs-bars"><span class="gs-bar me" style="width:4.2%"></span><span class="gs-bar pub" style="width:8.8%"></span></td><td class="r"><b>0.5편</b> <span class="gs-sub">4%</span></td><td class="r gs-sub">9%</td></tr><tr><th scope="row">범죄</th><td class="gs-bars"><span class="gs-bar me" style="width:4.2%"></span><span class="gs-bar pub" style="width:3.3%"></span></td><td class="r"><b>0.5편</b> <span class="gs-sub">4%</span></td><td class="r gs-sub">3%</td></tr><tr><th scope="row">미스터리</th><td class="gs-bars"><span class="gs-bar me" style="width:4.2%"></span><span class="gs-bar pub" style="width:1.1%"></span></td><td class="r"><b>0.5편</b> <span class="gs-sub">4%</span></td><td class="r gs-sub">1%</td></tr><tr><th scope="row">어드벤처</th><td class="gs-bars"><span class="gs-bar me" style="width:2.8%"></span><span class="gs-bar pub" style="width:9.4%"></span></td><td class="r"><b>0.3편</b> <span class="gs-sub">3%</span></td><td class="r gs-sub">9%</td></tr><tr><th scope="row">SF</th><td class="gs-bars"><span class="gs-bar me" style="width:0.0%"></span><span class="gs-bar pub" style="width:5.1%"></span></td><td class="r"><b>0편</b> <span class="gs-sub">0%</span></td><td class="r gs-sub">5%</td></tr><tr><th scope="row">공포(호러)</th><td class="gs-bars"><span class="gs-bar me" style="width:0.0%"></span><span class="gs-bar pub" style="width:3.8%"></span></td><td class="r"><b>0편</b> <span class="gs-sub">0%</span></td><td class="r gs-sub">4%</td></tr><tr><th scope="row">판타지</th><td class="gs-bars"><span class="gs-bar me" style="width:0.0%"></span><span class="gs-bar pub" style="width:3.3%"></span></td><td class="r"><b>0편</b> <span class="gs-sub">0%</span></td><td class="r gs-sub">3%</td></tr><tr class="rest"><th scope="row">그 밖 7개</th><td class="gs-bars"><span class="gs-bar me" style="width:2.8%"></span><span class="gs-bar pub" style="width:3.8%"></span></td><td class="r"><b>0.3편</b> <span class="gs-sub">3%</span></td><td class="r gs-sub">4%</td></tr></tbody></table><p class="gs-legend">장르가 여러 개인 영화는 1편을 장르 수로 나눠 셉니다 (드라마·뮤지컬·멜로/로맨스면 0.3편씩). 대중은 2026.01.30 ~ 2026.11.28 박스오피스 10위 안 관객입니다.<br>겹치는 정도 = 장르마다 나와 대중 중 작은 비율을 모두 더한 값 (0~100%)</p></section><div><section class="gs-side-list" aria-labelledby="dirTitle"><h2 class="gs-section-title" id="dirTitle">자주 본 감독</h2><ol><li><span>연상호</span><b>2편</b></li><li><span>존 카니</span><b>2편</b></li></ol><p class="gs-sub">2편 이상 본 감독만 · 나머지 8명은 1편씩 · 감독 정보 없는 영화 1편 빠짐</p></section><section class="gs-side-list" aria-labelledby="nationTitle"><h2 class="gs-section-title" id="nationTitle">국가</h2><ul><li><span>한국</span><span class="gs-bars one"><span class="gs-bar me" style="width:50%"></span></span><b>6편</b><span class="gs-sub">50%</span></li><li><span>미국</span><span class="gs-bars one"><span class="gs-bar me" style="width:29%"></span></span><b>3.5편</b><span class="gs-sub">29%</span></li><li><span>이탈리아</span><span class="gs-bars one"><span class="gs-bar me" style="width:8%"></span></span><b>1편</b><span class="gs-sub">8%</span></li><li><span>일본</span><span class="gs-bars one"><span class="gs-bar me" style="width:8%"></span></span><b>1편</b><span class="gs-sub">8%</span></li><li><span>아일랜드</span><span class="gs-bars one"><span class="gs-bar me" style="width:4%"></span></span><b>0.5편</b><span class="gs-sub">4%</span></li></ul><p class="gs-sub">나라가 여럿인 영화는 나눠 셉니다</p></section></div></div></div></main><footer class="gs-footer mt-auto">
+  <div class="container gs-container d-flex flex-wrap justify-content-between gap-2">
+    <span>데이터 출처: <a href="https://www.kobis.or.kr/kobisopenapi/homepg/main/main.do" target="_blank" rel="noopener noreferrer">영화진흥위원회 영화관입장권 통합전산망 오픈API</a></span>
+    <span>웹서비스 개발 과제용 비상업 서비스입니다</span>
+  </div>
+</footer>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
+
