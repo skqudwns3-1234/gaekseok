@@ -221,13 +221,14 @@ body {
   padding-block: 15px;
 }
 
-/* 주 버튼 — 보라, 모서리 0, 높이 44px (0-6 오류 화면 "홈으로"에서 처음 씀) */
+/* 주 버튼 — 검정, 모서리 0, 높이 44px. 보라는 버튼 채움에 쓰지 않는다 (design-rationale 3절 "포인트 색", 01에서 보라 → 검정) */
 .gs-btn-primary {
   display: inline-flex;
   align-items: center;
   min-height: 44px;
   padding: 0 20px;
-  background: var(--gs-purple);
+  border: 0;
+  background: var(--gs-ink);
   color: #FFFFFF;
   font-weight: 700;
   text-decoration: none;
@@ -237,18 +238,1752 @@ body {
 /* 마우스가 있는 기기에서만 — 터치 기기에서 눌린 색이 남지 않게 (체크리스트 2.5) */
 @media (hover: hover) {
   .gs-btn-primary:hover {
-    background: var(--gs-purple-dark);
+    background: #333333;
     color: #FFFFFF;
   }
 }
 
+.gs-btn-primary:disabled {
+  background: #6B6B6B;
+}
+
 .gs-btn-primary:focus-visible {
-  outline: 2px solid var(--gs-ink);
+  outline: 2px solid var(--gs-purple);
   outline-offset: 2px;
 }
 
 @media (hover: hover) {
   .gs-footer a:hover {
     color: var(--gs-ink);
+  }
+}
+
+/* ---------- 본문 구역 (01_collect에서 처음 씀) ---------- */
+/* 카드 대신 굵은 윗선 + 제목으로 나눈다 (design-rationale 3절 "모서리·카드") */
+.gs-section {
+  margin-bottom: 36px;
+  padding-top: 14px;
+  border-top: 2px solid var(--gs-ink);
+}
+
+.gs-section-title {
+  margin-bottom: 14px;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+/* 세로선으로 나눈 숫자 줄 ("상세 · 요약 숫자 4개") */
+.gs-numbers {
+  display: flex;
+  flex-wrap: wrap;
+  row-gap: 14px;
+  margin: 0;
+}
+
+.gs-numbers > div {
+  padding: 2px 20px;
+  border-left: 1px solid var(--gs-line);
+}
+
+.gs-numbers > div:first-child {
+  padding-left: 0;
+  border-left: 0;
+}
+
+.gs-numbers dt {
+  color: var(--gs-sub);
+  font-size: 14px;
+  font-weight: 400;
+}
+
+.gs-numbers dd {
+  margin: 0;
+}
+
+.gs-numbers b {
+  font-size: 24px;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 575.98px) {
+  .gs-numbers > div {
+    width: 100%;
+    padding-left: 0;
+    border-left: 0;
+  }
+}
+
+.gs-field {
+  min-height: 44px;
+  border-color: var(--gs-ink);
+}
+
+/* 이름표 높이만큼 내려서 버튼을 입력칸과 나란히 */
+@media (min-width: 768px) {
+  .gs-form-button {
+    padding-top: 28px;
+  }
+}
+
+.gs-field-error {
+  margin: 6px 0 0;
+  color: #B3001B;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.gs-help {
+  color: var(--gs-sub);
+  font-size: 14px;
+}
+
+/* 요청 중 안내 (01_collect, I02) */
+.gs-pending {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  margin: 14px 0 0;
+  font-weight: 700;
+}
+
+.gs-pending[hidden] {
+  display: none;
+}
+
+.gs-pending .spinner-border {
+  flex-shrink: 0;
+}
+
+/* 좁은 화면에서 머리글이 한 글자씩 세로로 끊기지 않게 — 넘치면 표 안에서만 옆으로 (body의 overflow-wrap: anywhere 때문) */
+.table th,
+.gs-num {
+  white-space: nowrap;
+}
+
+.gs-num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- 홈 어두운 띠 (02_boxoffice, 시안 Home3) ---------- */
+.gs-hero {
+  padding: 24px 0;
+  background: #2A2B31;
+  color: #FFFFFF;
+}
+
+.gs-hero-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 4px 16px;
+}
+
+.gs-hero-head h1 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.gs-hero-head p {
+  margin: 0;
+  color: #B4B6BE;
+  font-size: 13px;
+}
+
+.gs-hero-head a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-left: 10px;
+  color: #FFFFFF;
+}
+
+.gs-hero-main {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 20px 40px;
+  padding-top: 8px;
+}
+
+.gs-hero-movie {
+  position: relative; /* 1위 제목 링크가 이 칸 전체를 덮는다 */
+  flex: 1 1 320px;
+  min-width: 0;
+}
+
+.gs-hero-rank {
+  margin: 0;
+  color: #BDB7F0;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.gs-hero-title {
+  display: -webkit-box;
+  margin: 2px 0 0;
+  overflow: hidden;
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.8px;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.gs-hero-title a {
+  color: #FFFFFF;
+  text-decoration: none;
+}
+
+/* 제목이 넘치는 부분을 자르므로(두 줄) 테두리도 잘린다 — 칸 전체를 덮은 ::after에 보인다 (T3) */
+.gs-hero-title a:focus-visible {
+  outline: 0;
+}
+
+.gs-hero-title a:focus-visible::after {
+  outline: 2px solid #BDB7F0;
+  outline-offset: 4px;
+}
+
+.gs-hero-sub {
+  margin: 4px 0 0;
+  color: #B4B6BE;
+  font-size: 14px;
+}
+
+.gs-hero-sub .bar {
+  margin: 0 8px;
+  color: #6A6C75;
+}
+
+.gs-hero-nums {
+  display: flex;
+  margin: 0;
+}
+
+.gs-hero-nums > div {
+  padding: 0 28px;
+  border-left: 1px solid #45464E;
+}
+
+.gs-hero-nums > div:last-child {
+  padding-right: 0;
+}
+
+.gs-hero-nums dt {
+  color: #B4B6BE;
+  font-size: 13px;
+  font-weight: 400;
+}
+
+.gs-hero-nums dd {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.gs-hero-nums b {
+  margin-right: 2px;
+  font-size: 36px;
+  line-height: 1.15;
+  letter-spacing: -0.5px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- 순위표 (홈·날짜별이 같이 씀) ---------- */
+.gs-cols {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px;
+  gap: 32px 40px;
+  align-items: start;
+}
+
+.gs-top-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding-bottom: 8px;
+}
+
+.gs-top-head h2 {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+}
+
+.gs-top-head h2 a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  color: var(--gs-ink);
+  text-decoration: none;
+}
+
+.gs-top-head h2 a span {
+  font-weight: 400;
+}
+
+.gs-more {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--gs-sub);
+  font-size: 13px;
+  text-decoration: none;
+}
+
+.gs-rank {
+  width: 100%;
+  border-collapse: collapse;
+  border-top: 2px solid var(--gs-ink);
+  font-size: 15px;
+}
+
+.gs-rank th {
+  padding: 10px 12px;
+  background: var(--gs-bg-soft);
+  border-bottom: 1px solid var(--gs-line);
+  color: var(--gs-sub);
+  font-size: 13px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.gs-rank td {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--gs-line-light);
+  vertical-align: middle;
+}
+
+.gs-rank .rk {
+  width: 64px;
+  text-align: center;
+}
+
+.gs-rank .rk b {
+  display: block;
+  font-size: 19px;
+  line-height: 1.25;
+  font-variant-numeric: tabular-nums;
+}
+
+.gs-rank .r {
+  text-align: right;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.gs-rank .sm {
+  display: none;
+}
+
+/* 순위 변동 — 색만이 아니라 기호(▲▼)를 같이 쓴다 (NFR-09) */
+.gs-chg {
+  display: block;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.gs-chg.inline {
+  display: inline;
+}
+
+.gs-chg.up {
+  color: #D1243A;
+}
+
+.gs-chg.down {
+  color: #2556C4;
+}
+
+.gs-chg.same {
+  color: #767676;
+  font-weight: 400;
+}
+
+.gs-chg.new {
+  color: var(--gs-purple);
+}
+
+.gs-tie {
+  display: block;
+  color: var(--gs-sub);
+  font-size: 12px;
+  line-height: 1.3;
+}
+
+.gs-ttl {
+  color: var(--gs-ink);
+  font-weight: 500;
+}
+
+/* 실제로 106자 제목이 있다 — 표와 달라진 순위 목록에서는 두 줄까지 (E8) */
+.gs-rank .gs-ttl,
+.gs-changes .gs-ttl,
+.gs-news .gs-ttl,
+.gs-pick-list .gs-ttl,
+.gs-picks .gs-ttl,
+.gs-form-movie .gs-ttl {
+  display: -webkit-inline-box;
+  overflow: hidden;
+  vertical-align: bottom;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+a.gs-ttl {
+  text-decoration: none;
+}
+
+/* 표에서는 제목 칸 전체를 누를 수 있다 (03_movies) */
+.gs-cell-link {
+  position: relative;
+}
+
+.gs-cell-link .gs-ttl:focus-visible,
+.gs-changes .gs-ttl:focus-visible {
+  outline: 2px solid var(--gs-purple);
+}
+
+.gs-year {
+  color: var(--gs-sub);
+  font-weight: 400;
+}
+
+.gs-date {
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.gs-sub {
+  margin-top: 2px;
+  color: var(--gs-sub);
+  font-size: 13px;
+}
+
+.gs-tag {
+  display: inline-block;
+  padding: 0 6px;
+  border: 1px solid #767676;
+  color: var(--gs-sub);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 18px;
+  white-space: nowrap;
+}
+
+.gs-tag.purple {
+  border-color: var(--gs-purple);
+  color: var(--gs-purple);
+}
+
+.gs-legend {
+  margin: 0;
+  padding: 10px 0;
+  color: var(--gs-sub);
+  font-size: 13px;
+}
+
+.gs-changes {
+  margin: 0;
+}
+
+.gs-changes > div {
+  display: grid;
+  grid-template-columns: 84px minmax(0, 1fr);
+  gap: 12px;
+  padding: 1px 0;
+  border-bottom: 1px solid var(--gs-line-light);
+  font-size: 14px;
+}
+
+.gs-changes dt,
+.gs-changes dd > .gs-sub {
+  padding: 11px 0;
+}
+
+.gs-changes dt {
+  color: var(--gs-sub);
+  font-weight: 400;
+}
+
+.gs-changes dd {
+  margin: 0;
+}
+
+.gs-changes ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* 제목 링크가 줄 전체를 덮는다 (stretched-link) — 누르는 높이 44px */
+.gs-changes li {
+  position: relative;
+  min-height: 44px;
+  padding: 11px 0;
+}
+
+/* "전날 9위"가 중간에서 끊기지 않게 */
+.gs-changes .gs-sub {
+  white-space: nowrap;
+}
+
+.gs-changes dd > .gs-sub {
+  display: block;
+  margin-top: 0;
+  font-size: 14px;
+}
+
+/* ---------- 영화 찾기 (03_movies) ---------- */
+.gs-find {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 12px;
+  margin-bottom: 12px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--gs-line-light);
+}
+
+.gs-find-item {
+  flex: 1 1 120px;
+  min-width: 0;
+}
+
+.gs-find-item.wide {
+  flex: 3 1 260px;
+}
+
+.gs-find-item label {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--gs-sub);
+  font-size: 13px;
+}
+
+.gs-find .gs-btn-primary {
+  justify-content: center;
+}
+
+.gs-pages {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px;
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.gs-pages a,
+.gs-pages span {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 10px;
+  color: var(--gs-ink);
+  text-decoration: none;
+}
+
+.gs-pages .on {
+  background: var(--gs-ink);
+  color: #FFFFFF;
+  font-weight: 700;
+}
+
+/* ---------- 영화 상세 (03_movies, 시안 MovieDetail3) ---------- */
+.gs-crumb {
+  display: flex;
+  margin: 0 0 8px;
+  padding: 0;
+  list-style: none;
+  color: #B4B6BE;
+  font-size: 13px;
+}
+
+.gs-crumb li {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  min-height: 44px;
+}
+
+.gs-crumb li + li::before {
+  content: "|";
+  margin: 0 10px;
+  color: #6A6C75;
+}
+
+.gs-crumb a {
+  display: inline-flex;
+  align-items: center;
+  min-width: 24px;
+  min-height: 44px;
+  color: #B4B6BE;
+}
+
+/* 긴 제목은 한 줄에서 자른다 — 바로 아래에 온전한 제목이 있다 */
+.gs-crumb .now {
+  display: block;
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  color: #FFFFFF;
+  line-height: 44px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.gs-state {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 6px;
+  color: #B4B6BE;
+  font-size: 13px;
+}
+
+.gs-tag.inv {
+  border-color: #FFFFFF;
+  color: #FFFFFF;
+}
+
+.gs-detail .gs-hero-title {
+  display: block;
+}
+
+.gs-en {
+  margin: 2px 0 0;
+  color: #B4B6BE;
+  font-size: 14px;
+}
+
+.gs-info {
+  display: inline-block;
+}
+
+.gs-basis {
+  margin: 24px 0 8px;
+  color: #B4B6BE;
+  font-size: 13px;
+}
+
+.gs-hero-nums.four > div:first-child {
+  padding-left: 0;
+  border-left: 0;
+}
+
+.gs-hero-nums.four b {
+  font-size: 32px;
+}
+
+.gs-tabs {
+  display: flex;
+  background: var(--gs-ink);
+}
+
+.gs-tabs[hidden] {
+  display: none;
+}
+
+.gs-tabs button,
+.gs-tabs a {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  border: 0;
+  background: none;
+  color: #9A9A9A;
+  font-size: 15px;
+  text-decoration: none;
+}
+
+.gs-tabs a.on,
+.gs-tabs button[aria-selected="true"] {
+  color: #FFFFFF;
+  font-weight: 700;
+}
+
+.gs-tabs a:focus-visible,
+.gs-tabs button:focus-visible {
+  outline: 2px solid #BDB7F0;
+  outline-offset: -4px;
+}
+
+.gs-chart {
+  height: 360px;
+  margin-top: 16px;
+}
+
+.gs-key {
+  display: inline-block;
+  width: 14px;
+  height: 10px;
+  background: #8A8A8A;
+}
+
+.gs-key.line {
+  height: 3px;
+  background: var(--gs-purple);
+  vertical-align: middle;
+}
+
+.gs-trend tr.gap td {
+  padding-left: 12px;
+  background: var(--gs-bg-soft);
+  color: var(--gs-sub);
+  font-size: 13px;
+}
+
+@media (hover: hover) {
+  .gs-cell-link:hover .gs-ttl,
+  .gs-changes li:hover .gs-ttl,
+  .gs-hero-title a:hover,
+  .gs-pages a:hover {
+    text-decoration: underline;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .gs-find-item,
+  .gs-find .gs-btn-primary {
+    flex: 1 1 40%;
+  }
+
+  .gs-find-item.wide {
+    flex: 1 1 100%;
+  }
+
+  .gs-chart {
+    height: 260px;
+  }
+}
+
+/* ---------- 흥행 비교·관객 돌파 (06_compare, 시안 Compare3·MovieDetail3) ---------- */
+.gs-cmp-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 12px 24px;
+  margin-bottom: 16px;
+}
+
+.gs-add {
+  flex: 0 1 400px;
+  min-width: 0;
+}
+
+.gs-add label {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--gs-sub);
+  font-size: 13px;
+}
+
+.gs-add-row {
+  display: flex;
+  gap: 8px;
+}
+
+.gs-add-row .gs-btn-primary {
+  flex: none;
+  white-space: nowrap;
+}
+
+.gs-add .form-control:disabled {
+  background: var(--gs-bg-soft);
+  color: #6B6B6B;
+}
+
+.gs-found {
+  margin: 24px 0;
+}
+
+.gs-pick-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--gs-line);
+}
+
+.gs-pick-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  min-height: 48px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--gs-line-light);
+  color: var(--gs-ink);
+  text-decoration: none;
+}
+
+.gs-pick-row > span:last-child {
+  flex: none;
+}
+
+.gs-pick-name {
+  min-width: 0;
+}
+
+.gs-picks {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: 0 0 24px;
+  padding: 0;
+  list-style: none;
+  border-top: 2px solid var(--gs-ink);
+  border-bottom: 1px solid var(--gs-line-light);
+}
+
+.gs-picks li {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  min-width: 0;
+  padding: 16px;
+  border-left: 1px solid var(--gs-line-light);
+}
+
+.gs-picks li:first-child {
+  padding-left: 0;
+  border-left: 0;
+}
+
+.gs-picks li.none {
+  align-items: center;
+  min-height: 92px;
+  color: var(--gs-sub);
+}
+
+.gs-picks li.none b {
+  font-size: 20px;
+}
+
+.gs-pick-body {
+  position: relative; /* 제목 링크가 이 칸 전체를 덮는다 */
+  flex: 1;
+  min-width: 0;
+}
+
+.gs-pick-acc {
+  margin-top: 4px;
+  font-size: 14px;
+}
+
+.gs-pick-acc b {
+  font-size: 18px;
+  font-variant-numeric: tabular-nums;
+}
+
+.gs-pick-note::before {
+  content: "· ";
+}
+
+.gs-drop {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  min-height: 44px;
+  margin-top: -10px;
+  color: var(--gs-sub);
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+/* 영화마다 선 모양 — 고른 영화 줄이 차트의 범례를 겸한다 */
+.gs-line {
+  flex: none;
+  width: 28px;
+  height: 0;
+  margin-top: 11px;
+  border-top: 3px solid #55489E;
+}
+
+.gs-line.l1 {
+  border-top: 2px solid #111111;
+}
+
+.gs-line.l2 {
+  border-top: 2px dashed #8A8A8A;
+}
+
+.gs-line.sm {
+  display: block;
+  width: 22px;
+  margin: 0 0 6px auto;
+}
+
+.gs-cmp-cols {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 24px 40px;
+  margin-top: 12px;
+}
+
+.gs-rank.gs-cmp {
+  table-layout: fixed;
+}
+
+.gs-rank.gs-cmp thead td,
+.gs-rank.gs-cmp thead th {
+  padding: 10px 8px;
+  background: var(--gs-bg-soft);
+  border-bottom: 1px solid var(--gs-line);
+  white-space: normal;
+  vertical-align: bottom;
+}
+
+.gs-rank.gs-cmp thead td {
+  width: 72px;
+}
+
+.gs-cmp thead .gs-ttl {
+  font-size: 13px;
+}
+
+.gs-rank.gs-cmp tbody th {
+  padding: 10px 8px;
+  background: none;
+  border-bottom: 1px solid var(--gs-line-light);
+  color: var(--gs-ink);
+  font-size: 15px;
+  text-align: left;
+}
+
+.gs-rank.gs-cmp tbody td {
+  padding: 10px 8px;
+  white-space: normal;
+}
+
+.gs-cmp td.none {
+  color: var(--gs-sub);
+  font-size: 13px;
+}
+
+.gs-all {
+  margin-top: 20px;
+}
+
+.gs-all summary {
+  min-height: 44px;
+  line-height: 44px;
+  cursor: pointer;
+}
+
+.gs-detail-act {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 16px 0 0;
+}
+
+.gs-btn-light {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 20px;
+  background: #BDB7F0;
+  color: #111111;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.gs-btn-light:focus-visible {
+  outline: 2px solid #FFFFFF;
+  outline-offset: 2px;
+}
+
+.gs-mile ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 2px solid var(--gs-ink);
+}
+
+.gs-mile li {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 0 10px 24px;
+  color: var(--gs-sub);
+  font-size: 14px;
+}
+
+/* 채운 점은 넘은 기준, 빈 점은 아직 */
+.gs-mile li::before {
+  content: "";
+  position: absolute;
+  top: 16px;
+  left: 4px;
+  z-index: 1;
+  width: 11px;
+  height: 11px;
+  border: 2px solid #8A8A8A;
+  border-radius: 50%;
+  background: #FFFFFF;
+}
+
+.gs-mile li.done::before {
+  border-color: var(--gs-purple);
+  background: var(--gs-purple);
+}
+
+.gs-mile li::after {
+  content: "";
+  position: absolute;
+  top: 20px;
+  bottom: -20px;
+  left: 9px;
+  width: 1px;
+  background: var(--gs-line);
+}
+
+.gs-mile li:last-child::after {
+  display: none;
+}
+
+.gs-mile li b {
+  color: var(--gs-ink);
+  font-size: 16px;
+  white-space: nowrap;
+}
+
+.gs-mile li strong {
+  color: var(--gs-ink);
+}
+
+.gs-mile li span {
+  text-align: right;
+}
+
+.gs-news {
+  margin-top: 32px;
+}
+
+.gs-news ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.gs-news li {
+  position: relative;
+  padding: 11px 0;
+  border-bottom: 1px solid var(--gs-line-light);
+  font-size: 14px;
+}
+
+@media (hover: hover) {
+  .gs-pick-row[href]:hover .gs-pick-name,
+  .gs-news li:hover .gs-ttl,
+  .gs-picks .gs-ttl:hover {
+    text-decoration: underline;
+  }
+
+  .gs-tabs a:hover {
+    color: #FFFFFF;
+  }
+
+  .gs-btn-light:hover {
+    background: #D3CFF6;
+    color: #111111;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .gs-add {
+    flex: 1 1 100%;
+  }
+
+  .gs-picks,
+  .gs-cmp-cols {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .gs-picks li,
+  .gs-picks li:first-child {
+    padding: 12px 0;
+    border-top: 1px solid var(--gs-line-light);
+    border-left: 0;
+  }
+
+  .gs-picks li:first-child {
+    border-top: 0;
+  }
+
+  .gs-picks li.none {
+    min-height: 56px;
+  }
+}
+
+/* ---------- 회원 (04_member) ---------- */
+.gs-narrow {
+  max-width: 440px;
+  margin: 16px auto 24px;
+}
+
+.gs-form {
+  padding-top: 20px;
+  border-top: 2px solid var(--gs-ink);
+}
+
+.gs-form-row {
+  margin-bottom: 18px;
+}
+
+.gs-form-row label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.gs-form-row .gs-help {
+  margin: 6px 0 0;
+  font-size: 13px;
+}
+
+.gs-field.is-bad {
+  border-color: #B3001B;
+}
+
+.gs-btn-wide {
+  justify-content: center;
+  width: 100%;
+}
+
+.gs-form-foot {
+  margin: 16px 0 0;
+  color: var(--gs-sub);
+  font-size: 14px;
+  text-align: center;
+}
+
+.gs-form-foot a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 6px;
+  color: var(--gs-ink);
+  font-weight: 700;
+}
+
+.gs-form-error {
+  margin: 0 0 16px;
+  padding: 12px 14px;
+  border: 1px solid #B3001B;
+  color: #B3001B;
+  font-weight: 700;
+}
+
+.gs-narrow .gs-notice a {
+  padding: 13px 0;
+  color: var(--gs-ink);
+  font-weight: 700;
+}
+
+.gs-util-name {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.gs-logout {
+  margin: 0;
+}
+
+.gs-guest {
+  margin-bottom: 32px;
+}
+
+.gs-guest p {
+  margin: 8px 0 12px;
+  color: var(--gs-sub);
+  font-size: 14px;
+}
+
+.gs-guest .gs-guest-btns {
+  display: flex;
+  gap: 8px;
+}
+
+.gs-btn-line {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 20px;
+  border: 1px solid var(--gs-ink);
+  color: var(--gs-ink);
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+@media (hover: hover) {
+  .gs-btn-line:hover {
+    background: var(--gs-bg-soft);
+    color: var(--gs-ink);
+  }
+}
+
+@media (min-width: 992px) {
+  .gs-util-name {
+    max-width: 180px;
+    padding: 0 10px;
+    font-size: 13px;
+  }
+}
+
+/* ---------- 관람 기록·보고 싶은 영화 (05_watch-wish) ---------- */
+.gs-my-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  margin-bottom: 16px;
+}
+
+.gs-my-head h1 {
+  margin: 0;
+}
+
+.gs-my-tabs {
+  margin-bottom: 24px;
+}
+
+.gs-watch td {
+  padding-top: 14px;
+  padding-bottom: 14px;
+  vertical-align: top;
+}
+
+.gs-watch .gs-date {
+  width: 180px;
+}
+
+.gs-watch .r {
+  width: 72px;
+}
+
+.gs-watch .r:last-child {
+  width: 128px;
+}
+
+.gs-watch .num {
+  font-size: 17px;
+}
+
+.gs-review {
+  margin: 6px 0 0;
+  overflow-wrap: anywhere;
+}
+
+.gs-acts {
+  display: flex;
+  justify-content: flex-end;
+  gap: 4px;
+  margin: -10px 0;
+}
+
+.gs-acts form {
+  margin: 0;
+}
+
+.gs-acts a,
+.gs-acts button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 8px;
+  border: 0;
+  background: none;
+  color: var(--gs-sub);
+  font-size: 14px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.gs-acts a:focus-visible,
+.gs-acts button:focus-visible {
+  outline: 2px solid var(--gs-purple);
+  outline-offset: -4px;
+}
+
+.gs-undo {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0 12px;
+  padding-top: 0;
+  padding-bottom: 0;
+}
+
+.gs-undo p,
+.gs-undo form {
+  margin: 0;
+}
+
+.gs-undo p {
+  padding: 12px 0;
+  overflow-wrap: anywhere;
+}
+
+.gs-undo button {
+  min-height: 44px;
+  padding: 0 4px;
+  border: 0;
+  background: none;
+  color: var(--gs-ink);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.gs-form-label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.gs-form-movie {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.gs-form-change {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin: -12px 0 -12px 6px;
+  color: var(--gs-ink);
+  font-size: 14px;
+}
+
+.gs-form-btns {
+  display: flex;
+  gap: 8px;
+}
+
+.gs-form-btns .gs-btn-primary {
+  flex: 1;
+  justify-content: center;
+}
+
+.gs-detail-act form {
+  margin: 0;
+}
+
+.gs-btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 20px;
+  border: 1px solid #FFFFFF;
+  background: none;
+  color: #FFFFFF;
+  font-weight: 700;
+  white-space: pre;
+  text-decoration: none;
+}
+
+.gs-btn-ghost.on {
+  background: #FFFFFF;
+  color: #111111;
+}
+
+.gs-btn-ghost:focus-visible {
+  outline: 2px solid #BDB7F0;
+  outline-offset: 2px;
+}
+
+.gs-mine {
+  margin: 12px 0 0;
+  font-size: 14px;
+}
+
+.gs-mine a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin: -12px 0;
+  color: #FFFFFF;
+  font-weight: 700;
+}
+
+.gs-mine a:focus-visible {
+  outline: 2px solid #BDB7F0;
+}
+
+@media (hover: hover) {
+  .gs-acts a:hover,
+  .gs-acts button:hover {
+    color: var(--gs-ink);
+  }
+
+  .gs-watch .gs-ttl:hover,
+  .gs-wish .gs-ttl:hover {
+    text-decoration: underline;
+  }
+
+  .gs-btn-ghost:hover {
+    background: #FFFFFF;
+    color: #111111;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .gs-watch thead,
+  .gs-wish thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .gs-watch tr,
+  .gs-wish tr {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    padding: 12px 0 4px;
+    border-bottom: 1px solid var(--gs-line-light);
+  }
+
+  .gs-rank.gs-watch td,
+  .gs-rank.gs-wish td {
+    padding: 0;
+    border: 0;
+  }
+
+  .gs-watch .gs-date {
+    grid-area: 1 / 1;
+    width: auto;
+    white-space: normal;
+  }
+
+  .gs-watch .gs-date .gs-sub {
+    display: inline-block;
+    margin-left: 8px;
+  }
+
+  .gs-watch .r,
+  .gs-watch .r:last-child {
+    width: auto;
+  }
+
+  .gs-watch td:nth-child(3) {
+    grid-area: 1 / 2;
+  }
+
+  .gs-watch td:nth-child(2) {
+    grid-area: 2 / 1 / 3 / 3;
+    margin-top: 4px;
+  }
+
+  .gs-watch td:nth-child(4) {
+    grid-area: 3 / 1 / 4 / 3;
+  }
+
+  .gs-wish td.lg {
+    display: none;
+  }
+
+  .gs-wish td:first-child {
+    grid-area: 1 / 1 / 2 / 3;
+  }
+
+  .gs-wish td:last-child {
+    grid-area: 2 / 1 / 3 / 3;
+  }
+
+  .gs-watch .gs-acts,
+  .gs-wish .gs-acts {
+    margin: 0;
+  }
+}
+
+/* ---------- 날짜 이동·안내 ---------- */
+.gs-datenav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.gs-datenav .pick {
+  display: flex;
+  gap: 8px;
+}
+
+.gs-datenav .pick .form-control {
+  width: 170px;
+}
+
+.gs-step {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-width: 88px;
+  min-height: 44px;
+  padding: 0 14px;
+  border: 1px solid var(--gs-line);
+  color: var(--gs-ink);
+  text-decoration: none;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.gs-step.off {
+  background: var(--gs-bg-soft);
+  color: #6B6B6B;
+}
+
+.gs-notice {
+  margin: 0 0 20px;
+  padding: 12px 14px;
+  background: var(--gs-bg-soft);
+}
+
+.gs-empty {
+  margin-bottom: 20px;
+  padding: 20px 0;
+  border-top: 2px solid var(--gs-ink);
+  border-bottom: 1px solid var(--gs-line-light);
+}
+
+.gs-empty a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+@media (hover: hover) {
+  .gs-top-head h2 a:hover {
+    color: var(--gs-purple);
+  }
+
+  .gs-more:hover {
+    color: var(--gs-ink);
+    text-decoration: underline;
+  }
+
+  .gs-step[href]:hover {
+    border-color: var(--gs-ink);
+    color: var(--gs-ink);
+  }
+}
+
+@media (max-width: 991.98px) {
+  .gs-cols {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .gs-hero-nums > div:first-child {
+    padding-left: 0;
+    border-left: 0;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .gs-rank .lg {
+    display: none;
+  }
+
+  .gs-rank .sm {
+    display: block;
+  }
+
+  /* 머리글은 눈에만 안 보이게 — 화면 읽기 프로그램에는 남긴다 */
+  .gs-rank thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .gs-rank td {
+    padding: 10px 0;
+  }
+
+  .gs-rank .rk {
+    width: 44px;
+    padding-right: 8px;
+  }
+
+  .gs-rank .rk b {
+    font-size: 17px;
+  }
+
+  .gs-rank .num {
+    font-weight: 700;
+  }
+
+  .gs-rank td.r {
+    padding-left: 12px;
+  }
+
+  .gs-hero {
+    padding: 16px 0;
+  }
+
+  .gs-hero-head h1 {
+    font-size: 17px;
+  }
+
+  .gs-hero-head a {
+    margin-left: 6px;
+  }
+
+  .gs-hero-title {
+    font-size: 24px;
+  }
+
+  .gs-hero-sub {
+    font-size: 13px;
+  }
+
+  /* 누적 관객만 크게 한 줄, 그날 관객·스크린은 두 칸 (HomeMobile3) */
+  .gs-hero-nums {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: 100%;
+    row-gap: 10px;
+  }
+
+  .gs-hero-nums > div {
+    padding: 0 16px;
+    border-left: 0;
+  }
+
+  .gs-hero-nums > div:first-child {
+    padding-left: 0;
+  }
+
+  .gs-hero-nums > div:last-child {
+    border-left: 1px solid #45464E;
+  }
+
+  .gs-hero-nums .acc {
+    grid-column: 1 / -1;
+    order: -1;
+    padding-left: 0;
+  }
+
+  .gs-hero-nums b {
+    font-size: 20px;
+  }
+
+  .gs-hero-nums .acc b {
+    font-size: 30px;
+  }
+
+  .gs-datenav .pick {
+    order: 3;
+    width: 100%;
+  }
+
+  .gs-datenav .pick .form-control {
+    flex: 1;
+    width: auto;
+  }
+
+  .gs-step {
+    flex: 1;
+  }
+
+  /* 영화 상세: 숫자 4개를 두 칸씩, 추이 표는 좁아도 머리글을 둔다 */
+  .gs-hero-nums.four > div {
+    padding: 0 12px;
+  }
+
+  .gs-hero-nums.four > div:nth-child(odd) {
+    padding-left: 0;
+    border-left: 0;
+  }
+
+  .gs-hero-nums.four > div:nth-child(even) {
+    border-left: 1px solid #45464E;
+  }
+
+  .gs-hero-nums.four b {
+    font-size: 24px;
+  }
+
+  .gs-rank.gs-trend thead {
+    position: static;
+    width: auto;
+    height: auto;
+    overflow: visible;
+    clip-path: none;
+  }
+
+  .gs-rank.gs-trend th {
+    padding: 8px 0 8px 8px;
+  }
+
+  .gs-rank.gs-trend td {
+    padding: 10px 0 10px 8px;
+    font-size: 14px;
+  }
+
+  .gs-rank.gs-trend th:first-child,
+  .gs-rank.gs-trend tr[data-day] td:first-child {
+    padding-left: 0;
+  }
+
+  /* 비교 표: 좁아도 머리글을 두고 글자를 줄인다 */
+  .gs-rank.gs-cmp thead {
+    position: static;
+    width: auto;
+    height: auto;
+    overflow: visible;
+    clip-path: none;
+  }
+
+  .gs-rank.gs-cmp thead td {
+    width: 52px;
+  }
+
+  .gs-rank.gs-cmp thead th,
+  .gs-rank.gs-cmp tbody td {
+    padding: 8px 0 8px 6px;
+    font-size: 13px;
+  }
+
+  .gs-rank.gs-cmp tbody th {
+    padding: 8px 0;
+    font-size: 13px;
+  }
+
+  .gs-cmp thead .gs-ttl {
+    font-size: 12px;
+    -webkit-line-clamp: 3;
   }
 }

@@ -1,0 +1,89 @@
+
+
+
+
+
+
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>박스오피스 — 객석</title>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css">
+
+<link rel="stylesheet" href="gaekseok.css">
+<link rel="stylesheet" href="03_new.css">
+</head>
+<body class="d-flex flex-column min-vh-100">
+
+
+
+
+
+<header class="gs-header">
+  <div class="container gs-container gs-top d-flex flex-wrap align-items-center">
+    <a class="gs-logo" href="/gaekseok/">객석</a>
+
+    
+    <div class="d-flex d-lg-none ms-auto">
+      <button type="button" class="gs-icon-btn" data-bs-toggle="collapse" data-bs-target="#gsSearch"
+              aria-controls="gsSearch" aria-expanded="false" aria-label="영화 검색 열기">
+        <i class="bi bi-search" aria-hidden="true"></i>
+      </button>
+      <button type="button" class="gs-icon-btn" data-bs-toggle="collapse" data-bs-target="#gsMy"
+              aria-controls="gsMy" aria-expanded="false" aria-label="내 메뉴 열기">
+        <i class="bi bi-list" aria-hidden="true"></i>
+      </button>
+    </div>
+
+    
+    <form id="gsSearch" class="collapse d-lg-flex gs-search" role="search" action="/gaekseok/movies" method="get">
+      <label for="gsQ" class="visually-hidden">영화 제목 검색</label>
+      <div class="input-group gs-search-box">
+        <input id="gsQ" class="form-control" type="search" name="q" placeholder="영화 제목으로 찾기"
+               value="">
+        <button class="btn gs-search-btn" type="submit" aria-label="검색">
+          <i class="bi bi-search" aria-hidden="true"></i>
+        </button>
+      </div>
+    </form>
+
+    <nav id="gsMy" class="collapse d-lg-flex gs-util" aria-label="내 메뉴">
+      
+        
+        
+          <a class="gs-util-link" href="/gaekseok/login">로그인</a>
+          <a class="gs-util-link" href="/gaekseok/join">회원가입</a>
+        
+      
+    </nav>
+  </div>
+
+  <nav class="gs-gnb" aria-label="주 메뉴">
+    <div class="container gs-container">
+      <ul class="nav justify-content-center flex-nowrap">
+        <li class="nav-item"><a class="nav-link" href="/gaekseok/boxoffice">박스오피스</a></li>
+        <li class="nav-item"><a class="nav-link active" href="/gaekseok/movies" aria-current="page">영화 찾기</a></li>
+        <li class="nav-item"><a class="nav-link" href="/gaekseok/compare">흥행 비교</a></li>
+        <li class="nav-item"><a class="nav-link" href="/gaekseok/stats">통계</a></li>
+      </ul>
+    </div>
+  </nav>
+</header>
+
+
+<main class="flex-grow-1"><div class="container gs-container py-4"><h1 class="h4 fw-bold mb-3">영화 찾기</h1><form class="gs-find" role="search"><div class="gs-f wide"><label for="q">제목</label><input id="q" type="search" class="form-control gs-field" value="" placeholder="한글·영어 제목, 띄어쓰기 없이도" maxlength="100"></div><div class="gs-f"><label for="genre">장르</label><select id="genre" class="form-select gs-field"><option value="">전체</option><option>SF</option><option>가족</option><option>공연</option><option>공포(호러)</option><option>기타</option><option>다큐멘터리</option><option>드라마</option><option>멜로/로맨스</option><option>뮤지컬</option><option>미스터리</option><option>범죄</option><option>사극</option><option>스릴러</option><option>애니메이션</option><option>액션</option><option>어드벤처</option><option>전쟁</option><option>코미디</option><option>판타지</option></select></div><div class="gs-f"><label for="nation">국가</label><select id="nation" class="form-select gs-field"><option value="">전체</option><option>남아프리카공화국</option><option>네덜란드</option><option>대만</option><option>덴마크</option><option>독일</option><option>미국</option><option>브라질</option><option>스위스</option><option>스페인</option><option>아일랜드</option><option>영국</option><option>오스트리아</option><option>일본</option><option>중국</option><option>캐나다</option><option>프랑스</option><option>한국</option><option>호주</option><option>홍콩</option></select></div><div class="gs-f"><label for="year">개봉연도</label><select id="year" class="form-select gs-field"><option value="">전체</option><option>2026</option><option>2025</option><option>2024</option><option>2023</option><option>2022</option><option>2021</option><option>2019</option><option>2018</option><option>2017</option><option>2016</option><option>2015</option><option>2014</option><option>2012</option><option>2010</option><option>2007</option><option>2005</option><option>2004</option><option>2003</option><option>1998</option><option>1996</option><option>1995</option><option>미상</option></select></div><div class="gs-f"><label for="sort">정렬</label><select id="sort" class="form-select gs-field"><option>누적 관객순</option><option>개봉일순</option><option>최고 순위순</option></select></div><button class="gs-btn-primary" type="button">찾기</button></form><div class="gs-top-head"><h2>234편</h2><span class="gs-sub">저장된 자료에서 10위 안에 든 적 있는 영화</span></div><table class="gs-rank gs-list"><caption class="visually-hidden">찾은 영화</caption><thead><tr><th scope="col">영화</th><th scope="col" class="lg">개봉일</th><th scope="col" class="r">누적 관객</th><th scope="col" class="r lg">최고 순위</th><th scope="col" class="r lg">10위 안</th></tr></thead><tbody><tr><td><a class="gs-ttl gs-link" href="#">왕과 사는 남자 <span class="gs-year">(2026)</span></a><div class="gs-sub">사극, 드라마 · 한국</div></td><td class="lg gs-date">2026.02.04</td><td class="r"><span class="num">16,924,757</span><div class="gs-sub sm">최고 1위</div></td><td class="r lg">1위</td><td class="r lg">63일</td></tr><tr><td><a class="gs-ttl gs-link" href="#">오디세이 <span class="gs-year">(2026)</span></a><div class="gs-sub">액션, 드라마, 어드벤처 · 미국</div></td><td class="lg gs-date">2026.08.05</td><td class="r"><span class="num">12,339,002</span><div class="gs-sub sm">최고 1위</div></td><td class="r lg">1위</td><td class="r lg">92일</td></tr><tr><td><a class="gs-ttl gs-link" href="#">보헤미안 랩소디 <span class="gs-year">(2018)</span></a><div class="gs-sub">드라마 · 미국</div></td><td class="lg gs-date">2018.10.31</td><td class="r"><span class="num">9,955,715</span><div class="gs-sub sm">최고 9위</div></td><td class="r lg">9위</td><td class="r lg">4일</td></tr><tr><td><a class="gs-ttl gs-link" href="#">스파이더맨: 브랜드 뉴 데이 <span class="gs-year">(2026)</span></a><div class="gs-sub">액션, 어드벤처, 판타지 · 미국</div></td><td class="lg gs-date">2026.07.29</td><td class="r"><span class="num">9,046,949</span><div class="gs-sub sm">최고 1위</div></td><td class="r lg">1위</td><td class="r lg">65일</td></tr><tr><td><a class="gs-ttl gs-link" href="#">주토피아 2 <span class="gs-year">(2025)</span></a><div class="gs-sub">애니메이션 · 미국</div></td><td class="lg gs-date">2025.11.26</td><td class="r"><span class="num">8,556,226</span><div class="gs-sub sm">최고 2위</div></td><td class="r lg">2위</td><td class="r lg">30일</td></tr><tr><td><a class="gs-ttl gs-link" href="#">탑건: 매버릭 <span class="gs-year">(2022)</span></a><div class="gs-sub">액션 · 미국</div></td><td class="lg gs-date">2022.06.22</td><td class="r"><span class="num">8,275,966</span><div class="gs-sub sm">최고 6위</div></td><td class="r lg">6위</td><td class="r lg">7일</td></tr><tr><td><a class="gs-ttl gs-link" href="#">아바타: 불과 재 <span class="gs-year">(2025)</span></a><div class="gs-sub">SF, 액션, 어드벤처 · 미국</div></td><td class="lg gs-date">2025.12.17</td><td class="r"><span class="num">6,655,401</span><div class="gs-sub sm">최고 1위</div></td><td class="r lg">1위</td><td class="r lg">31일</td></tr><tr><td><a class="gs-ttl gs-link" href="#">군체 <span class="gs-year">(2026)</span></a><div class="gs-sub">액션, 스릴러 · 한국</div></td><td class="lg gs-date">2026.05.21</td><td class="r"><span class="num">5,951,762</span><div class="gs-sub sm">최고 1위</div></td><td class="r lg">1위</td><td class="r lg">72일</td></tr><tr><td><a class="gs-ttl gs-link" href="#">극장판 귀멸의 칼날: 무한성편 <span class="gs-year">(2025)</span></a><div class="gs-sub">애니메이션 · 일본</div></td><td class="lg gs-date">2025.08.22</td><td class="r"><span class="num">5,822,718</span><div class="gs-sub sm">최고 4위</div></td><td class="r lg">4위</td><td class="r lg">17일</td></tr><tr><td><a class="gs-ttl gs-link" href="#">좀비딸 <span class="gs-year">(2025)</span></a><div class="gs-sub">코미디, 드라마 · 한국</div></td><td class="lg gs-date">2025.07.30</td><td class="r"><span class="num">5,641,602</span><div class="gs-sub sm">최고 10위</div></td><td class="r lg">10위</td><td class="r lg">1일</td></tr><tr><td><a class="gs-ttl gs-link" href="#">더 퍼스트 슬램덩크 <span class="gs-year">(2023)</span></a><div class="gs-sub">애니메이션 · 일본</div></td><td class="lg gs-date">2023.01.04</td><td class="r"><span class="num">4,920,836</span><div class="gs-sub sm">최고 8위</div></td><td class="r lg">8위</td><td class="r lg">7일</td></tr><tr><td><a class="gs-ttl gs-link" href="#">호프 <span class="gs-year">(2026)</span></a><div class="gs-sub">SF, 스릴러, 액션 · 한국</div></td><td class="lg gs-date">2026.07.15</td><td class="r"><span class="num">4,584,263</span><div class="gs-sub sm">최고 1위</div></td><td class="r lg">1위</td><td class="r lg">58일</td></tr><tr><td><a class="gs-ttl gs-link" href="#">라라랜드 <span class="gs-year">(2016)</span></a><div class="gs-sub">드라마, 뮤지컬, 멜로/로맨스 · 미국</div></td><td class="lg gs-date">2016.12.07</td><td class="r"><span class="num">3,924,884</span><div class="gs-sub sm">최고 3위</div></td><td class="r lg">3위</td><td class="r lg">15일</td></tr><tr><td><a class="gs-ttl gs-link" href="#">비긴 어게인 <span class="gs-year">(2014)</span></a><div class="gs-sub">멜로/로맨스 · 미국</div></td><td class="lg gs-date">2014.08.13</td><td class="r"><span class="num">3,742,629</span><div class="gs-sub sm">최고 8위</div></td><td class="r lg">8위</td><td class="r lg">10일</td></tr><tr><td><a class="gs-ttl gs-link" href="#">암살자(들) <span class="gs-year">(2026)</span></a><div class="gs-sub">범죄, 드라마 · 한국</div></td><td class="lg gs-date">2026.09.23</td><td class="r"><span class="num">3,479,992</span><div class="gs-sub sm">최고 1위</div></td><td class="r lg">1위</td><td class="r lg">52일</td></tr><tr><td><a class="gs-ttl gs-link" href="#">극장판 체인소 맨: 레제편 <span class="gs-year">(2025)</span></a><div class="gs-sub">애니메이션, 액션, 어드벤처 · 일본</div></td><td class="lg gs-date">2025.09.24</td><td class="r"><span class="num">3,464,574</span><div class="gs-sub sm">최고 9위</div></td><td class="r lg">9위</td><td class="r lg">2일</td></tr><tr><td><a class="gs-ttl gs-link" href="#">살목지 <span class="gs-year">(2026)</span></a><div class="gs-sub">공포(호러), 스릴러 · 한국</div></td><td class="lg gs-date">2026.04.08</td><td class="r"><span class="num">3,232,828</span><div class="gs-sub sm">최고 1위</div></td><td class="r lg">1위</td><td class="r lg">51일</td></tr><tr><td><a class="gs-ttl gs-link" href="#">극장판 치이카와: 인어 섬의 비밀 <span class="gs-year">(2026)</span></a><div class="gs-sub">애니메이션 · 일본</div></td><td class="lg gs-date">2026.09.30</td><td class="r"><span class="num">3,173,941</span><div class="gs-sub sm">최고 1위</div></td><td class="r lg">1위</td><td class="r lg">65일</td></tr><tr><td><a class="gs-ttl gs-link" href="#">토이 스토리 5 <span class="gs-year">(2026)</span></a><div class="gs-sub">애니메이션, 어드벤처, 코미디 · 미국</div></td><td class="lg gs-date">2026.06.17</td><td class="r"><span class="num">2,942,252</span><div class="gs-sub sm">최고 1위</div></td><td class="r lg">1위</td><td class="r lg">57일</td></tr><tr><td><a class="gs-ttl gs-link" href="#">프로젝트 헤일메리 <span class="gs-year">(2026)</span></a><div class="gs-sub">SF · 미국</div></td><td class="lg gs-date">2026.03.18</td><td class="r"><span class="num">2,896,778</span><div class="gs-sub sm">최고 1위</div></td><td class="r lg">1위</td><td class="r lg">58일</td></tr></tbody></table><p class="gs-legend">단위: 명 · 누적 관객은 10위 안에 있던 마지막 날까지의 값 (재개봉작은 첫 개봉 때 포함)</p><nav aria-label="페이지"><ul class="gs-pages"><li><span class="off">‹ 이전</span></li><li><span class="on" aria-current="page">1</span></li><li><a href="#">2</a></li><li><a href="#">3</a></li><li><a href="#">4</a></li><li><a href="#">5</a></li><li><a href="#">다음 ›</a></li></ul></nav></div></main><footer class="gs-footer mt-auto">
+  <div class="container gs-container d-flex flex-wrap justify-content-between gap-2">
+    <span>데이터 출처: <a href="https://www.kobis.or.kr/kobisopenapi/homepg/main/main.do" target="_blank" rel="noopener noreferrer">영화진흥위원회 영화관입장권 통합전산망 오픈API</a></span>
+    <span>웹서비스 개발 과제용 비상업 서비스입니다</span>
+  </div>
+</footer>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
+

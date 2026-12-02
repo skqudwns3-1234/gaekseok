@@ -19,3 +19,6 @@ bin/
 db.properties
 api.properties
 !*.properties.example
+
+# KOBIS 응답 원본 — 저장소에 두지 않는다 (api-spec A절, 이용약관). 확인용으로 이 PC에만 둠
+src/test/resources/kobis/

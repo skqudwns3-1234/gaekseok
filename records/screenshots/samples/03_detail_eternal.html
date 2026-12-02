@@ -1,0 +1,95 @@
+
+
+
+
+
+
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>박스오피스 — 객석</title>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css">
+
+<link rel="stylesheet" href="gaekseok.css">
+<link rel="stylesheet" href="03_new.css">
+</head>
+<body class="d-flex flex-column min-vh-100">
+
+
+
+
+
+<header class="gs-header">
+  <div class="container gs-container gs-top d-flex flex-wrap align-items-center">
+    <a class="gs-logo" href="/gaekseok/">객석</a>
+
+    
+    <div class="d-flex d-lg-none ms-auto">
+      <button type="button" class="gs-icon-btn" data-bs-toggle="collapse" data-bs-target="#gsSearch"
+              aria-controls="gsSearch" aria-expanded="false" aria-label="영화 검색 열기">
+        <i class="bi bi-search" aria-hidden="true"></i>
+      </button>
+      <button type="button" class="gs-icon-btn" data-bs-toggle="collapse" data-bs-target="#gsMy"
+              aria-controls="gsMy" aria-expanded="false" aria-label="내 메뉴 열기">
+        <i class="bi bi-list" aria-hidden="true"></i>
+      </button>
+    </div>
+
+    
+    <form id="gsSearch" class="collapse d-lg-flex gs-search" role="search" action="/gaekseok/movies" method="get">
+      <label for="gsQ" class="visually-hidden">영화 제목 검색</label>
+      <div class="input-group gs-search-box">
+        <input id="gsQ" class="form-control" type="search" name="q" placeholder="영화 제목으로 찾기"
+               value="">
+        <button class="btn gs-search-btn" type="submit" aria-label="검색">
+          <i class="bi bi-search" aria-hidden="true"></i>
+        </button>
+      </div>
+    </form>
+
+    <nav id="gsMy" class="collapse d-lg-flex gs-util" aria-label="내 메뉴">
+      
+        
+        
+          <a class="gs-util-link" href="/gaekseok/login">로그인</a>
+          <a class="gs-util-link" href="/gaekseok/join">회원가입</a>
+        
+      
+    </nav>
+  </div>
+
+  <nav class="gs-gnb" aria-label="주 메뉴">
+    <div class="container gs-container">
+      <ul class="nav justify-content-center flex-nowrap">
+        <li class="nav-item"><a class="nav-link" href="/gaekseok/boxoffice">박스오피스</a></li>
+        <li class="nav-item"><a class="nav-link active" href="/gaekseok/movies" aria-current="page">영화 찾기</a></li>
+        <li class="nav-item"><a class="nav-link" href="/gaekseok/compare">흥행 비교</a></li>
+        <li class="nav-item"><a class="nav-link" href="/gaekseok/stats">통계</a></li>
+      </ul>
+    </div>
+  </nav>
+</header>
+
+
+<main class="flex-grow-1"><section class="gs-hero gs-detail" aria-labelledby="t"><div class="container gs-container"><nav aria-label="위치"><ol class="gs-crumb"><li><a href="#">홈</a></li><li><a href="#">영화 찾기</a></li><li aria-current="page">이터널 선샤인</li></ol></nav><p class="gs-state"><span class="gs-tag inv">지금 9위</span><span class="gs-tag inv">재개봉 4일차</span><span>멜로/로맨스</span></p><h1 id="t" class="gs-hero-title">이터널 선샤인</h1><p class="gs-en">Eternal Sunshine</p><p class="gs-hero-sub">미셸 공드리 감독<span class="bar" aria-hidden="true">|</span>미국<span class="bar" aria-hidden="true">|</span>15세관람가<span class="bar" aria-hidden="true">|</span>107분<span class="bar" aria-hidden="true">|</span>2005.11.10 개봉</p><p class="gs-basis">2026.11.30 기준 · 10위 안에 있던 날의 기록 · 누적은 첫 개봉 때 포함</p><dl class="gs-hero-nums four"><div><dt>누적 관객</dt><dd><b>616,495</b>명</dd></div><div><dt>최고 순위</dt><dd><b>8</b>위</dd></div><div><dt>10위 안</dt><dd><b>5</b>일</dd></div><div><dt>최대 스크린</dt><dd><b>130</b>개</dd></div></dl></div></section><div class="container gs-container py-4"><h2 class="gs-section-title">흥행 추이</h2><div class="gs-tabs" role="tablist"><button role="tab" aria-selected="true" aria-controls="pc" id="tc">차트</button><button role="tab" aria-selected="false" aria-controls="pt" id="tt">표</button></div><div id="pc" role="tabpanel" aria-labelledby="tc"><div class="gs-chart"><canvas id="cv" role="img" aria-label="날짜별 관객과 누적 관객 차트. 같은 값이 표 탭에 있습니다"></canvas></div><p class="gs-legend"><span class="k bar"></span> 그날 관객 · <span class="k line"></span> 누적 관객 · 빈 곳은 10위 밖이던 날</p></div><div id="pt" role="tabpanel" aria-labelledby="tt" hidden><table class="gs-rank gs-trend" id="trend"><thead><tr><th scope="col">날짜</th><th scope="col" class="lg">개봉 후</th><th scope="col" class="r">순위</th><th scope="col" class="r">그날 관객</th><th scope="col" class="r">누적 관객</th><th scope="col" class="r lg">스크린</th></tr></thead><tbody><tr data-day="2026-01-25" data-cnt="4673" data-acc="571306"><td class="gs-date">26.01.25</td><td class="lg">1일차</td><td class="r">10위</td><td class="r">4,673</td><td class="r">571,306</td><td class="r lg">113</td></tr><tr data-day="2026-01-26" data-cnt="2108" data-acc="573414"><td class="gs-date">26.01.26</td><td class="lg">2일차</td><td class="r">10위</td><td class="r">2,108</td><td class="r">573,414</td><td class="r lg">95</td></tr><tr class="gap"><td colspan="6">26.01.27 ~ 26.11.26 · 304일 10위 밖이거나 자료 없음</td></tr><tr data-day="2026-11-27" data-cnt="2565" data-acc="606327"><td class="gs-date">26.11.27</td><td class="lg">1일차</td><td class="r">9위</td><td class="r">2,565</td><td class="r">606,327</td><td class="r lg">98</td></tr><tr class="gap"><td colspan="6">26.11.28 ~ 26.11.28 · 1일 10위 밖</td></tr><tr data-day="2026-11-29" data-cnt="5126" data-acc="614784"><td class="gs-date">26.11.29</td><td class="lg">3일차</td><td class="r">8위</td><td class="r">5,126</td><td class="r">614,784</td><td class="r lg">130</td></tr><tr data-day="2026-11-30" data-cnt="1711" data-acc="616495"><td class="gs-date">26.11.30</td><td class="lg">4일차</td><td class="r">9위</td><td class="r">1,711</td><td class="r">616,495</td><td class="r lg">105</td></tr></tbody></table></div></div></main><footer class="gs-footer mt-auto">
+  <div class="container gs-container d-flex flex-wrap justify-content-between gap-2">
+    <span>데이터 출처: <a href="https://www.kobis.or.kr/kobisopenapi/homepg/main/main.do" target="_blank" rel="noopener noreferrer">영화진흥위원회 영화관입장권 통합전산망 오픈API</a></span>
+    <span>웹서비스 개발 과제용 비상업 서비스입니다</span>
+  </div>
+</footer>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script><script>
+(function(){const tabs=[...document.querySelectorAll('[role=tab]')];tabs.forEach(t=>t.onclick=()=>tabs.forEach(u=>{const on=u===t;u.setAttribute('aria-selected',on);document.getElementById(u.getAttribute('aria-controls')).hidden=!on;}));
+const L=[],C=[],A=[];let prev=null;document.querySelectorAll('#trend tr[data-day]').forEach(r=>{const d=new Date(r.dataset.day+'T00:00:00');if(prev){const gap=Math.round((d-prev)/864e5)-1;if(gap>30){L.push('… '+gap+'일');C.push(null);A.push(null);}else for(let i=1;i<=gap;i++){const g=new Date(prev);g.setDate(g.getDate()+i);L.push((g.getMonth()+1)+'.'+g.getDate());C.push(null);A.push(null);}}
+L.push((d.getMonth()+1)+'.'+d.getDate());C.push(+r.dataset.cnt);A.push(+r.dataset.acc);prev=d;});
+const man=v=>v>=10000?(v/10000).toLocaleString('ko-KR')+'만':v.toLocaleString('ko-KR');
+new Chart(document.getElementById('cv'),{data:{labels:L,datasets:[{type:'line',label:'누적 관객',data:A,yAxisID:'y2',borderColor:'#55489E',backgroundColor:'#55489E',borderWidth:2.5,pointRadius:A.filter(v=>v!==null).length<8?4:0,pointHoverRadius:5,spanGaps:false},{type:'bar',label:'그날 관객',data:C,yAxisID:'y1',backgroundColor:'#8A8A8A'}]},options:{responsive:true,maintainAspectRatio:false,animation:false,interaction:{mode:'index',intersect:false},plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>c.dataset.label+' '+c.parsed.y.toLocaleString('ko-KR')+'명'}}},scales:{x:{grid:{display:false},ticks:{maxRotation:0,autoSkipPadding:16}},y1:{beginAtZero:true,ticks:{callback:man,maxTicksLimit:6},grid:{color:'#EAEAEA'}},y2:{position:'right',beginAtZero:true,ticks:{callback:man,maxTicksLimit:6,color:'#55489E'},grid:{display:false}}}}});})();
+</script></body>
+</html>
+

@@ -8,6 +8,7 @@ import jakarta.servlet.ServletException;
 import jakarta.servlet.ServletRequest;
 import jakarta.servlet.ServletResponse;
 import jakarta.servlet.annotation.WebFilter;
+import jakarta.servlet.http.HttpServletResponse;
 
 /**
  * 모든 요청·응답을 UTF-8로 맞추는 필터 (0-4).
@@ -27,6 +28,15 @@ public class EncodingFilter implements Filter {
         // 값을 처음 꺼내기(getParameter) 전에 정해야 효과가 있다 — 그래서 맨 앞 필터에서
         request.setCharacterEncoding(ENCODING);
         response.setCharacterEncoding(ENCODING);
+
+        // 주소 글자가 깨져 있으면(?q=%zz) 값을 처음 꺼내는 곳에서 예외가 난다. JSP 안에서 나면 500이 되므로
+        // 여기서 먼저 꺼내 보고, 깨졌으면 보낸 쪽 잘못(400)으로 끝낸다 (02 전체 점검 S9)
+        try {
+            request.getParameterMap();
+        } catch (IllegalStateException e) {
+            ((HttpServletResponse) response).sendError(HttpServletResponse.SC_BAD_REQUEST);
+            return;
+        }
 
         // 다음 단계(다른 필터 → Servlet·JSP)로 넘긴다. 빠뜨리면 모든 화면이 빈 화면이 된다
         chain.doFilter(request, response);

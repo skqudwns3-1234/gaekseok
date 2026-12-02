@@ -18,6 +18,7 @@ KOBIS(영화진흥위원회 영화관입장권 통합전산망) Open API로 박�
 1. **DB 만들기** — 이 폴더에서 한 번만 실행합니다. 이미 `boxoffice` DB가 있으면 첫 줄에서 멈춥니다(지우지 않음).
    ```
    mysql -u root -p --default-character-set=utf8mb4 -e "source db/001_init.sql"
+   mysql -u root -p --default-character-set=utf8mb4 -e "source db/002_allow_tied_rank.sql"
    ```
 2. **설정 파일 두 개 만들기** — `src/main/resources/` 에서
    - `db.properties.example` → `db.properties` 로 복사하고 `db.password` 에 본인 MySQL 비밀번호
@@ -27,13 +28,22 @@ KOBIS(영화진흥위원회 영화관입장권 통합전산망) Open API로 박�
 4. **Tomcat 11 서버에 올리기** — Servers 탭에서 Tomcat v11.0 서버에 `gaekseok` 프로젝트를 Add
 5. **실행** — Project Explorer에서 **프로젝트 `gaekseok`** 를 오른쪽 클릭 → Run As → Run on Server
    - JSP 파일을 골라 실행하면 404가 납니다. JSP는 모두 `WEB-INF/views` 아래라 주소로 직접 열 수 없게 막혀 있기 때문입니다 (`records/03_errors-and-tests.md` E05)
-6. 브라우저에서 **http://localhost:8080/gaekseok/** — 지금(0단계)은 DB 연결 확인 화면이 나옵니다
+6. 브라우저에서 **http://localhost:8080/gaekseok/** — 가장 최근 박스오피스. 날짜별은 **/gaekseok/boxoffice**. 자료가 하나도 없으면 "아직 저장된 박스오피스가 없어요."가 나오니 먼저 7번을 하세요
+
+7. **박스오피스 받기** — **http://localhost:8080/gaekseok/admin/collect** 에서 기간(한 번에 31일까지)을 정해 [수집하기]
+   - **관리자만** 들어갈 수 있습니다. 먼저 `/gaekseok/join`에서 가입한 뒤 아래를 한 번 실행하고(아이디는 본인 것), 로그아웃했다가 다시 로그인하세요
+     ```
+     mysql -u root -p boxoffice -e "UPDATE members SET role = 'ADMIN' WHERE login_id = '아이디'"
+     ```
+   - 전날 자료는 KOBIS가 오전까지 고치므로 낮 12시 뒤에 받을 수 있습니다
+   - 날짜를 골라 열면 그날만, 홈을 열면 최근 7일의 빈 날까지 저절로 받습니다 (저장된 가장 이른 날부터). 혼자 도는 자동 수집은 없으니 일주일 넘게 안 열었으면 여기서 받으세요
 
 ## 잘 안 될 때
 | 현상 | 확인할 것 |
 |---|---|
-| 첫 화면에 "DB에 연결할 수 없습니다." | MySQL이 켜져 있는지, `db.properties`의 주소·비밀번호. 자세한 원인은 Eclipse **Console**의 `[홈] DB 상태 읽기 실패: [DB …]` 줄 |
+| 첫 화면에 "DB에 연결할 수 없어요." | MySQL이 켜져 있는지, `db.properties`의 주소·비밀번호. 자세한 원인은 Eclipse **Console**의 `[홈] 박스오피스 읽기 실패: [DB …]` (날짜별은 `[날짜별]`) 줄 |
 | 새로 만든 Servlet·Filter 주소가 404 | Tomcat을 다시 시작 — 자동 다시 올림은 이미 읽은 클래스만 감시합니다 (E04) |
+| "지금은 새 자료를 받을 수 없어요." | KOBIS에 연결이 안 됐거나 그날 집계가 아직 없는 것. 10분 뒤 다시 시도합니다. 관리자 수집(7번)은 바로 다시 받을 수 있습니다 |
 | 밖에서 고친 파일이 화면에 안 바뀜 | Eclipse에서 프로젝트 새로고침(F5) 또는 자동 새로고침 설정 (E03) |
 
 ## 약관 (KOBIS Open API)
@@ -42,15 +52,16 @@ KOBIS(영화진흥위원회 영화관입장권 통합전산망) Open API로 박�
 
 ## 폴더
 ```
-db/                       번호 붙인 SQL (001_init.sql), db/test/ 확인 스크립트
+db/                       번호 붙인 SQL (001_init.sql, 002_allow_tied_rank.sql), db/test/ 확인 스크립트
 docs/                     요구사항 · 설계 · API 명세 · 테스트 케이스 · 예외 체크리스트
 spec/                     요청 단위 설계서 (기능 하나에 파일 하나)
 records/                  개발 기록 (보고서 재료)
 src/main/java/com/boxoffice/
-  controller/ dao/ dto/ filter/ util/
+  api/ controller/ dao/ dto/ filter/ service/ util/
 src/main/resources/       *.properties (Git 제외) + *.properties.example
 src/main/webapp/
-  assets/css/             gaekseok.css
+  assets/                 css/gaekseok.css, js/trend.js(흥행 추이)·compare.js(비교 차트), favicon.svg
   WEB-INF/web.xml         오류 화면 연결
-  WEB-INF/views/          JSP (common/ 공통 머리·메뉴·바닥)
+  WEB-INF/views/          JSP (common/ 공통 머리·메뉴·바닥, admin/ 수집)
+src/test/java/            확인용 main 클래스 (*Check)
 ```

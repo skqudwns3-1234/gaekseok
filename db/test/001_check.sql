@@ -56,7 +56,7 @@ SELECT tc.TABLE_NAME, cc.CONSTRAINT_NAME, tc.ENFORCED, cc.CHECK_CLAUSE
  WHERE cc.CONSTRAINT_SCHEMA = 'boxoffice'
  ORDER BY tc.TABLE_NAME, cc.CONSTRAINT_NAME;
 
-SELECT 'B05 키·인덱스 — 기대: dbo PRIMARY(target_dt,movie_cd)·uq(target_dt,rank_no)·ix(movie_cd,target_dt), wr ix(member_id,watched_on)' AS test;
+SELECT 'B05 키·인덱스 — 기대: dbo PRIMARY(target_dt,movie_cd)·uq(target_dt,rank_no)(002 뒤에는 ix)·ix(movie_cd,target_dt), wr ix(member_id,watched_on)' AS test;
 SELECT TABLE_NAME, INDEX_NAME, NON_UNIQUE,
        GROUP_CONCAT(COLUMN_NAME ORDER BY SEQ_IN_INDEX) AS cols
   FROM information_schema.STATISTICS
@@ -128,7 +128,7 @@ SELECT 'D01 같은 날짜·같은 영화 두 번 — 기대: ERROR 1062 (PRIMARY
 INSERT INTO daily_box_offices (target_dt, movie_cd, rank_no, rank_inten, rank_old_and_new, audi_cnt, audi_acc, scrn_cnt, show_cnt)
 VALUES ('2099-01-01', '99990001', 3, 0, 'OLD', 1, 1, 1, 1);
 
-SELECT 'D02 같은 날짜·같은 순위 다른 영화 — 기대: ERROR 1062 (uq_dbo_date_rank)' AS test;
+SELECT 'D02 같은 날짜·같은 순위 다른 영화 — 기대: 001만이면 ERROR 1062 (uq_dbo_date_rank), 002 뒤에는 성공 (공동 순위, E08)' AS test;
 INSERT INTO movies (movie_cd, movie_nm) VALUES ('99990003', '100% 실화_특별판');
 INSERT INTO daily_box_offices (target_dt, movie_cd, rank_no, rank_inten, rank_old_and_new, audi_cnt, audi_acc, scrn_cnt, show_cnt)
 VALUES ('2099-01-01', '99990003', 1, 0, 'OLD', 1, 1, 1, 1);

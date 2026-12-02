@@ -1,6 +1,6 @@
 # 객석 설계 문서
 
-> 버전 0.7 (**A. 데이터베이스 확정**, P035 · 0.4 연결 주소 시간 제한 P075 · 0.5 공통 조각·인코딩 필터 P082 · 0.6 첫 주소 P090 · 0.7 오류 화면 P096) · requirements v1.1을 이어받는다 · AI 초안 → 사용자 검토 → 확정
+> 버전 0.18 (**A. 데이터베이스 확정**, P035 · 0.4 연결 주소 시간 제한 P075 · 0.5 공통 조각·인코딩 필터 P082 · 0.6 첫 주소 P090 · 0.7 오류 화면 P096) · requirements v1.1을 이어받는다 · AI 초안 → 사용자 검토 → 확정
 > A절의 결정 근거(KOBIS 실측 K1~K28, 결정 D1~D16)는 `docs/db-design-review.md`. B절(백엔드)·C절(화면)은 아직 빈 틀
 > 외부 Open API의 요청·응답과 서블릿 주소 목록은 `docs/api-spec.md`에 따로 둔다. 이 문서는 안쪽 구조를 다룬다.
 
@@ -29,20 +29,22 @@
 
 ## 3. 패키지 · 폴더 구조
 ```
-src/main/java/[패키지]/
+src/main/java/com/boxoffice/
 ├─ controller/   *Servlet — 요청 받기, 파라미터 검사, forward/redirect
-├─ service/      업무 규칙, 수집(API 호출 → 저장) 흐름
-├─ dao/          SQL 실행 (PreparedStatement)
-├─ dto/          테이블·API 응답을 담는 객체
+├─ service/      업무 규칙, 수집(API 호출 → 저장) 흐름, 트랜잭션 경계
+├─ dao/          SQL 실행 (PreparedStatement). 01부터 연결은 service에서 받음
+├─ dto/          테이블·API 응답·화면에 넘길 값을 담는 객체
 ├─ api/          외부 API 호출 + JSON 파싱
-├─ filter/       인코딩(UTF-8), [로그인 확인]
+├─ filter/       인코딩(UTF-8), (04에서) 로그인 확인
 └─ util/         DB 연결, 설정 읽기
-src/main/resources/   db.properties(저장소 밖), api.properties(저장소 밖)
+src/main/resources/   db.properties·api.properties (Git 제외), *.properties.example
+src/test/java/        확인용 main 클래스 (*Check)
+src/test/resources/kobis/   KOBIS 응답 샘플 (Git 제외)
 src/main/webapp/
-├─ WEB-INF/views/     *.jsp (주소로 직접 못 엶)
-├─ WEB-INF/web.xml    [또는 @WebServlet]
-└─ static/            css, js, img
-db/                   001_init.sql, 002_….sql
+├─ WEB-INF/views/     *.jsp (주소로 직접 못 엶) — common/ 공통 조각, admin/ 관리자
+├─ WEB-INF/web.xml    오류 화면 연결만. Servlet·Filter는 @WebServlet·@WebFilter
+└─ assets/            css/gaekseok.css · js/trend.js·compare.js · favicon.svg
+db/                   001_init.sql, 002_allow_tied_rank.sql, db/test/
 ```
 
 ---
@@ -74,7 +76,7 @@ erDiagram
     daily_box_offices {
         date target_dt PK
         char movie_cd PK
-        tinyint rank_no UK
+        tinyint rank_no
         int audi_cnt
         int audi_acc
         int scrn_cnt
@@ -158,7 +160,7 @@ erDiagram
 |---|---|---|---|---|---|---|
 | target_dt | DATE | X | | **PK①** | 박스오피스 날짜 | 요청한 `targetDt` |
 | movie_cd | CHAR(8) | X | | **PK②**, FK → movies (RESTRICT) | 영화 | `movieCd` |
-| rank_no | TINYINT | X | | UNIQUE(target_dt, rank_no), CHECK 1~10 | 순위 (실측 동순위 0건, `rnum`은 늘 `rank`와 같아 저장 안 함) | `rank` |
+| rank_no | TINYINT | X | | INDEX(target_dt, rank_no), CHECK 1~10 | 순위. **공동 순위가 있을 수 있음**(2026-06-24 공동 2위 — 001의 UNIQUE를 002에서 일반 인덱스로, P109). `rnum`은 저장 안 함 | `rank` |
 | rank_inten | SMALLINT | X | | | 전날 대비 순위 변동 (실측 −6 ~ +54) | `rankInten` |
 | rank_old_and_new | CHAR(3) | X | | CHECK `NEW`/`OLD` | 신규 진입 | `rankOldAndNew` |
 | audi_cnt | INT | X | | CHECK ≥ 0 | 그날 관객 | `audiCnt` |
@@ -244,21 +246,50 @@ erDiagram
 ## 7. 클래스별 책임
 | 층 | 클래스 | 책임 | 주요 메서드 | 쓰는 곳 |
 |---|---|---|---|---|
+| util | `ApiConfig` | KOBIS 키를 한 번 읽음 | `getKobisKey` · `getSetupError` | KobisClient |
+| api | `KobisClient` | 호출, 시간 제한, `faultInfo` 확인 | `getDailyBoxOffice` · `getMovieInfo` | CollectService |
+| api | `KobisParser` | JSON → DTO, 값 검사 | `parseDaily` · `parseMovie` | CollectService |
+| api | `KobisException` | 실패 종류와 우리 문구 (원래 예외는 안 넘김) | `getKind` · `isFatal` | 〃 |
+| dao | `MovieDao` · `BoxOfficeDao` · `CollectLogDao` | 서비스가 준 연결로 SQL | `insertBasic` · `updateDetail` · `findGenres` · `findDirectors` / `existsDate` · `insertAll` · `findByDate` · `findFirstDay` · `findLastDay` / `insert` · `findRecent` | CollectService, BoxOfficeService |
+| service | `CollectService` | 기간 수집·자동 보충, 트랜잭션, 동시에 하나 | `collect` · `fillDay`·`fillRecent`(→ `FillResult`) · `getStatus` | CollectServlet, BoxOfficeService |
+| service | `RetryGuard` | 자동 보충이 실패하면 10분 쉬기 (E3) | `isResting` · `failed` · `succeeded` | CollectService |
+| service | `BoxOfficeService` | 볼 날짜 정하기 → 없으면 받기 → 10줄에 공동·N일차·역주행·전날 비교를 붙여 `BoxOfficePage` 하나로 | `load` · `isComeback` | HomeServlet, BoxOfficeServlet |
+| service | `ReleaseDay` | 개봉 N일차 (BR-06), 재개봉의 이번 첫날(F9). DB를 안 쓰는 계산 | `of` · `isReissue` · `reissueStart` · `getText` | BoxOfficeService, MovieService, (06) |
+| service | `MovieService` | 영화 찾기(세기 → 20편), 상세(숫자 4개·10위 밖 구간) | `list` · `detail` | MovieListServlet, MovieDetailServlet |
+| service | `MilestoneRule` | 관객 돌파 계산 (BR-09). DB를 안 쓰고 흥행 추이를 읽음 | `of` | MovieService, CompareService |
+| service | `CompareService` | 코드 다듬기, N일차로 맞추기, 예시 | `load` · `toMovie` · `fillTables` | CompareServlet |
+| controller | `CollectServlet` | 검사 → 수집 → redirect | `doGet` · `doPost` | `/admin/collect` |
+| controller | `HomeServlet` · `BoxOfficeServlet` | 서비스 호출 → `box`(또는 `dbError` + 500) → forward | `doGet` | `/` · `/boxoffice` |
+| controller | `MovieListServlet` · `MovieDetailServlet` | 값 받기 → 서비스 → forward / 없는 영화 404 | `doGet` | `/movies` · `/movies/detail` |
+| controller | `CompareServlet` | 값 받기 → 서비스 → forward | `doGet` | `/compare` |
+| dao | `MemberDao` | members 찾기·넣기 (role은 DB 기본값) | `findByLoginId` · `insert` · `lock`(05, 회원 줄 잠금) | MemberService |
+| service | `MemberService` | 입력 검사, 해시, 가입·로그인 | `check` · `join` · `login` | JoinServlet, LoginServlet |
+| controller | `JoinServlet` · `LoginServlet` · `LogoutServlet` | 화면 / 처리 뒤 redirect | `doGet` · `doPost` | `/join` · `/login` · `/logout` |
+| filter | `LoginFilter` | `/my/*`·`/admin/*` 로그인·권한 확인, 보려던 주소 기억 | `doFilter` | 회원·관리자 화면 모두 |
+| filter | `NoStoreFilter` | 화면 응답에 `Cache-Control: no-store` (`/assets/` 빼고) | `doFilter` | 모든 주소 (W1) |
+| dao | `WatchRecordDao` · `WishDao` | 관람 기록·찜. 한 건은 늘 회원 조건과 함께 | `findMine` · `existsSameDay` · `fillMine` … | WatchService, WishService |
+| service | `WatchService` | 입력 검사, 저장(찜 지우기와 한 트랜잭션), 관람 시점 | `check` · `add` · `update` · `list` · `mine` | Watch·MovieDetail 서블릿 |
+| service | `WishService` | 켜기·끄기·목록 | `add` · `remove` · `list` | WishServlet |
+| controller | `WatchListServlet` · `WatchEditServlet` · `WatchDeleteServlet` · `WishServlet` · `MyMovieServlet` | 화면 / 처리 뒤 redirect | `doGet` · `doPost` | `/my/…` |
+| controller | `MyPage` | 회원 번호·번호 다듬기·한 번 안내(되돌릴 찜 포함)·보던 쪽을 서블릿들이 같이 씀 | `memberId` · `id` · `flash` · `listUrl` | 위 서블릿들 |
 
 ## 8. 외부 API 수집 흐름
-1. [언제] 수집하나 — 버튼 / 조회 시 DB에 없으면 / 주기적
-2. 요청 주소 만들기 (인증키는 설정 파일에서, URL 인코딩)
-3. 응답 받기 — 시간 제한 [ ]초, HTTP 상태·API 결과 코드 확인
-4. JSON 파싱 → DTO (빈 값·없는 필드 처리)
-5. DB 저장 — 중복이면 [갱신 / 건너뜀], 여러 줄은 트랜잭션·배치
-6. 실패하면 — 저장해 둔 데이터로 화면, 사용자 안내
+1. 언제 — 관리자 기간 수집(U-02), 홈·날짜별을 열 때 없는 날짜 보충(`fillDay`, U-03·U-04). 보충하는 날짜는 저장된 가장 이른 날부터(E2). 고르지 않은 화면은 마지막 날을 먼저 받고, 되면 최근 7일의 빈 날도(`fillRecent`, S1) — 하나라도 실패하거나 20초가 넘으면 멈춤
+2. 받을 수 있는 날짜인지 — 2025-01-01 ~ 마지막 날(낮 12시 전에는 그저께, `CollectService.lastDay`, BR-02·03). 날짜가 이미 있으면 부르지 않고 건너뜀 (BR-01)
+3. 요청 — `https`, 키는 `api.properties`, 연결 5초·읽기 10초, 호출 사이 0.2초, 다른 주소로 돌려보내면 따라가지 않음
+4. HTTP 상태 → `faultInfo` → 파싱. 10줄이 아니거나 값 하나라도 이상하면 그 날짜 전체 실패
+5. 저장 — 하루 10줄(+ 새 영화 기본 줄)이 트랜잭션 하나, 영화 상세는 영화마다 트랜잭션 하나. KOBIS를 기다리는 동안 DB 연결을 잡지 않음
+6. 실패 — 그 날만 실패로 두고 계속. 키·`faultInfo` 문제는 바로, 연결·내용 실패는 3일 연속이면 멈춤. 상세는 `detail_loaded=FALSE`로 남아 다음 관리자 수집 때 다시(상세 연결이 3번 이어서 끊기면 남은 상세는 이번에 시도하지 않고 화면에 알림, R5). 자동 보충이 실패하면 `RetryGuard`가 10분 동안 다시 부르지 않게 함 — 연결·키·거절은 모든 날짜, 내용·저장 문제는 그 날짜만, 어느 날짜든 받으면 풀림(E3)
+7. 끝나면 `collect_logs` 한 줄. DB 자체가 끊기면 기록도 못 남기고 화면에 안내
 
 ## 9. 공통 처리
 - 인코딩: 필터로 요청·응답 UTF-8 — `filter/EncodingFilter` `@WebFilter("/*")`, `setCharacterEncoding`만 하고 응답 형식(contentType)은 건드리지 않음 (CSS·JS가 HTML로 나가지 않게). 서버 설정(Tomcat `conf/web.xml`)을 막아도 POST 한글이 지켜지는 것을 확인 (0-4, P083–P084)
+- 깨진 주소 글자(`%zz`): 필터가 `getParameterMap()`을 먼저 불러 보고 깨졌으면 `sendError(400)` — JSP 안에서 처음 꺼내다 나면 500이 됨 (S9, P121)
 - 입력 검사: Servlet에서, 실패하면 폼으로 돌아가 값 유지 + 안내
-- 오류 화면: `WEB-INF/web.xml`(`metadata-complete="false"` — true면 `@WebServlet`·`@WebFilter`가 무시됨)의 error-page로 400·404·405·500·`java.lang.Throwable`을 `WEB-INF/views/error.jsp` 하나로. 상태 코드는 그대로, 화면에는 "오류 N" + 404 "찾는 페이지가 없습니다." / 그 밖 "문제가 생겼습니다." + [홈으로]만 — 버전·예외 이름·스택 없음 (0-6, P094–P096). Servlet이 `setStatus(500)` 후 직접 forward하는 경우(홈 DB 오류)는 error-page로 가지 않고 그 화면 안 안내. 한계: `/%`처럼 Tomcat이 앱에 넘기기 전에 거절하는 주소는 Tomcat 기본 화면(버전 보임) — 서버 설정 몫
+- 오류 화면: `WEB-INF/web.xml`(`metadata-complete="false"` — true면 `@WebServlet`·`@WebFilter`가 무시됨)의 error-page로 400·403·404·405·500·`java.lang.Throwable`을 `WEB-INF/views/error.jsp` 하나로. 상태 코드는 그대로, 화면에는 "오류 N" + 404 "찾는 페이지가 없어요." / 403 "권한이 없어요." / 그 밖 "문제가 생겼어요."(W6, 전에는 "~습니다") + [홈으로]만 — 버전·예외 이름·스택 없음 (0-6, P094–P096). Servlet이 `setStatus(500)` 후 직접 forward하는 경우(홈 DB 오류)는 error-page로 가지 않고 그 화면 안 안내. 한계: `/%`처럼 Tomcat이 앱에 넘기기 전에 거절하는 주소는 Tomcat 기본 화면(버전 보임) — 서버 설정 몫
+- 회원이 무엇을 저장할 때(기록·찜)는 트랜잭션 안에서 **회원 줄을 먼저 잠근다**(`MemberDao.lock`, `SELECT … FOR UPDATE`) — 같은 회원의 저장은 한 번에 하나씩. 회원 줄이 없으면(로그인 뒤 지워짐) 로그아웃시킨다. 순서: 잠금 → 같은 날 확인 → 넣기 → 찜 지우기 → commit (05)
 - 로그: [무엇을 남기고 무엇은 남기지 않나 — 인증키·비밀번호 금지]
-- 로그인: 세션 속성 이름 **`loginMember`** (P082). navbar가 이 값이 있느냐로 메뉴를 두 갈래로 보여 줌. 넣는 값의 형태는 4단계 회원에서 정함
+- 로그인: 세션 속성 이름 **`loginMember`** (P082) — 값은 `LoginMember`(번호·아이디·닉네임·역할만, 04). `LoginFilter`가 `/my/*`·`/admin/*`을 요청마다 확인하고 `no-store`(그 밖의 화면은 `NoStoreFilter`, W1). 막을 때 `/login?need=1`로 보내고, 이 표시 없이 `/login`·`/join`을 열면 보려던 주소를 지움(W2). 깨진 해시는 없는 회원으로 다룸(W5). 로그인하면 세션 번호를 바꿈, 로그아웃은 POST. 쿠키 `HttpOnly`·`SameSite=Lax`, 세션 30분(`web.xml`). 한계: 다른 사이트 요청을 막는 토큰 없음, 로그인 횟수 제한 없음, 로그인 중 바뀐 권한은 다시 로그인해야 반영
 
 ---
 
@@ -273,28 +304,81 @@ erDiagram
 ## 10. 화면 구성 · 사용자 동선
 | 주소 | JSP | 하는 일 | 권한 |
 |---|---|---|---|
-| `/` (`HomeServlet`, `@WebServlet("")`) | `home.jsp` | 0-5 임시: DB 연결 상태(DB 이름·버전·시각·표 9개). 2단계에서 홈(FR-05)으로 바꿈. `"/"`가 아니라 `""` — 정적 파일·없는 주소를 가로채지 않게 | 누구나 |
+| `/` (`HomeServlet`, `@WebServlet("")`) | `home.jsp` | 가장 최근 박스오피스 — 1위 띠, TOP 10, 전날과 달라진 순위. 주소가 `"/"`가 아니라 `""` — 정적 파일·없는 주소를 가로채지 않게 | 누구나 |
+| `/boxoffice?date=` (`BoxOfficeServlet`) | `boxoffice.jsp` | 고른 날의 박스오피스, 이전·다음 날, 전날과 달라진 순위 | 누구나 |
+| `/movies` (`MovieListServlet`) | `movies.jsp` | 검색·필터·정렬·쪽 | 누구나 |
+| `/movies/detail?code=` (`MovieDetailServlet`) | `movie-detail.jsp` | 정보, 숫자 4개, 흥행 추이 차트·표 | 누구나 |
+| `/compare?codes=` (`CompareServlet`) | `compare.jsp` | 2~3편을 개봉 N일차로 비교, 돌파까지 걸린 날 | 누구나 |
+| `/join` · `/login` · `/logout` | `member/join.jsp` · `member/login.jsp` | 가입·로그인 / 로그아웃은 POST | 누구나 |
+| `/my/watched` (`WatchListServlet`) | `my/watched.jsp` | 내 관람 기록 20개씩, 관람 시점 | 회원 |
+| `/my/watched/edit?id=` · `?code=` · `?find=` (`WatchEditServlet`) | `my/watch-edit.jsp` | 고치기 · 새로 쓰기 · 영화 고르기 | 회원 |
+| `/my/watched/delete?id=` (`WatchDeleteServlet`) | `my/watch-delete.jsp` | 지우기 확인(GET) / 지우기(POST) | 회원 |
+| `/my/wish` (`WishServlet`) | `my/wish.jsp` | 보고 싶은 영화 / 담기·빼기(POST) | 회원 |
+| `/my/movie?code=` (`MyMovieServlet`) | — | 로그인하고 영화 상세로 돌아옴 | 회원 |
+| `/admin/collect` (`CollectServlet`) | `admin/collect.jsp` | 저장 현황, 기간 수집, 결과, 최근 기록 10줄 | 관리자 (로그인 없으면 로그인 화면, USER는 403) |
+| (오류) | `error.jsp` | 400·403·404·405·500·잡지 않은 예외 | 누구나 |
 
 ## 11. 화면별 요소
 | JSP | request로 받는 값 | 폼·파라미터 | JSTL 사용 | Bootstrap 컴포넌트 |
 |---|---|---|---|---|
+| `admin/collect.jsp` | `status`·`logs`/`dbError`, `fromError`·`toError`, `collectResult`·`collectError`, `firstDay`·`lastDay`(+Text), `maxDays` | POST `from`·`to` (`yyyy-MM-dd`) | `c:choose`·`c:if`·`c:forEach`·`c:out`, `fmt:formatNumber` | table, form-control, spinner-border, 격자(row·col) |
+| `home.jsp` | `box` / `dbError` | — | `c:choose`·`c:if`·`c:out`, `jsp:include` | container, 여백·글자 굵기 클래스. 띠·표는 `gaekseok.css` |
+| `boxoffice.jsp` | `box` / `dbError` | GET `date` (`yyyy-MM-dd`) | 〃 | form-control, spinner-border, visually-hidden |
+| `movies.jsp` | `list` / `dbError` | GET `q`·`genre`·`nation`·`year`·`sort`·`page` | `c:forEach`·`c:choose`·`c:out` | form-select, form-control, stretched-link |
+| `movie-detail.jsp` | `detail`·`my`(로그인했을 때) / `dbError` | GET `code` | `c:forEach`(`varStatus`) | 탭은 직접(`trend.js`), Chart.js 4.4.4 |
+| `compare.jsp` | `cmp` / `dbError` | GET `codes`·`metric`·`add` | `c:forEach`·`c:set`·`c:choose` | form-control, stretched-link, Chart.js 4.4.4 |
+| `member/join.jsp` | `form` / `dbError` | POST `loginId`·`password`·`password2`·`nickname` | `c:choose`·`c:if`·`c:out` | form-control |
+| `member/login.jsp` | `hasBack`·`loginError`·`loginId` / `dbError` | POST `loginId`·`password` | 〃 | form-control |
+| `my/watched.jsp` | `watch`·`myFlash` / `dbError` | GET `page` | `c:forEach`·`c:choose` | visually-hidden |
+| `my/watch-edit.jsp` | `record`·`form`·`yearText`·`openText`·`minDay`·`maxDay` 또는 `q`·`found`·`rows` / `dbError` | POST `id` 또는 `code`, `day`·`rating`·`review` / GET `find` | 〃 | form-control |
+| `my/watch-delete.jsp` | `record`·`dayText`·`yearText` / `dbError` | POST `id` | 〃 | — |
+| `my/wish.jsp` | `wishes`·`myFlash` / `dbError` | POST `action`·`code`·`from` | 〃 | visually-hidden |
+| `error.jsp` | `jakarta.servlet.error.status_code` (Tomcat이 담음) | — | `c:choose` (403 / 404 / 그 밖) | — |
 
 - **공통 조각 (0-4, P081–P082)** — `WEB-INF/views/common/`, `<jsp:include>` + `<jsp:param>`으로 끼움. 조각마다 `pageEncoding="UTF-8"` 필수(빠지면 그 조각의 한글만 깨짐, Z4)
 
 | 조각 | 받는 값 (`jsp:param`) | 하는 일 | Bootstrap·스타일 |
 |---|---|---|---|
-| `header.jsp` | `title` (없으면 "객석") | `<!DOCTYPE>`·`<html lang="ko">`·`<head>`(CSS 4개)·`<body>` 열기. 탭 제목 "{title} — 객석" | Bootstrap 5.3.3 CSS, Bootstrap Icons 1.11.3, Pretendard v1.3.9 dynamic-subset, `assets/css/gaekseok.css` |
+| `header.jsp` | `title` (없으면 "객석") | `<!DOCTYPE>`·`<html lang="ko">`·`<head>`(CSS 4개, favicon `assets/favicon.svg`)·`<body>` 열기. 탭 제목 "{title} — 객석" | Bootstrap 5.3.3 CSS, Bootstrap Icons 1.11.3, Pretendard v1.3.9 dynamic-subset, `assets/css/gaekseok.css` |
 | `navbar.jsp` | `menu` (`boxoffice`·`movies`·`compare`·`stats`), 검색어 `q`는 주소에서 | 1줄: 글자 로고·검색창(GET `/movies?q=`)·내 메뉴(`sessionScope.loginMember`로 로그인/회원가입 ↔ 내 영화·로그아웃). 2줄: 주 메뉴 4개, 현재 메뉴 보라 굵게 + `aria-current` | `collapse d-lg-flex`(모바일은 돋보기·햄버거 버튼으로 펼침), `input-group`, `dropdown`, `nav` |
+| `rank-table.jsp` (02) | 없음 — request의 `box` | 순위표 + 범례, 제목은 상세로 잇는 링크(칸 전체). 768px 미만에서는 누적·스크린 칸을 숨기고 같은 값을 작은 글자로 | `gs-rank`, visually-hidden |
+| `rank-changes.jsp` (02) | `heading` | 새로 진입 / 10위 밖으로. 전날 자료가 있을 때만 끼움 | `gs-changes`(CSS grid) |
 | `footer.jsp` | 없음 | 출처 문구 + KOBIS 링크(FR-19) + 과제 안내 한 줄, Bootstrap JS, `</body></html>` 닫기 | `mt-auto`(본문이 짧아도 바닥에), bootstrap.bundle 5.3.3 |
 
 - 디자인 규칙은 `assets/css/gaekseok.css` 한 파일 — Bootstrap CSS 변수(글꼴·글자색·링크색·선 색·모서리 0)를 덮어쓰고, 시안 Home3·HomeMobile3의 높이·선·바탕 수치만 더함. 폭 1200px, 큰 화면 기준 992px(lg)
 - 메뉴 주소는 `spec/00_overview` 임시 주소 — api-spec B절에서 확정
-- 상태 화면: 데이터 없음 · 검색 결과 없음 · 외부 API 실패
+- 상태 화면: 데이터 없음 · 외부 API 실패는 `gs-empty`(빈 상태)와 `gs-notice`(다른 날짜를 보여 줄 때 한 줄) — 02. 검색 결과 없음은 03에서
+- 처음 여는 날짜는 KOBIS를 기다리므로 0.3초 넘게 걸릴 때만 "불러오고 있어요" 문장 — `gs-pending`(01과 같은 모양)
 
 ---
 
 ## 12. 데이터 흐름 (대표 기능 1~2개)
-[사용자 입력 → Servlet 검사 → Service → DAO/ApiClient → DB → request 속성 → JSP]
+**기간 수집 (01)**
+```
+POST /admin/collect (from, to)
+ → CollectServlet   접속 주소·형식·범위 검사 → 틀리면 400 + 같은 화면
+ → CollectService   한 번에 하나(AtomicBoolean) → 날짜마다 반복
+     있는 날짜? BoxOfficeDao.existsDate → 건너뜀
+     KobisClient(https, 5초/10초, 0.2초 간격) → KobisParser → DTO 10줄
+     [트랜잭션] MovieDao.insertBasic + BoxOfficeDao.insertAll
+     상세 없는 영화 → KobisClient → KobisParser → [트랜잭션] MovieDao.updateDetail
+ → CollectLogDao.insert 한 줄
+ → 세션에 결과를 담고 redirect → GET /admin/collect → collect.jsp (결과는 한 번만)
+```
+
+**날짜별 박스오피스 (02)**
+```
+GET /boxoffice?date=2026-05-02
+ → BoxOfficeServlet  서비스를 부르기만 함
+ → BoxOfficeService.load
+     저장된 첫 날·끝 날 읽기 → 볼 날짜 정하기 (형식·범위가 어긋나면 안내 + 볼 수 있는 날짜)
+     CollectService.fillDay  있으면 ALREADY / 10분 쉬는 중이면 WAITING / 수집 중이면 BUSY
+                             없으면 KOBIS → 저장 → SAVED, 안 되면 FAILED + RetryGuard
+     [연결 하나] 그날 10줄 · 전날 10줄 · 1위의 장르·감독
+     줄마다 공동 여부 · ReleaseDay(N일차·재개봉) · 역주행, 전날과 비교해 새로 진입·10위 밖
+ (날짜를 고르지 않았으면 fillDay 대신 fillRecent — 마지막 날 + 최근 7일의 빈 날)
+ → request에 box → boxoffice.jsp → rank-table.jsp · rank-changes.jsp
+```
 
 ## 13. 확인이 필요한 사항
 > A절(4~6절)은 확정 (P035). 아래 13.2의 DQ2·DQ3은 A절 표를 바꾸지 않는 결정이라 남겨 둔 채 확정함.
@@ -305,7 +389,7 @@ erDiagram
 | 번호 | 정할 것 | 결정 | 반영 |
 |---|---|---|---|
 | D1 | 장르·국가·감독 | 자식 표 3개 (+ 순서 칸 `seq`) | 5.2~5.4 |
-| D2 | 박스오피스 키 | (날짜, 영화) PK + (날짜, 순위) UNIQUE + (영화, 날짜) 인덱스 | 5.5 |
+| D2 | 박스오피스 키 | (날짜, 영화) PK + ~~(날짜, 순위) UNIQUE~~ → 일반 인덱스(002, P109) + (영화, 날짜) 인덱스 | 5.5 |
 | D3 | 받은 날짜 판단 | 그 날짜 줄이 있는지 + 동시에 넣다 PK 중복이면 건너뜀 | 5.5 |
 | D4 | 평점 | `DECIMAL(2,1)` + CHECK, 서버는 정규식 검사, 평균은 SQL `ROUND(AVG(…), 1)` | 5.7 |
 | D5 | 지울 때 | 연결마다 따로 | 4절 표 |
@@ -326,30 +410,42 @@ erDiagram
 |---|---|---|---|---|
 | DQ1 | **수업 실습 코드에 없던 것**을 써도 되나 — ① 트랜잭션(`setAutoCommit(false)`·`commit`·`rollback`) ② FK·`ON DELETE` ③ 복합 PK ④ CHECK ⑤ `INSERT … ON DUPLICATE KEY UPDATE`(영화 기본 줄 "없으면 넣기") | 쓴다 / 수업 범위만 (① 실패하면 그 날짜 줄을 직접 DELETE ② 연결은 서비스 코드에서만 확인 ③ 번호 id + UNIQUE ④ 서버 검사만 ⑤ SELECT로 확인 뒤 INSERT) | **쓴다** — ①이 없으면 10줄 중 일부만 저장되거나 기록은 실패했는데 찜만 지워질 수 있음(BR-05·13). ②~④는 코드 실수를 DB가 마지막에 막아 줌. ⑤는 자동 보충과 관리자 수집이 같은 새 영화를 동시에 넣을 때 날짜 전체가 실패하는 것을 막음 | **쓴다** (P033–P034). 핵심 정리는 `records/05_code-analysis.md` 5.1 |
 | DQ2 | 상영 종료 임박 기준 (BR-08, PRD Q8) | requirements BR-08 후보 ⓐⓑⓒ | 데이터를 수집한 뒤 실제 스크린 수 변화를 보고 정함 | |
-| DQ3 | DTO의 날짜·평점 Java 타입 | `java.sql.Date`(MyDiary와 같음) / `LocalDate` · 평점 `double` | B절(클래스 설계) 때 | |
+| DQ3 | DTO의 날짜·평점 Java 타입 | `java.sql.Date`(MyDiary와 같음) / `LocalDate` · 평점 `double` | B절(클래스 설계) 때 | 날짜는 **`LocalDate`** (P104, C3). 평점은 05에서 |
 
 ## 14. 요구사항 → 설계 추적
 | FR | DB 표 | Servlet | Service·DAO | JSP |
 |---|---|---|---|---|
-| FR-01 기간 수집 | daily_box_offices, movies(+자식 3), collect_logs | | | |
-| FR-02 자동 보충 | daily_box_offices, movies, collect_logs | | | |
-| FR-03 영화 상세 수집 | movies, movie_genres·nations·directors | | | |
-| FR-04 날짜별 박스오피스 | daily_box_offices + movies | | | |
-| FR-05 홈 | daily_box_offices, movies, wishes | | | |
-| FR-06 영화 찾기 | movies, movie_genres·nations, daily_box_offices(누적·최고 순위) | | | |
-| FR-07 영화 상세 | movies(+자식 3), daily_box_offices | | | |
-| FR-08 N일차 비교 | daily_box_offices, movies | | | |
-| FR-09 돌파 기록 | daily_box_offices | | | |
-| FR-10·11 회원 | members | | | |
-| FR-12 관람 기록 | watch_records, movies, wishes(자동 해제) | | | |
-| FR-13 찜 | wishes, movies | | | |
+| FR-01 기간 수집 | daily_box_offices, movies(+자식 3), collect_logs | CollectServlet | CollectService · KobisClient·KobisParser · MovieDao·BoxOfficeDao·CollectLogDao | `admin/collect.jsp` |
+| FR-02 자동 보충 | daily_box_offices, movies, collect_logs | HomeServlet·BoxOfficeServlet | BoxOfficeService → CollectService.fillDay · RetryGuard | `home.jsp`·`boxoffice.jsp` |
+| FR-03 영화 상세 수집 | movies, movie_genres·nations·directors | — | CollectService · MovieDao.updateDetail | — |
+| FR-04 날짜별 박스오피스 | daily_box_offices + movies | BoxOfficeServlet | BoxOfficeService · ReleaseDay · BoxOfficeDao | `boxoffice.jsp`, `rank-table`·`rank-changes` |
+| FR-05 홈 | daily_box_offices, movies, movie_genres·directors, (wishes는 07) | HomeServlet | BoxOfficeService · BoxOfficeDao · MovieDao | `home.jsp` |
+| FR-06 영화 찾기 | movies, movie_genres·nations, daily_box_offices(누적·최고 순위) | MovieListServlet | MovieService · MovieDao.count/search | `movies.jsp` |
+| FR-07 영화 상세 | movies(+자식 3), daily_box_offices | MovieDetailServlet | MovieService · MovieDao.findByCode · BoxOfficeDao.findByMovie | `movie-detail.jsp`, `trend.js` |
+| FR-08 N일차 비교 | daily_box_offices, movies | CompareServlet | CompareService · ReleaseDay | `compare.jsp`, `compare.js` |
+| FR-09 돌파 기록 | daily_box_offices | MovieDetailServlet·CompareServlet·HomeServlet | MilestoneRule · BoxOfficeService.recentMilestones | 상세·비교·홈 |
+| FR-10·11 회원 | members | JoinServlet·LoginServlet·LogoutServlet, LoginFilter | MemberService · MemberDao | `member/join.jsp`·`member/login.jsp`, `navbar.jsp` |
+| FR-12·18 관람 기록 | watch_records, movies, daily_box_offices, wishes(자동 해제), members(잠금) | WatchListServlet·WatchEditServlet·WatchDeleteServlet | WatchService · WatchRecordDao | `my/watched.jsp`·`watch-edit.jsp`·`watch-delete.jsp` |
+| FR-13 찜 | wishes, movies, members(잠금) | WishServlet·MyMovieServlet, MovieDetailServlet | WishService · WishDao | `my/wish.jsp`, `movie-detail.jsp` |
 | FR-14 종료 임박 | wishes, daily_box_offices | | | |
 | FR-15 취향 리포트 | watch_records, movie_genres·nations·directors, daily_box_offices | | | |
 | FR-16 통계 (선택) | daily_box_offices, movie_genres | | | |
+| FR-17 NEW·역주행 | daily_box_offices, movies | HomeServlet·BoxOfficeServlet | BoxOfficeService.isComeback | `rank-table.jsp` |
 
 ## 15. 설계 검토 및 변경 기록
 | 버전 | 날짜 | 무엇을·왜 | P번호 |
 |---|---|---|---|
+| 0.18 | 2026-12-02 | 7절 `MyPage` — 05 전체 점검 X1·X2 | P139 |
+| 0.17 | 2026-12-01 | 7·9·10·11·14절 05 관람 기록·보고 싶은 영화 | P137 |
+| 0.16 | 2026-12-01 | 7·9절 04 전체 점검 (NoStoreFilter, need 표시, 오류 문구) | P135 |
+| 0.15 | 2026-12-01 | 7·9·10·11·14절 04 회원 | P133 |
+| 0.14 | 2026-12-01 | 7·10·11·14절 06 흥행 비교·관객 돌파 | P128 |
+| 0.13 | 2026-12-01 | 7·10·11·14절 03 영화 찾기·상세. 순위표가 좁아지는 폭을 992 → 768px로 바로잡음(문서가 틀렸음) | P124 |
+| 0.12 | 2026-12-01 | 7·8·9·11·12절 — `fillRecent`(S1), 깨진 주소 400(S9), favicon | P121 |
+| 0.11 | 2026-11-30 | 7·8·10·11·12·14절 홈·날짜별(02) — BoxOfficeService·ReleaseDay·RetryGuard, `fillDay` 결과 종류, 조각 2개. 0-5의 DB 확인 클래스 3개는 지움 | P115–P116 |
+| 0.10 | 2026-11-30 | 3·8·10·11·12·14절을 0~1단계에 만든 것으로 채움, 8절 마지막 날·상세 연속 실패 | P112–P114 |
+| 0.9 | 2026-11-30 | 5.5·D2·ERD 공동 순위 허용 (`db/002`) | P108–P110 |
+| 0.8 | 2026-11-30 | 7·8절 수집, DQ3 날짜 LocalDate, 9절 오류 화면에 403 | P104–P105 |
 | 0.7 | 2026-11-27 | 9절 오류 화면을 실제로 만든 것으로 — 400·405·Throwable 추가, `metadata-complete`, `setStatus`는 error-page를 안 부름, `/%` 한계 (0-6) | P094–P096 |
 | 0.6 | 2026-11-26 | 10절에 첫 주소 `/` 한 줄 — 0-5 `HomeServlet`(`@WebServlet("")`) + `home.jsp`, 지금은 DB 연결 상태, 2단계에서 홈으로 | P088–P090 |
 | 0.5 | 2026-11-26 | 9절 인코딩 필터 방식·세션 이름 `loginMember`, 11절 공통 조각 표(header·navbar·footer)와 디자인 규칙 파일 — 0-4 구현 결과를 반영. A절 표는 그대로 | P081–P084 |

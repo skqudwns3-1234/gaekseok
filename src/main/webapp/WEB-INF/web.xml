@@ -15,6 +15,22 @@
     <display-name>객석</display-name>
 
     <!--
+      세션 쿠키 (04_member, L6). HttpOnly — 스크립트가 세션 번호를 읽지 못하게,
+      SameSite=Lax — 다른 사이트의 폼이 보낸 POST에는 쿠키가 붙지 않게, COOKIE — 주소에 세션 번호를 붙이지 않게.
+    -->
+    <session-config>
+        <session-timeout>30</session-timeout>
+        <cookie-config>
+            <http-only>true</http-only>
+            <attribute>
+                <attribute-name>SameSite</attribute-name>
+                <attribute-value>Lax</attribute-value>
+            </attribute>
+        </cookie-config>
+        <tracking-mode>COOKIE</tracking-mode>
+    </session-config>
+
+    <!--
       오류 화면 (R1, EX-22). Tomcat 기본 오류 화면은 서버 버전과 (예외일 때) 스택 트레이스를 보여 주므로
       모든 오류를 사이트 모양의 error.jsp 하나로 보낸다. 상태 코드(404·500 …)는 그대로 유지된다.
       주의: Servlet이 setStatus(500)만 하고 직접 forward하는 경우(홈 DB 오류)는 여기로 오지 않는다 —
@@ -22,6 +38,11 @@
     -->
     <error-page>
         <error-code>400</error-code>
+        <location>/WEB-INF/views/error.jsp</location>
+    </error-page>
+    <!-- 권한 없음 (EX-14, 01_collect) -->
+    <error-page>
+        <error-code>403</error-code>
         <location>/WEB-INF/views/error.jsp</location>
     </error-page>
     <error-page>

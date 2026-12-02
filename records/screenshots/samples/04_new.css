@@ -1,0 +1,12 @@
+/* 04 샘플에서 새로 더한 것 */
+.gs-narrow{max-width:440px;margin:16px auto 24px}
+.gs-form{border-top:2px solid var(--gs-ink);padding-top:20px}
+.gs-form-row{margin-bottom:18px}.gs-form-row label{display:block;margin-bottom:6px;font-weight:700;font-size:15px}
+.gs-form-row .gs-help{margin:6px 0 0;font-size:13px}.gs-field.is-bad{border-color:#B3001B}
+.gs-btn-wide{width:100%;justify-content:center}
+.gs-form-foot{margin:16px 0 0;color:var(--gs-sub);font-size:14px;text-align:center}.gs-form-foot a{display:inline-flex;align-items:center;min-height:44px;padding:0 6px;color:var(--gs-ink);font-weight:700}
+.gs-form-error{margin:0 0 16px;padding:12px 14px;border:1px solid #B3001B;color:#B3001B;font-weight:700}
+.gs-util-name{display:inline-flex;align-items:center;min-height:44px;padding:0 8px;font-size:13px;font-weight:700}
+.gs-logout{margin:0;display:inline-flex}.gs-logout button,.gs-util button.gs-util-link{border:0;background:none}
+.gs-guest{margin-bottom:32px}.gs-guest p{margin:8px 0 12px;font-size:14px;color:var(--gs-sub)}.gs-guest-btns{display:flex;gap:8px}
+.gs-btn-line{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border:1px solid var(--gs-ink);color:var(--gs-ink);font-weight:700;text-decoration:none}

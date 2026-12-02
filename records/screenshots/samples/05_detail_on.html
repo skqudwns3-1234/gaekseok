@@ -1,0 +1,1092 @@
+
+
+
+
+
+
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>극장판 치이카와: 인어 섬의 비밀 — 객석</title>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css">
+
+<link rel="stylesheet" href="gaekseok.css">
+<link rel="stylesheet" href="05_new.css">
+</head>
+<body class="d-flex flex-column min-vh-100">
+
+
+
+
+
+<header class="gs-header">
+  <div class="container gs-container gs-top d-flex flex-wrap align-items-center">
+    <a class="gs-logo" href="/gaekseok/">객석</a>
+
+    
+    <div class="d-flex d-lg-none ms-auto">
+      <button type="button" class="gs-icon-btn" data-bs-toggle="collapse" data-bs-target="#gsSearch"
+              aria-controls="gsSearch" aria-expanded="false" aria-label="영화 검색 열기">
+        <i class="bi bi-search" aria-hidden="true"></i>
+      </button>
+      <button type="button" class="gs-icon-btn" data-bs-toggle="collapse" data-bs-target="#gsMy"
+              aria-controls="gsMy" aria-expanded="false" aria-label="내 메뉴 열기">
+        <i class="bi bi-list" aria-hidden="true"></i>
+      </button>
+    </div>
+
+    
+    <form id="gsSearch" class="collapse d-lg-flex gs-search" role="search" action="/gaekseok/movies" method="get">
+      <label for="gsQ" class="visually-hidden">영화 제목 검색</label>
+      <div class="input-group gs-search-box">
+        <input id="gsQ" class="form-control" type="search" name="q" placeholder="영화 제목으로 찾기"
+               value="">
+        <button class="btn gs-search-btn" type="submit" aria-label="검색">
+          <i class="bi bi-search" aria-hidden="true"></i>
+        </button>
+      </div>
+    </form>
+
+    <nav id="gsMy" class="collapse d-lg-flex gs-util" aria-label="내 메뉴">
+      
+        
+        
+          <span class="gs-util-name">홍길동 님</span><div class="dropdown"><button type="button" class="gs-util-link dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">내 영화</button><ul class="dropdown-menu dropdown-menu-end"><li><a class="dropdown-item" href="#">관람 기록</a></li><li><a class="dropdown-item" href="#">보고 싶은 영화</a></li></ul></div><form class="gs-logout"><button type="button" class="gs-util-link">로그아웃</button></form></nav>
+  </div>
+
+  <nav class="gs-gnb" aria-label="주 메뉴">
+    <div class="container gs-container">
+      <ul class="nav justify-content-center flex-nowrap">
+        <li class="nav-item"><a class="nav-link" href="/gaekseok/boxoffice">박스오피스</a></li>
+        <li class="nav-item"><a class="nav-link active" href="/gaekseok/movies" aria-current="page">영화 찾기</a></li>
+        <li class="nav-item"><a class="nav-link" href="/gaekseok/compare">흥행 비교</a></li>
+        <li class="nav-item"><a class="nav-link" href="/gaekseok/stats">통계</a></li>
+      </ul>
+    </div>
+  </nav>
+</header>
+
+
+<main class="flex-grow-1">
+  
+    
+    
+      <section class="gs-hero gs-detail" aria-labelledby="movieTitle">
+        <div class="container gs-container">
+          <nav aria-label="위치">
+            <ol class="gs-crumb">
+              <li><a href="/gaekseok/">홈</a></li>
+              <li><a href="/gaekseok/movies">영화 찾기</a></li>
+              <li class="now" aria-current="page">극장판 치이카와: 인어 섬의 비밀</li>
+            </ol>
+          </nav>
+          <p class="gs-state" id="state"><span class="gs-tag inv">지금 5위</span><span>애니메이션</span></p>
+          <h1 class="gs-hero-title" id="movieTitle">극장판 치이카와: 인어 섬의 비밀</h1>
+          <p class="gs-en">Chiikawa the Movie: The Secret of the Mermaid Island</p>
+          <p class="gs-hero-sub" id="infos"><span class="gs-info">오이카와 케이 감독</span><span class="bar" aria-hidden="true">|</span><span class="gs-info">일본</span><span class="bar" aria-hidden="true">|</span><span class="gs-info">전체관람가</span><span class="bar" aria-hidden="true">|</span><span class="gs-info">98분</span><span class="bar" aria-hidden="true">|</span><span class="gs-info">2026.09.30 개봉</span></p>
+          
+          <div class="gs-detail-act"><button type="button" class="gs-btn-ghost on" aria-pressed="true">✓ 보고 싶어요</button><a class="gs-btn-ghost" href="#">관람 기록 쓰기</a><a class="gs-btn-light" href="#">비교에 담기</a></div><p class="gs-mine"><a href="#">내 기록 2회</a> · 마지막 2026.11.22 · 평점 5.0</p>
+          <p class="gs-basis">2026.11.30 기준 · 10위 안에 있던 날의 기록</p>
+          <dl class="gs-hero-nums four" id="numbers">
+            <div><dt>누적 관객</dt><dd><b>3,173,941</b>명</dd></div>
+            <div><dt>최고 순위</dt><dd><b>1</b>위</dd></div>
+            <div><dt>10위 안</dt><dd><b>65</b>일</dd></div>
+            <div><dt>최대 스크린</dt><dd><b>1,181</b>개</dd></div>
+          </dl>
+        </div>
+      </section>
+
+      <div class="container gs-container py-4">
+        <div class="gs-cols">
+        <section aria-labelledby="trendTitle">
+        <h2 class="gs-section-title" id="trendTitle">흥행 추이</h2>
+        
+        <div class="gs-tabs" role="tablist" aria-labelledby="trendTitle" id="trendTabs" hidden>
+          <button type="button" role="tab" id="tabChart" aria-controls="panelChart" aria-selected="true">차트</button>
+          <button type="button" role="tab" id="tabTable" aria-controls="panelTable" aria-selected="false" tabindex="-1">표</button>
+        </div>
+        <div role="tabpanel" id="panelChart" aria-labelledby="tabChart" hidden>
+          <div class="gs-chart"><canvas id="trendChart" role="img" aria-label="날짜별 관객과 누적 관객 차트. 같은 값이 표 탭에 있습니다."></canvas></div>
+          <p class="gs-legend"><span class="gs-key" aria-hidden="true"></span> 그날 관객 · <span class="gs-key line" aria-hidden="true"></span> 누적 관객 · 빈 곳은 10위 밖이던 날</p>
+        </div>
+        <div role="tabpanel" id="panelTable" aria-labelledby="tabTable">
+          <table class="gs-rank gs-trend" id="trend">
+            <caption class="visually-hidden">극장판 치이카와: 인어 섬의 비밀 날짜별 흥행</caption>
+            <thead>
+              <tr>
+                <th scope="col">날짜</th><th scope="col" class="lg">개봉 후</th><th scope="col" class="r">순위</th>
+                <th scope="col" class="r">그날 관객</th><th scope="col" class="r">누적 관객</th><th scope="col" class="r lg">스크린</th>
+              </tr>
+            </thead>
+            <tbody>
+              
+                
+                  
+                  
+                    <tr data-day="2026-09-19" data-cnt="10639" data-acc="11108">
+                      <td class="gs-date">2026.09.19<div class="gs-sub sm">개봉 전 상영</div></td>
+                      <td class="lg">개봉 전 상영</td>
+                      <td class="r">6위</td>
+                      <td class="r">10,639</td>
+                      <td class="r">11,108</td>
+                      <td class="r lg">78</td>
+                    </tr>
+                  
+                
+              
+                
+                  
+                  
+                    <tr data-day="2026-09-20" data-cnt="10094" data-acc="21202">
+                      <td class="gs-date">2026.09.20<div class="gs-sub sm">개봉 전 상영</div></td>
+                      <td class="lg">개봉 전 상영</td>
+                      <td class="r">6위</td>
+                      <td class="r">10,094</td>
+                      <td class="r">21,202</td>
+                      <td class="r lg">77</td>
+                    </tr>
+                  
+                
+              
+                
+                  <tr class="gap" data-gap="6"><td colspan="6">2026.09.21 ~ 2026.09.26 · 6일 10위 밖</td></tr>
+                  
+                
+              
+                
+                  
+                  
+                    <tr data-day="2026-09-27" data-cnt="4659" data-acc="30724">
+                      <td class="gs-date">2026.09.27<div class="gs-sub sm">개봉 전 상영</div></td>
+                      <td class="lg">개봉 전 상영</td>
+                      <td class="r">10위</td>
+                      <td class="r">4,659</td>
+                      <td class="r">30,724</td>
+                      <td class="r lg">34</td>
+                    </tr>
+                  
+                
+              
+                
+                  <tr class="gap" data-gap="2"><td colspan="6">2026.09.28 ~ 2026.09.29 · 2일 10위 밖</td></tr>
+                  
+                
+              
+                
+                  
+                  
+                    <tr data-day="2026-09-30" data-cnt="122291" data-acc="153015">
+                      <td class="gs-date">2026.09.30<div class="gs-sub sm">1일차</div></td>
+                      <td class="lg">1일차</td>
+                      <td class="r">1위</td>
+                      <td class="r">122,291</td>
+                      <td class="r">153,015</td>
+                      <td class="r lg">1,078</td>
+                    </tr>
+                  
+                
+              
+                
+                  
+                  
+                    <tr data-day="2026-10-01" data-cnt="45770" data-acc="198785">
+                      <td class="gs-date">2026.10.01<div class="gs-sub sm">2일차</div></td>
+                      <td class="lg">2일차</td>
+                      <td class="r">3위</td>
+                      <td class="r">45,770</td>
+                      <td class="r">198,785</td>
+                      <td class="r lg">932</td>
+                    </tr>
+                  
+                
+              
+                
+                  
+                  
+                    <tr data-day="2026-10-02" data-cnt="60430" data-acc="259215">
+                      <td class="gs-date">2026.10.02<div class="gs-sub sm">3일차</div></td>
+                      <td class="lg">3일차</td>
+                      <td class="r">2위</td>
+                      <td class="r">60,430</td>
+                      <td class="r">259,215</td>
+                      <td class="r lg">935</td>
+                    </tr>
+                  
+                
+              
+                
+                  
+                  
+                    <tr data-day="2026-10-03" data-cnt="204382" data-acc="463597">
+                      <td class="gs-date">2026.10.03<div class="gs-sub sm">4일차</div></td>
+                      <td class="lg">4일차</td>
+                      <td class="r">1위</td>
+                      <td class="r">204,382</td>
+                      <td class="r">463,597</td>
+                      <td class="r lg">1,055</td>
+                    </tr>
+                  
+                
+              
+                
+                  
+                  
+                    <tr data-day="2026-10-04" data-cnt="141143" data-acc="604740">
+                      <td class="gs-date">2026.10.04<div class="gs-sub sm">5일차</div></td>
+                      <td class="lg">5일차</td>
+                      <td class="r">2위</td>
+                      <td class="r">141,143</td>
+                      <td class="r">604,740</td>
+                      <td class="r lg">1,036</td>
+                    </tr>
+                  
+                
+              
+                
+                  
+                  
+                    <tr data-day="2026-10-05" data-cnt="131271" data-acc="736011">
+                      <td class="gs-date">2026.10.05<div class="gs-sub sm">6일차</div></td>
+                      <td class="lg">6일차</td>
+                      <td class="r">2위</td>
+                      <td class="r">131,271</td>
+                      <td class="r">736,011</td>
+                      <td class="r lg">1,001</td>
+                    </tr>
+                  
+                
+              
+                
+                  
+                  
+                    <tr data-day="2026-10-06" data-cnt="33089" data-acc="769100">
+                      <td class="gs-date">2026.10.06<div class="gs-sub sm">7일차</div></td>
+                      <td class="lg">7일차</td>
+                      <td class="r">2위</td>
+                      <td class="r">33,089</td>
+                      <td class="r">769,100</td>
+                      <td class="r lg">820</td>
+                    </tr>
+                  
+                
+              
+                
+                  
+                  
+                    <tr data-day="2026-10-07" data-cnt="49225" data-acc="818325">
+                      <td class="gs-date">2026.10.07<div class="gs-sub sm">8일차</div></td>
+                      <td class="lg">8일차</td>
+                      <td class="r">2위</td>
+                      <td class="r">49,225</td>
+                      <td class="r">818,325</td>
+                      <td class="r lg">841</td>
+                    </tr>
+                  
+                
+              
+                
+                  
+                  
+                    <tr data-day="2026-10-08" data-cnt="55238" data-acc="873563">
+                      <td class="gs-date">2026.10.08<div class="gs-sub sm">9일차</div></td>
+                      <td class="lg">9일차</td>
+                      <td class="r">2위</td>
+                      <td class="r">55,238</td>
+                      <td class="r">873,563</td>
+                      <td class="r lg">821</td>
+                    </tr>
+                  
+                
+              
+                
+                  
+                  
+                    <tr data-day="2026-10-09" data-cnt="152138" data-acc="1025701">
+                      <td class="gs-date">2026.10.09<div class="gs-sub sm">10일차</div></td>
+                      <td class="lg">10일차</td>
+                      <td class="r">2위</td>
+                      <td class="r">152,138</td>
+                      <td class="r">1,025,701</td>
+                      <td class="r lg">971</td>
+                    </tr>
+                  
+                
+              
+                
+                  
+                  
+                    <tr data-day="2026-10-10" data-cnt="135787" data-acc="1161488">
+                      <td class="gs-date">2026.10.10<div class="gs-sub sm">11일차</div></td>
+                      <td class="lg">11일차</td>
+                      <td class="r">2위</td>
+                      <td class="r">135,787</td>
+                      <td class="r">1,161,488</td>
+                      <td class="r lg">1,043</td>
+                    </tr>
+                  
+                
+              
+                
+                  
+                  
+                    <tr data-day="2026-10-11" data-cnt="119955" data-acc="1281443">
+                      <td class="gs-date">2026.10.11<div class="gs-sub sm">12일차</div></td>
+                      <td class="lg">12일차</td>
+                      <td class="r">1위</td>
+                      <td class="r">119,955</td>
+                      <td class="r">1,281,443</td>
+                      <td class="r lg">1,067</td>
+                    </tr>
+                  
+                
+              
+                
+                  
+                  
+                    <tr data-day="2026-10-12" data-cnt="30090" data-acc="1311533">
+                      <td class="gs-date">2026.10.12<div class="gs-sub sm">13일차</div></td>
+                      <td class="lg">13일차</td>
+                      <td class="r">2위</td>
+                      <td class="r">30,090</td>
+                      <td class="r">1,311,533</td>
+                      <td class="r lg">779</td>
+                    </tr>
+                  
+                
+              
+                
+                  
+                  
+                    <tr data-day="2026-10-13" data-cnt="28238" data-acc="1339771">
+                      <td class="gs-date">2026.10.13<div class="gs-sub sm">14일차</div></td>
+                      <td class="lg">14일차</td>
+                      <td class="r">2위</td>
+                      <td class="r">28,238</td>
+                      <td class="r">1,339,771</td>
+                      <td class="r lg">811</td>
+                    </tr>
+                  
+                
+              
+                
+                  
+                  
+                    <tr data-day="2026-10-14" data-cnt="75238" data-acc="1415009">
+                      <td class="gs-date">2026.10.14<div class="gs-sub sm">15일차</div></td>
+                      <td class="lg">15일차</td>
+                      <td class="r">1위</td>
+                      <td class="r">75,238</td>
+                      <td class="r">1,415,009</td>
+                      <td class="r lg">913</td>
+                    </tr>
+                  
+                
+              
+                
+                  
+                  
+                    <tr data-day="2026-10-15" data-cnt="35421" data-acc="1450430">
+                      <td class="gs-date">2026.10.15<div class="gs-sub sm">16일차</div></td>
+                      <td class="lg">16일차</td>
+                      <td class="r">1위</td>
+                      <td class="r">35,421</td>
+                      <td class="r">1,450,430</td>
+                      <td class="r lg">885</td>
+                    </tr>
+                  
+                
+              
+                
+                  
+                  
+                    <tr data-day="2026-10-16" data-cnt="57383" data-acc="1507813">
+                      <td class="gs-date">2026.10.16<div class="gs-sub sm">17일차</div></td>
+                      <td class="lg">17일차</td>
+                      <td class="r">1위</td>
+                      <td class="r">57,383</td>
+                      <td class="r">1,507,813</td>
+                      <td class="r lg">953</td>
+                    </tr>
+                  
+                
+              
+                
+                  
+                  
+                    <tr data-day="2026-10-17" data-cnt="174781" data-acc="1682594">
+                      <td class="gs-date">2026.10.17<div class="gs-sub sm">18일차</div></td>
+                      <td class="lg">18일차</td>
+                      <td class="r">1위</td>
+                      <td class="r">174,781</td>
+                      <td class="r">1,682,594</td>
+                      <td class="r lg">1,166</td>
+                    </tr>
+                  
+                
+              
+                
+                  
+                  
+                    <tr data-day="2026-10-18" data-cnt="146233" data-acc="1828827">
+                      <td class="gs-date">2026.10.18<div class="gs-sub sm">19일차</div></td>
+                      <td class="lg">19일차</td>
+                      <td class="r">1위</td>
+                      <td class="r">146,233</td>
+                      <td class="r">1,828,827</td>
+                      <td class="r lg">1,181</td>
+                    </tr>
+                  
+                
+              
+                
+                  
+                  
+                    <tr data-day="2026-10-19" data-cnt="24228" data-acc="1853055">
+                      <td class="gs-date">2026.10.19<div class="gs-sub sm">20일차</div></td>
+                      <td class="lg">20일차</td>
+                      <td class="r">1위</td>
+                      <td class="r">24,228</td>
+                      <td class="r">1,853,055</td>
+                      <td class="r lg">885</td>
+                    </tr>
+                  
+                
+              
+                
+                  
+                  
+                    <tr data-day="2026-10-20" data-cnt="22474" data-acc="1875529">
+                      <td class="gs-date">2026.10.20<div class="gs-sub sm">21일차</div></td>
+                      <td class="lg">21일차</td>
+                      <td class="r">1위</td>
+                      <td class="r">22,474</td>
+                      <td class="r">1,875,529</td>
+                      <td class="r lg">879</td>
+                    </tr>
+                  
+                
+              
+                
+                  
+                  
+                    <tr data-day="2026-10-21" data-cnt="28985" data-acc="1904514">
+                      <td class="gs-date">2026.10.21<div class="gs-sub sm">22일차</div></td>
+                      <td class="lg">22일차</td>
+                      <td class="r">1위</td>
+                      <td class="r">28,985</td>
+                      <td class="r">1,904,514</td>
+                      <td class="r lg">798</td>
+                    </tr>
+                  
+                
+              
+                
+                  
+                  
+                    <tr data-day="2026-10-22" data-cnt="23256" data-acc="1927770">
+                      <td class="gs-date">2026.10.22<div class="gs-sub sm">23일차</div></td>
+                      <td class="lg">23일차</td>
+                      <td class="r">1위</td>
+                      <td class="r">23,256</td>
+                      <td class="r">1,927,770</td>
+                      <td class="r lg">768</td>
+                    </tr>
+                  
+                
+              
+                
+                  
+                  
+                    <tr data-day="2026-10-23" data-cnt="39729" data-acc="1967499">
+                      <td class="gs-date">2026.10.23<div class="gs-sub sm">24일차</div></td>
+                      <td class="lg">24일차</td>
+                      <td class="r">1위</td>
+                      <td class="r">39,729</td>
+                      <td class="r">1,967,499</td>
+                      <td class="r lg">842</td>
+                    </tr>
+                  
+                
+              
+                
+                  
+                  
+                    <tr data-day="2026-10-24" data-cnt="145096" data-acc="2112595">
+                      <td class="gs-date">2026.10.24<div class="gs-sub sm">25일차</div></td>
+                      <td class="lg">25일차</td>
+                      <td class="r">1위</td>
+                      <td class="r">145,096</td>
+                      <td class="r">2,112,595</td>
+                      <td class="r lg">1,115</td>
+                    </tr>
+                  
+                
+              
+                
+                  
+                  
+                    <tr data-day="2026-10-25" data-cnt="135445" data-acc="2248040">
+                      <td class="gs-date">2026.10.25<div class="gs-sub sm">26일차</div></td>
+                      <td class="lg">26일차</td>
+                      <td class="r">1위</td>
+                      <td class="r">135,445</td>
+                      <td class="r">2,248,040</td>
+                      <td class="r lg">1,107</td>
+                    </tr>
+                  
+                
+              
+                
+                  
+                  
+                    <tr data-day="2026-10-26" data-cnt="20151" data-acc="2268191">
+                      <td class="gs-date">2026.10.26<div class="gs-sub sm">27일차</div></td>
+                      <td class="lg">27일차</td>
+                      <td class="r">1위</td>
+                      <td class="r">20,151</td>
+                      <td class="r">2,268,191</td>
+                      <td class="r lg">767</td>
+                    </tr>
+                  
+                
+              
+                
+                  
+                  
+                    <tr data-day="2026-10-27" data-cnt="18327" data-acc="2286518">
+                      <td class="gs-date">2026.10.27<div class="gs-sub sm">28일차</div></td>
+                      <td class="lg">28일차</td>
+                      <td class="r">1위</td>
+                      <td class="r">18,327</td>
+                      <td class="r">2,286,518</td>
+                      <td class="r lg">792</td>
+                    </tr>
+                  
+                
+              
+                
+                  
+                  
+                    <tr data-day="2026-10-28" data-cnt="56286" data-acc="2342804">
+                      <td class="gs-date">2026.10.28<div class="gs-sub sm">29일차</div></td>
+                      <td class="lg">29일차</td>
+                      <td class="r">1위</td>
+                      <td class="r">56,286</td>
+                      <td class="r">2,342,804</td>
+                      <td class="r lg">811</td>
+                    </tr>
+                  
+                
+              
+                
+                  
+                  
+                    <tr data-day="2026-10-29" data-cnt="19388" data-acc="2362192">
+                      <td class="gs-date">2026.10.29<div class="gs-sub sm">30일차</div></td>
+                      <td class="lg">30일차</td>
+                      <td class="r">2위</td>
+                      <td class="r">19,388</td>
+                      <td class="r">2,362,192</td>
+                      <td class="r lg">782</td>
+                    </tr>
+                  
+                
+              
+                
+                  
+                  
+                    <tr data-day="2026-10-30" data-cnt="31181" data-acc="2393373">
+                      <td class="gs-date">2026.10.30<div class="gs-sub sm">31일차</div></td>
+                      <td class="lg">31일차</td>
+                      <td class="r">1위</td>
+                      <td class="r">31,181</td>
+                      <td class="r">2,393,373</td>
+                      <td class="r lg">846</td>
+                    </tr>
+                  
+                
+              
+                
+                  
+                  
+                    <tr data-day="2026-10-31" data-cnt="97454" data-acc="2490827">
+                      <td class="gs-date">2026.10.31<div class="gs-sub sm">32일차</div></td>
+                      <td class="lg">32일차</td>
+                      <td class="r">1위</td>
+                      <td class="r">97,454</td>
+                      <td class="r">2,490,827</td>
+                      <td class="r lg">1,167</td>
+                    </tr>
+                  
+                
+              
+                
+                  
+                  
+                    <tr data-day="2026-11-01" data-cnt="93014" data-acc="2583841">
+                      <td class="gs-date">2026.11.01<div class="gs-sub sm">33일차</div></td>
+                      <td class="lg">33일차</td>
+                      <td class="r">1위</td>
+                      <td class="r">93,014</td>
+                      <td class="r">2,583,841</td>
+                      <td class="r lg">1,108</td>
+                    </tr>
+                  
+                
+              
+                
+                  
+                  
+                    <tr data-day="2026-11-02" data-cnt="15157" data-acc="2598998">
+                      <td class="gs-date">2026.11.02<div class="gs-sub sm">34일차</div></td>
+                      <td class="lg">34일차</td>
+                      <td class="r">2위</td>
+                      <td class="r">15,157</td>
+                      <td class="r">2,598,998</td>
+                      <td class="r lg">770</td>
+                    </tr>
+                  
+                
+              
+                
+                  
+                  
+                    <tr data-day="2026-11-03" data-cnt="14560" data-acc="2613558">
+                      <td class="gs-date">2026.11.03<div class="gs-sub sm">35일차</div></td>
+                      <td class="lg">35일차</td>
+                      <td class="r">2위</td>
+                      <td class="r">14,560</td>
+                      <td class="r">2,613,558</td>
+                      <td class="r lg">784</td>
+                    </tr>
+                  
+                
+              
+                
+                  
+                  
+                    <tr data-day="2026-11-04" data-cnt="13961" data-acc="2627519">
+                      <td class="gs-date">2026.11.04<div class="gs-sub sm">36일차</div></td>
+                      <td class="lg">36일차</td>
+                      <td class="r">3위</td>
+                      <td class="r">13,961</td>
+                      <td class="r">2,627,519</td>
+                      <td class="r lg">754</td>
+                    </tr>
+                  
+                
+              
+                
+                  
+                  
+                    <tr data-day="2026-11-05" data-cnt="12268" data-acc="2639787">
+                      <td class="gs-date">2026.11.05<div class="gs-sub sm">37일차</div></td>
+                      <td class="lg">37일차</td>
+                      <td class="r">4위</td>
+                      <td class="r">12,268</td>
+                      <td class="r">2,639,787</td>
+                      <td class="r lg">692</td>
+                    </tr>
+                  
+                
+              
+                
+                  
+                  
+                    <tr data-day="2026-11-06" data-cnt="18453" data-acc="2658240">
+                      <td class="gs-date">2026.11.06<div class="gs-sub sm">38일차</div></td>
+                      <td class="lg">38일차</td>
+                      <td class="r">3위</td>
+                      <td class="r">18,453</td>
+                      <td class="r">2,658,240</td>
+                      <td class="r lg">666</td>
+                    </tr>
+                  
+                
+              
+                
+                  
+                  
+                    <tr data-day="2026-11-07" data-cnt="67619" data-acc="2725859">
+                      <td class="gs-date">2026.11.07<div class="gs-sub sm">39일차</div></td>
+                      <td class="lg">39일차</td>
+                      <td class="r">1위</td>
+                      <td class="r">67,619</td>
+                      <td class="r">2,725,859</td>
+                      <td class="r lg">950</td>
+                    </tr>
+                  
+                
+              
+                
+                  
+                  
+                    <tr data-day="2026-11-08" data-cnt="62973" data-acc="2788832">
+                      <td class="gs-date">2026.11.08<div class="gs-sub sm">40일차</div></td>
+                      <td class="lg">40일차</td>
+                      <td class="r">1위</td>
+                      <td class="r">62,973</td>
+                      <td class="r">2,788,832</td>
+                      <td class="r lg">977</td>
+                    </tr>
+                  
+                
+              
+                
+                  
+                  
+                    <tr data-day="2026-11-09" data-cnt="8681" data-acc="2797513">
+                      <td class="gs-date">2026.11.09<div class="gs-sub sm">41일차</div></td>
+                      <td class="lg">41일차</td>
+                      <td class="r">3위</td>
+                      <td class="r">8,681</td>
+                      <td class="r">2,797,513</td>
+                      <td class="r lg">623</td>
+                    </tr>
+                  
+                
+              
+                
+                  
+                  
+                    <tr data-day="2026-11-10" data-cnt="7934" data-acc="2805447">
+                      <td class="gs-date">2026.11.10<div class="gs-sub sm">42일차</div></td>
+                      <td class="lg">42일차</td>
+                      <td class="r">3위</td>
+                      <td class="r">7,934</td>
+                      <td class="r">2,805,447</td>
+                      <td class="r lg">636</td>
+                    </tr>
+                  
+                
+              
+                
+                  
+                  
+                    <tr data-day="2026-11-11" data-cnt="19659" data-acc="2825106">
+                      <td class="gs-date">2026.11.11<div class="gs-sub sm">43일차</div></td>
+                      <td class="lg">43일차</td>
+                      <td class="r">1위</td>
+                      <td class="r">19,659</td>
+                      <td class="r">2,825,106</td>
+                      <td class="r lg">605</td>
+                    </tr>
+                  
+                
+              
+                
+                  
+                  
+                    <tr data-day="2026-11-12" data-cnt="7808" data-acc="2832914">
+                      <td class="gs-date">2026.11.12<div class="gs-sub sm">44일차</div></td>
+                      <td class="lg">44일차</td>
+                      <td class="r">3위</td>
+                      <td class="r">7,808</td>
+                      <td class="r">2,832,914</td>
+                      <td class="r lg">550</td>
+                    </tr>
+                  
+                
+              
+                
+                  
+                  
+                    <tr data-day="2026-11-13" data-cnt="12949" data-acc="2845863">
+                      <td class="gs-date">2026.11.13<div class="gs-sub sm">45일차</div></td>
+                      <td class="lg">45일차</td>
+                      <td class="r">3위</td>
+                      <td class="r">12,949</td>
+                      <td class="r">2,845,863</td>
+                      <td class="r lg">619</td>
+                    </tr>
+                  
+                
+              
+                
+                  
+                  
+                    <tr data-day="2026-11-14" data-cnt="57190" data-acc="2903053">
+                      <td class="gs-date">2026.11.14<div class="gs-sub sm">46일차</div></td>
+                      <td class="lg">46일차</td>
+                      <td class="r">1위</td>
+                      <td class="r">57,190</td>
+                      <td class="r">2,903,053</td>
+                      <td class="r lg">859</td>
+                    </tr>
+                  
+                
+              
+                
+                  
+                  
+                    <tr data-day="2026-11-15" data-cnt="46032" data-acc="2949085">
+                      <td class="gs-date">2026.11.15<div class="gs-sub sm">47일차</div></td>
+                      <td class="lg">47일차</td>
+                      <td class="r">1위</td>
+                      <td class="r">46,032</td>
+                      <td class="r">2,949,085</td>
+                      <td class="r lg">834</td>
+                    </tr>
+                  
+                
+              
+                
+                  
+                  
+                    <tr data-day="2026-11-16" data-cnt="6144" data-acc="2955229">
+                      <td class="gs-date">2026.11.16<div class="gs-sub sm">48일차</div></td>
+                      <td class="lg">48일차</td>
+                      <td class="r">3위</td>
+                      <td class="r">6,144</td>
+                      <td class="r">2,955,229</td>
+                      <td class="r lg">548</td>
+                    </tr>
+                  
+                
+              
+                
+                  
+                  
+                    <tr data-day="2026-11-17" data-cnt="5705" data-acc="2960934">
+                      <td class="gs-date">2026.11.17<div class="gs-sub sm">49일차</div></td>
+                      <td class="lg">49일차</td>
+                      <td class="r">3위</td>
+                      <td class="r">5,705</td>
+                      <td class="r">2,960,934</td>
+                      <td class="r lg">543</td>
+                    </tr>
+                  
+                
+              
+                
+                  
+                  
+                    <tr data-day="2026-11-18" data-cnt="8328" data-acc="2969262">
+                      <td class="gs-date">2026.11.18<div class="gs-sub sm">50일차</div></td>
+                      <td class="lg">50일차</td>
+                      <td class="r">5위</td>
+                      <td class="r">8,328</td>
+                      <td class="r">2,969,262</td>
+                      <td class="r lg">554</td>
+                    </tr>
+                  
+                
+              
+                
+                  
+                  
+                    <tr data-day="2026-11-19" data-cnt="8828" data-acc="2978090">
+                      <td class="gs-date">2026.11.19<div class="gs-sub sm">51일차</div></td>
+                      <td class="lg">51일차</td>
+                      <td class="r">5위</td>
+                      <td class="r">8,828</td>
+                      <td class="r">2,978,090</td>
+                      <td class="r lg">560</td>
+                    </tr>
+                  
+                
+              
+                
+                  
+                  
+                    <tr data-day="2026-11-20" data-cnt="10520" data-acc="2988610">
+                      <td class="gs-date">2026.11.20<div class="gs-sub sm">52일차</div></td>
+                      <td class="lg">52일차</td>
+                      <td class="r">4위</td>
+                      <td class="r">10,520</td>
+                      <td class="r">2,988,610</td>
+                      <td class="r lg">572</td>
+                    </tr>
+                  
+                
+              
+                
+                  
+                  
+                    <tr data-day="2026-11-21" data-cnt="43011" data-acc="3031621">
+                      <td class="gs-date">2026.11.21<div class="gs-sub sm">53일차</div></td>
+                      <td class="lg">53일차</td>
+                      <td class="r">2위</td>
+                      <td class="r">43,011</td>
+                      <td class="r">3,031,621</td>
+                      <td class="r lg">749</td>
+                    </tr>
+                  
+                
+              
+                
+                  
+                  
+                    <tr data-day="2026-11-22" data-cnt="37808" data-acc="3069429">
+                      <td class="gs-date">2026.11.22<div class="gs-sub sm">54일차</div></td>
+                      <td class="lg">54일차</td>
+                      <td class="r">2위</td>
+                      <td class="r">37,808</td>
+                      <td class="r">3,069,429</td>
+                      <td class="r lg">735</td>
+                    </tr>
+                  
+                
+              
+                
+                  
+                  
+                    <tr data-day="2026-11-23" data-cnt="5818" data-acc="3075247">
+                      <td class="gs-date">2026.11.23<div class="gs-sub sm">55일차</div></td>
+                      <td class="lg">55일차</td>
+                      <td class="r">3위</td>
+                      <td class="r">5,818</td>
+                      <td class="r">3,075,247</td>
+                      <td class="r lg">520</td>
+                    </tr>
+                  
+                
+              
+                
+                  
+                  
+                    <tr data-day="2026-11-24" data-cnt="6000" data-acc="3081247">
+                      <td class="gs-date">2026.11.24<div class="gs-sub sm">56일차</div></td>
+                      <td class="lg">56일차</td>
+                      <td class="r">3위</td>
+                      <td class="r">6,000</td>
+                      <td class="r">3,081,247</td>
+                      <td class="r lg">520</td>
+                    </tr>
+                  
+                
+              
+                
+                  
+                  
+                    <tr data-day="2026-11-25" data-cnt="23122" data-acc="3104369">
+                      <td class="gs-date">2026.11.25<div class="gs-sub sm">57일차</div></td>
+                      <td class="lg">57일차</td>
+                      <td class="r">3위</td>
+                      <td class="r">23,122</td>
+                      <td class="r">3,104,369</td>
+                      <td class="r lg">500</td>
+                    </tr>
+                  
+                
+              
+                
+                  
+                  
+                    <tr data-day="2026-11-26" data-cnt="5415" data-acc="3109784">
+                      <td class="gs-date">2026.11.26<div class="gs-sub sm">58일차</div></td>
+                      <td class="lg">58일차</td>
+                      <td class="r">5위</td>
+                      <td class="r">5,415</td>
+                      <td class="r">3,109,784</td>
+                      <td class="r lg">450</td>
+                    </tr>
+                  
+                
+              
+                
+                  
+                  
+                    <tr data-day="2026-11-27" data-cnt="6677" data-acc="3116461">
+                      <td class="gs-date">2026.11.27<div class="gs-sub sm">59일차</div></td>
+                      <td class="lg">59일차</td>
+                      <td class="r">5위</td>
+                      <td class="r">6,677</td>
+                      <td class="r">3,116,461</td>
+                      <td class="r lg">483</td>
+                    </tr>
+                  
+                
+              
+                
+                  
+                  
+                    <tr data-day="2026-11-28" data-cnt="26146" data-acc="3142607">
+                      <td class="gs-date">2026.11.28<div class="gs-sub sm">60일차</div></td>
+                      <td class="lg">60일차</td>
+                      <td class="r">4위</td>
+                      <td class="r">26,146</td>
+                      <td class="r">3,142,607</td>
+                      <td class="r lg">652</td>
+                    </tr>
+                  
+                
+              
+                
+                  
+                  
+                    <tr data-day="2026-11-29" data-cnt="26880" data-acc="3169487">
+                      <td class="gs-date">2026.11.29<div class="gs-sub sm">61일차</div></td>
+                      <td class="lg">61일차</td>
+                      <td class="r">3위</td>
+                      <td class="r">26,880</td>
+                      <td class="r">3,169,487</td>
+                      <td class="r lg">645</td>
+                    </tr>
+                  
+                
+              
+                
+                  
+                  
+                    <tr data-day="2026-11-30" data-cnt="4455" data-acc="3173941">
+                      <td class="gs-date">2026.11.30<div class="gs-sub sm">62일차</div></td>
+                      <td class="lg">62일차</td>
+                      <td class="r">5위</td>
+                      <td class="r">4,455</td>
+                      <td class="r">3,173,941</td>
+                      <td class="r lg">483</td>
+                    </tr>
+                  
+                
+              
+            </tbody>
+          </table>
+        </div>
+        </section>
+        <section class="gs-mile" aria-labelledby="mileTitle">
+          <h2 class="gs-section-title" id="mileTitle">관객 돌파 기록</h2>
+          <ol id="milestones">
+            
+              <li class="done"><b>100만</b><span>2026.10.09 <strong>10일차</strong></span></li>
+            
+              <li class="done"><b>200만</b><span>2026.10.24 <strong>25일차</strong></span></li>
+            
+              <li class="done"><b>300만</b><span>2026.11.21 <strong>53일차</strong></span></li>
+            
+              <li><b>500만</b><span>아직</span></li>
+            
+              <li><b>700만</b><span>아직</span></li>
+            
+              <li><b>1,000만</b><span>아직</span></li>
+            
+          </ol>
+          <a class="gs-more" href="/gaekseok/compare?codes=20261807">다른 영화와 돌파 속도 비교 ›</a>
+        </section>
+        </div>
+      </div>
+      
+      <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js" defer></script>
+      <script src="/gaekseok/assets/js/trend.js?v=1201a" defer></script>
+    
+  
+</main>
+
+
+
+<footer class="gs-footer mt-auto">
+  <div class="container gs-container d-flex flex-wrap justify-content-between gap-2">
+    <span>데이터 출처: <a href="https://www.kobis.or.kr/kobisopenapi/homepg/main/main.do" target="_blank" rel="noopener noreferrer">영화진흥위원회 영화관입장권 통합전산망 오픈API</a></span>
+    <span>웹서비스 개발 과제용 비상업 서비스입니다</span>
+  </div>
+</footer>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
+

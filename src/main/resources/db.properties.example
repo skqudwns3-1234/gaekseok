@@ -4,3 +4,5 @@
 db.url=jdbc:mysql://localhost:3306/boxoffice?characterEncoding=UTF-8&connectionTimeZone=Asia/Seoul&connectTimeout=5000
 db.user=root
 db.password=
+
+

@@ -1,0 +1,24 @@
+/* 06 샘플에서 새로 더한 것 */
+.gs-cmp-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:12px 24px;margin-bottom:16px}
+.gs-add{flex:0 1 380px;min-width:0}.gs-add label{font-size:13px;color:var(--gs-sub)}.gs-add .form-control:disabled{background:var(--gs-bg-soft);color:#6B6B6B}
+.gs-picks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:0 0 20px;padding:0;list-style:none;border-top:2px solid var(--gs-ink);border-bottom:1px solid var(--gs-line-light)}
+.gs-picks li{display:flex;align-items:flex-start;gap:12px;min-width:0;padding:16px;border-left:1px solid var(--gs-line-light)}.gs-picks li:first-child{padding-left:0;border-left:0}
+.gs-picks li.none{align-items:center;min-height:92px;color:var(--gs-sub)}.gs-picks li.none b{font-size:20px;color:#6B6B6B}
+.gs-pick-body{flex:1;min-width:0}.gs-pick-body .gs-ttl{display:-webkit-inline-box;overflow:hidden;-webkit-box-orient:vertical;-webkit-line-clamp:2;vertical-align:bottom}
+.gs-pick-acc{margin-top:4px;font-size:14px}.gs-pick-acc b{font-size:18px;font-variant-numeric:tabular-nums}
+.gs-drop{display:inline-flex;align-items:center;min-height:44px;margin-top:-10px;color:var(--gs-sub);font-size:13px}
+.gs-line{flex:none;width:28px;height:0;margin-top:11px;border-top:3px solid #55489E}.gs-line.b{border-top:2px solid #111}.gs-line.c{border-top:2px dashed #8A8A8A}
+.gs-line.sm{display:inline-block;width:22px;margin:0 6px 4px 0;vertical-align:middle}
+.gs-tabs a{flex:1;display:flex;align-items:center;justify-content:center;min-height:44px;color:#9A9A9A;text-decoration:none;font-size:15px}.gs-tabs a.on{color:#fff;font-weight:700}
+.gs-cmp-cols{display:grid;grid-template-columns:1fr 1fr;gap:24px 40px;margin-top:12px}
+.gs-cmp th[scope=row]{background:none;color:var(--gs-ink);font-weight:500;text-align:left;border-bottom:1px solid var(--gs-line-light);font-size:15px}
+.gs-cmp thead td,.gs-cmp thead th{background:var(--gs-bg-soft);border-bottom:1px solid var(--gs-line)}.gs-cmp thead th{white-space:normal;vertical-align:bottom;max-width:150px}.gs-cmp thead .gs-ttl{font-size:13px}
+.gs-all{margin-top:20px}.gs-all summary{min-height:44px;line-height:44px;cursor:pointer}
+.gs-ex{margin:8px 0 0;padding:0;list-style:none;border-top:1px solid var(--gs-line)}.gs-ex a{display:flex;flex-wrap:wrap;align-items:center;gap:4px 16px;min-height:56px;padding:8px 0;border-bottom:1px solid var(--gs-line-light);color:var(--gs-ink);text-decoration:none}.gs-ex a>span:nth-child(2){flex:1}
+.gs-btn-light{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;background:#BDB7F0;color:#111;font-weight:700;text-decoration:none}
+.gs-mile ol{margin:0;padding:0;list-style:none;border-top:2px solid var(--gs-ink)}.gs-mile li{position:relative;display:flex;justify-content:space-between;gap:12px;padding:10px 0 10px 24px;font-size:14px;color:var(--gs-sub)}
+.gs-mile li::before{content:"";position:absolute;left:4px;top:15px;width:11px;height:11px;border:2px solid #8A8A8A;border-radius:50%;background:#fff}.gs-mile li.done::before{border-color:#55489E;background:#55489E}
+.gs-mile li::after{content:"";position:absolute;left:9px;top:28px;bottom:-12px;width:1px;background:var(--gs-line)}.gs-mile li:last-child::after{display:none}
+.gs-mile li b{color:var(--gs-ink);font-size:16px}.gs-mile li strong{color:var(--gs-ink)}
+.gs-news{margin-top:32px}.gs-news ul{margin:0;padding:0;list-style:none}.gs-news li{position:relative;padding:11px 0;border-bottom:1px solid var(--gs-line-light);font-size:14px}.gs-news .gs-ttl{display:-webkit-inline-box;overflow:hidden;-webkit-box-orient:vertical;-webkit-line-clamp:2;vertical-align:bottom}
+@media (max-width:767.98px){.gs-picks{grid-template-columns:minmax(0,1fr)}.gs-picks li,.gs-picks li:first-child{padding:12px 0;border-left:0;border-top:1px solid var(--gs-line-light)}.gs-picks li:first-child{border-top:0}.gs-picks li.none{min-height:56px}.gs-add{flex:1 1 100%}.gs-cmp-cols{grid-template-columns:minmax(0,1fr)}.gs-rank.gs-cmp thead{position:static;width:auto;height:auto;overflow:visible;clip-path:none}.gs-rank.gs-cmp td,.gs-rank.gs-cmp th{padding:8px 0 8px 6px;font-size:13px;white-space:normal}.gs-cmp .gs-ttl{-webkit-line-clamp:3}}

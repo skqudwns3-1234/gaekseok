@@ -7,7 +7,7 @@
     <jsp:include page="/WEB-INF/views/common/navbar.jsp">
       <jsp:param name="menu" value="boxoffice" />   (boxoffice · movies · compare · stats 중 하나, 없으면 강조 없음)
     </jsp:include>
-  로그인 여부는 세션 속성 loginMember로 판단한다 (P082, 4단계 회원에서 넣음).
+  로그인 여부는 세션 속성 loginMember(LoginMember)로 판단한다 (P082, 04_member). 메뉴를 숨기는 것은 편의일 뿐, 막는 것은 LoginFilter다.
   주소는 spec/00_overview 임시 주소 — api-spec B절에서 확정.
 --%>
 <c:set var="ctx" value="${pageContext.request.contextPath}" />
@@ -42,15 +42,17 @@
     <nav id="gsMy" class="collapse d-lg-flex gs-util" aria-label="내 메뉴">
       <c:choose>
         <c:when test="${not empty sessionScope.loginMember}">
+          <span class="gs-util-name"><c:out value="${sessionScope.loginMember.nickname}" /> 님</span>
+          <c:if test="${sessionScope.loginMember.admin}"><a class="gs-util-link" href="${ctx}/admin/collect">수집</a></c:if>
           <div class="dropdown">
             <button type="button" class="gs-util-link dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">내 영화</button>
             <ul class="dropdown-menu dropdown-menu-end">
               <li><a class="dropdown-item" href="${ctx}/my/watched">관람 기록</a></li>
               <li><a class="dropdown-item" href="${ctx}/my/wish">보고 싶은 영화</a></li>
-              <li><a class="dropdown-item" href="${ctx}/my/report">취향 리포트</a></li>
+              <%-- 취향 리포트(/my/report)는 08에서 만들면 넣는다 (P137) --%>
             </ul>
           </div>
-          <a class="gs-util-link" href="${ctx}/logout">로그아웃</a>
+          <form class="gs-logout" method="post" action="${ctx}/logout"><button type="submit" class="gs-util-link">로그아웃</button></form>
         </c:when>
         <c:otherwise>
           <a class="gs-util-link" href="${ctx}/login">로그인</a>

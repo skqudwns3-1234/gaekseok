@@ -1,0 +1,28 @@
+package com.boxoffice.controller;
+
+import java.io.IOException;
+
+import jakarta.servlet.annotation.WebServlet;
+import jakarta.servlet.http.HttpServlet;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
+import jakarta.servlet.http.HttpSession;
+
+/**
+ * 로그아웃 (04_member, FR-11). POST만 받는다 (L5) — 링크(GET)면 브라우저가 미리 여는 것만으로 로그아웃될 수 있다.
+ * doGet이 없으므로 GET은 405가 된다.
+ */
+@WebServlet("/logout")
+public class LogoutServlet extends HttpServlet {
+
+    private static final long serialVersionUID = 1L;
+
+    @Override
+    protected void doPost(HttpServletRequest request, HttpServletResponse response) throws IOException {
+        HttpSession session = request.getSession(false);
+        if (session != null) {
+            session.invalidate();
+        }
+        response.sendRedirect(request.getContextPath() + "/");
+    }
+}

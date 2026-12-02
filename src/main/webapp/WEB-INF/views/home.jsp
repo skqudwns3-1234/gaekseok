@@ -1,69 +1,99 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 <%@ taglib prefix="c" uri="jakarta.tags.core" %>
 <%--
-  첫 화면 (0-5 임시: DB 연결 확인). HomeServlet이 넘겨주는 값:
-    status  — DbStatus (databaseName·version·dbTime·tables·tableCount), 성공했을 때만
-    dbError — true, DB를 읽지 못했을 때만
-  2단계(홈)에서 박스오피스 화면으로 바꾼다.
+  홈 (02_boxoffice, FR-05, 시안 Home3·HomeMobile3). HomeServlet이 넘겨주는 값:
+    box(BoxOfficePage) — DB를 읽었을 때만 / dbError — 못 읽었을 때만
+  나중에 넣는 것: 종료 임박(07)
 --%>
+<c:set var="ctx" value="${pageContext.request.contextPath}" />
 <jsp:include page="/WEB-INF/views/common/header.jsp">
   <jsp:param name="title" value="홈" />
 </jsp:include>
-<jsp:include page="/WEB-INF/views/common/navbar.jsp" />
+<jsp:include page="/WEB-INF/views/common/navbar.jsp">
+  <jsp:param name="menu" value="boxoffice" />
+</jsp:include>
 
 <main class="flex-grow-1">
-  <div class="container gs-container py-4">
-    <h1 class="h4 fw-bold mb-4">객석</h1>
-
-    <section class="border-top border-2 border-dark pt-3">
-      <h2 class="h5 fw-bold mb-3">DB 연결 확인 <span class="fs-6 fw-normal text-secondary">(0단계 임시 화면)</span></h2>
-
-      <c:choose>
-        <c:when test="${dbError}">
-          <p class="fw-bold mb-1">DB에 연결할 수 없습니다.</p>
-          <p class="text-secondary mb-0">잠시 뒤 다시 시도해 주세요.</p>
-        </c:when>
-        <c:otherwise>
-          <dl class="row mb-4">
-            <dt class="col-4 col-sm-2 fw-normal text-secondary">DB 이름</dt>
-            <dd class="col-8 col-sm-10" id="dbName"><c:out value="${status.databaseName}" /></dd>
-            <dt class="col-4 col-sm-2 fw-normal text-secondary">MySQL 버전</dt>
-            <dd class="col-8 col-sm-10" id="dbVersion"><c:out value="${status.version}" /></dd>
-            <dt class="col-4 col-sm-2 fw-normal text-secondary">DB 시각</dt>
-            <dd class="col-8 col-sm-10" id="dbTime"><c:out value="${status.dbTime}" /></dd>
-            <dt class="col-4 col-sm-2 fw-normal text-secondary">표 수</dt>
-            <dd class="col-8 col-sm-10" id="tableCount"><c:out value="${status.tableCount}" />개</dd>
-          </dl>
-
+  <c:choose>
+    <c:when test="${dbError or empty box.rows}">
+      <div class="container gs-container py-4">
+        <h1 class="h4 fw-bold mb-3">오늘의 박스오피스</h1>
+        <div class="gs-empty" id="emptyBox">
           <c:choose>
-            <c:when test="${status.tableCount == 0}">
-              <p class="text-secondary mb-0">표가 없습니다.</p>
+            <c:when test="${dbError}">
+              <p class="fw-bold mb-1">DB에 연결할 수 없어요.</p>
+              <p class="mb-0">잠시 뒤 다시 시도해 주세요.</p>
             </c:when>
             <c:otherwise>
-              <div class="table-responsive">
-                <table class="table table-sm align-middle mb-0" id="tableList">
-                  <thead class="border-top border-dark">
-                    <tr>
-                      <th scope="col" class="fw-bold">표 이름</th>
-                      <th scope="col" class="fw-bold">설명</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    <c:forEach var="t" items="${status.tables}">
-                      <tr>
-                        <td class="text-nowrap"><c:out value="${t.name}" /></td>
-                        <td><c:out value="${t.comment}" /></td>
-                      </tr>
-                    </c:forEach>
-                  </tbody>
-                </table>
-              </div>
+              <p class="fw-bold mb-1"><c:out value="${box.emptyTitle}" /></p>
+              <p class="mb-0"><c:out value="${box.emptyText}" /></p>
             </c:otherwise>
           </c:choose>
-        </c:otherwise>
-      </c:choose>
-    </section>
-  </div>
+        </div>
+      </div>
+    </c:when>
+    <c:otherwise>
+      <section class="gs-hero" aria-labelledby="heroTitle">
+        <div class="container gs-container">
+          <div class="gs-hero-head">
+            <h1 id="heroTitle">오늘의 박스오피스</h1>
+            <p><c:out value="${box.dateText}" /> 기준 · 영화진흥위원회 집계 <a href="${ctx}/boxoffice">날짜 바꾸기</a></p>
+          </div>
+          <div class="gs-hero-main">
+            <div class="gs-hero-movie">
+              <p class="gs-hero-rank"><c:if test="${box.top.tied}">공동 </c:if>${box.top.rank}위</p>
+              <p class="gs-hero-title" id="heroMovie"><a class="stretched-link" href="${ctx}/movies/detail?code=${box.top.movieCd}"><c:out value="${box.top.movieNm}" /></a></p>
+              <%-- 상세를 아직 못 받았거나 감독이 없는 영화는 그 부분만 빠진다 (EX-08) --%>
+              <p class="gs-hero-sub"><c:if test="${not empty box.topDirectorText}"><c:out value="${box.topDirectorText}" /> 감독<span class="bar" aria-hidden="true">|</span></c:if><c:if test="${not empty box.topGenreText}"><c:out value="${box.topGenreText}" /><span class="bar" aria-hidden="true">|</span></c:if><c:out value="${box.top.heroDayText}" /></p>
+            </div>
+            <dl class="gs-hero-nums">
+              <div><dt>그날 관객</dt><dd><b><c:out value="${box.top.audiCntText}" /></b>명</dd></div>
+              <div class="acc"><dt>누적 관객</dt><dd><b><c:out value="${box.top.audiAccText}" /></b>명</dd></div>
+              <div><dt>스크린</dt><dd><b><c:out value="${box.top.scrnCntText}" /></b>개</dd></div>
+            </dl>
+          </div>
+        </div>
+      </section>
+
+      <div class="container gs-container py-4">
+        <c:if test="${not empty box.notice}">
+          <p class="gs-notice" id="notice"><c:out value="${box.notice}" /></p>
+        </c:if>
+        <div class="gs-cols">
+          <section aria-labelledby="topTitle">
+            <div class="gs-top-head">
+              <h2 id="topTitle"><a href="${ctx}/boxoffice">박스오피스 TOP 10 <span aria-hidden="true">›</span></a></h2>
+              <a class="gs-more" href="${ctx}/boxoffice">날짜별로 보기</a>
+            </div>
+            <jsp:include page="/WEB-INF/views/common/rank-table.jsp" />
+          </section>
+          <div>
+            <%-- 로그인 안 했을 때만 (AC-05-3, HomeGuest3 자리). 종료 임박 경고(07)를 안 만들면 이 안내도 뺀다 --%>
+            <c:if test="${empty sessionScope.loginMember}">
+              <section class="gs-guest" aria-labelledby="guestTitle" id="guest">
+                <h2 class="gs-section-title" id="guestTitle">곧 내려갈 수 있는 찜한 영화</h2>
+                <p>로그인하면 보고 싶은 영화가 곧 내려갈 때 여기서 알려 드려요.</p>
+                <p class="gs-guest-btns"><a class="gs-btn-primary" href="${ctx}/login">로그인</a><a class="gs-btn-line" href="${ctx}/join">회원가입</a></p>
+              </section>
+            </c:if>
+            <c:if test="${box.comparable}">
+              <jsp:include page="/WEB-INF/views/common/rank-changes.jsp">
+                <jsp:param name="heading" value="전날과 달라진 순위" />
+              </jsp:include>
+            </c:if>
+            <c:if test="${not empty box.news}">
+              <section class="gs-news" aria-labelledby="newsTitle" id="news">
+                <h2 class="gs-section-title" id="newsTitle">최근 관객 돌파</h2>
+                <ul>
+                  <c:forEach var="n" items="${box.news}"><li><a class="gs-ttl stretched-link" href="${ctx}/movies/detail?code=${n.movieCd}"><c:out value="${n.movieNm}" /></a> <b><c:out value="${n.milestone.levelText}" /></b><div class="gs-sub"><c:out value="${n.milestone.dateText}" /> · <c:out value="${n.dayText}" /></div></li></c:forEach>
+                </ul>
+              </section>
+            </c:if>
+          </div>
+        </div>
+      </div>
+    </c:otherwise>
+  </c:choose>
 </main>
 
 <jsp:include page="/WEB-INF/views/common/footer.jsp" />

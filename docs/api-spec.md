@@ -1,6 +1,6 @@
 # 객석 API 명세
 
-> 버전 0.3 (A절 실제 응답 P024 · C절 이름 대응표 P032) · 코드보다 먼저 정하고 확정한다. 바꿔야 하면 이 문서를 먼저 고치고(버전·변경 기록) 코드에 반영한다.
+> 버전 0.16 (A절 실제 응답 P024 · C절 이름 대응표 P032) · 코드보다 먼저 정하고 확정한다. 바꿔야 하면 이 문서를 먼저 고치고(버전·변경 기록) 코드에 반영한다.
 > A절은 **우리가 부르는 외부 Open API**, B절은 **우리가 만드는 서블릿 주소**다.
 > **인증키 값은 여기에 적지 않는다** — 설정 파일 이름만 적는다.
 
@@ -13,12 +13,12 @@
 | 항목 | 내용 |
 |---|---|
 | 제공처 · 문서 | 영화진흥위원회 영화관입장권통합전산망 오픈API — kobis.or.kr/kobisopenapi |
-| 기본 주소 | `http://www.kobis.or.kr/kobisopenapi/webservice/rest` |
+| 기본 주소 | `https://www.kobis.or.kr/kobisopenapi/webservice/rest` — 문서는 `http`지만 `https`도 같은 응답(2026-11-30 실측, JDK 21: 둘 다 200·10건·3,596자). 키가 암호화돼 가도록 `https`를 씀 (C6, P104) |
 | 인증 | 쿼리 `key` — `api.properties`의 `kobis.key` (32자) |
 | 응답 형식 | 주소 끝을 `.json`으로 하면 JSON |
 | **값 타입** | 숫자도 전부 **문자열**로 옴 (`"audiCnt":"111489"`) → 파싱할 때 `Integer.parseInt`·`Long.parseLong` (매출 누적은 int를 넘을 수 있어 long) |
 | **오류 모양** | 키가 틀려도 **HTTP 200** + `{"faultInfo":{"message":"…","errorCode":"320010"}}` → 상태 코드만 보고 성공 처리하면 안 됨. `faultInfo`가 있는지 먼저 확인 |
-| 호출 제한 | [키 발급 화면·안내에서 확인 필요] |
+| 호출 제한 | **하루 3,000회** (사용자가 알려 줌, P104 — 넘었을 때의 응답은 아직 모름) |
 
 ## A1. 일별 박스오피스
 | 항목 | 내용 |
@@ -26,6 +26,7 @@
 | 요청 | `GET {기본}/boxoffice/searchDailyBoxOfficeList.json?key=…&targetDt=YYYYMMDD` |
 | 결과 수 | **항상 최대 10위** — `itemPerPage=20`을 줘도 10건 (확인함) |
 | 오늘 날짜 | 2026-11-23에 `targetDt=20261123` → HTTP 200, `dailyBoxOfficeList: []` (빈 목록). **어제까지만 있음** |
+| **값이 바뀌는 시간** | 전날 자료는 다음 날 오전까지 계속 바뀌고 마감 뒤에도 보정될 수 있음 (KOBIS 일별 박스오피스 화면 안내, 2026-11-30 확인). 실측: 11-22 1위 관객이 11-23 오전 11시쯤 111,489 → 11-30에 111,500 (E09) |
 
 **요청 파라미터**
 | 이름 | 필수 | 예시 | 설명 |
@@ -50,7 +51,7 @@
 |---|---|---|---|
 | rank | 순위 | F03, F06, F13 | `daily_box_offices.rank_no` |
 | rankInten | 전날 대비 순위 변동 (+ 상승 / − 하락) | F14 역주행 | `rank_inten` |
-| rankOldAndNew | `NEW` 신규 진입 / `OLD` | F14 NEW 배지 | `rank_old_and_new` |
+| rankOldAndNew | `NEW` 전날 순위에 없던 영화 / `OLD` — "처음 나옴"이 아님. 실측 213일의 NEW 145번 중 27번은 전에도 10위 안에 있었고(전날 10위 안은 0번), 17편은 두 번 이상 NEW (P114) | F14 NEW 배지 | `rank_old_and_new` |
 | movieCd | 영화 코드 (영화 상세 조회 키) | 전부 — 영화 표와 연결 | `movie_cd` (FK → `movies`) |
 | movieNm | 제목 | 화면 | `movies.movie_nm` (기본 줄을 만들 때만) |
 | openDt | 개봉일 `YYYY-MM-DD` | F06 개봉 N일차 | `movies.open_dt` (기본 줄을 만들 때만) |
@@ -66,7 +67,7 @@
 | 정상 | HTTP 200 + `boxOfficeResult` | 저장·표시 | |
 | 키 오류 | HTTP 200 + `faultInfo` (errorCode 320010) | 수집 실패 안내, 로그에 errorCode (키는 남기지 않음) | |
 | 오늘·미래 날짜 | HTTP 200 + 빈 목록 | 기본 날짜를 "어제"로, 빈 목록은 "아직 집계 전" 안내 | |
-| 호출 제한 초과 | [확인 필요] | | |
+| 호출 제한 초과 (하루 3,000회) | 실제 응답은 아직 모름 | 키 오류가 아닌 `faultInfo`는 모두 "수집을 멈춤"으로 처리 (P105) | EX-03 |
 | 시간 초과·네트워크 | — | 연결·읽기 timeout, 저장해 둔 데이터로 화면 | |
 
 ## A2. 영화 상세정보
@@ -104,18 +105,80 @@
 - 컨텍스트 경로: `[/프로젝트명]`
 - 화면 요청은 GET, 저장·수정·삭제는 POST → 처리 뒤 redirect (새로고침 중복 저장 막기, PRG)
 - 검색·정렬·페이지 파라미터 이름: `q`, `sort`, `page`, [ ]
+- 깨진 주소 글자는 모든 주소에서 400 (필터, EX-30)
 - 실패할 때: 입력 오류는 폼으로 forward + 값 유지 + 칸별 안내 / 없는 번호는 404 화면 / 서버 오류는 500 화면
 
 ## B2. 주소 목록
 | 번호 | 메서드 | 주소 | Servlet | 하는 일 | 결과(JSP / redirect) | FR |
 |---|---|---|---|---|---|---|
-| U-01 | GET | | | | | |
+| U-01 | GET | `/admin/collect` | CollectServlet | 저장 현황·기간 폼·최근 기록 10줄 | `admin/collect.jsp` | FR-01 |
+| U-02 | POST | `/admin/collect` | CollectServlet | 기간 수집 | 성공·실패 모두 redirect U-01 (입력 오류만 400 + 같은 화면) | FR-01·03 |
+| U-03 | GET | `/` | HomeServlet | 받을 수 있는 마지막 날의 박스오피스 (없으면 받음) | `home.jsp` | FR-02·05 |
+| U-04 | GET | `/boxoffice?date=` | BoxOfficeServlet | 고른 날의 박스오피스 (없으면 받음) | `boxoffice.jsp` | FR-02·04·17 |
+| U-05 | GET | `/movies?q=&genre=&nation=&year=&sort=&page=` | MovieListServlet | 영화 찾기 | `movies.jsp` | FR-06 |
+| U-06 | GET | `/movies/detail?code=` | MovieDetailServlet | 영화 상세 + 흥행 추이 | `movie-detail.jsp` / 404 | FR-07 |
+| U-07 | GET | `/compare?codes=A,B,C&metric=&add=` | CompareServlet | 흥행 비교 | `compare.jsp` | FR-08·09 |
+| U-08 | GET·POST | `/join` | JoinServlet | 가입 화면 / 가입하고 바로 로그인 | `member/join.jsp` / redirect | FR-10 |
+| U-09 | GET·POST | `/login` | LoginServlet | 로그인 화면 / 로그인 | `member/login.jsp` / redirect | FR-11 |
+| U-10 | POST | `/logout` | LogoutServlet | 로그아웃 (GET은 405) | redirect 홈 | FR-11 |
+| U-11 | GET | `/my/watched` | WatchListServlet | 관람 기록 목록 | `my/watched.jsp` | FR-12·18 |
+| U-12 | GET·POST | `/my/watched/edit` | WatchEditServlet | 영화 고르기·쓰기·고치기 | `my/watch-edit.jsp` / redirect | FR-12 |
+| U-13 | GET·POST | `/my/watched/delete` | WatchDeleteServlet | 지우기 확인 / 지우기 | `my/watch-delete.jsp` / redirect | FR-12 |
+| U-14 | GET·POST | `/my/wish` | WishServlet | 보고 싶은 영화 / 담기·빼기 | `my/wish.jsp` / redirect | FR-13 |
+| U-15 | GET | `/my/movie` | MyMovieServlet | 로그인하고 상세로 돌아옴 | redirect 상세 | FR-13 |
 
-### U-01 [이름]
-- **파라미터**:
-- **검사**: [BR 번호]
-- **request 속성 (JSP로 넘기는 값)**:
-- **예외**: [EX 번호]
+### U-01·U-02 박스오피스 수집 (01_collect, P104–P105)
+- **누가**: `ADMIN`만 — `LoginFilter`가 확인 (로그인 없으면 로그인 화면, `USER`는 403). 04 전에는 이 컴퓨터에서만(C1)이었음
+- **파라미터**(U-02): `from`·`to` `yyyy-MM-dd`
+- **검사**: BR-02·03 (형식 → 2025-01-01 이전·받을 수 있는 마지막 날 이후를 칸마다 → 순서 → 31일), BR-17 (동시에 하나)
+- **request 속성**: `status`(CollectStatus) · `logs`(List<CollectLog>) / `dbError`, `fromError` · `toError`, `collectResult` · `collectError`(redirect 뒤 한 번), `firstDay` · `firstDayText` · `lastDay` · `lastDayText` · `maxDays`
+- **예외**: EX-01~08·14·22·23·25·26·28
+
+### U-03·U-04 홈·날짜별 박스오피스 (02_boxoffice, P115–P116)
+- **누가**: 모두
+- **파라미터**(U-04): `date` `yyyy-MM-dd`. 없거나 비면 받을 수 있는 마지막 날. 여러 번 오면 첫 값
+- **검사**(서비스): 형식 → 받을 수 있는 마지막 날보다 뒤 → 저장된 첫 날보다 앞. 어긋나도 400이 아니라 볼 수 있는 날짜 + `notice` (EX-04)
+- **없는 날짜**: `CollectService.fillDay` → `FillResult`(있음·저장·받는 중·쉬는 중·실패·범위 밖). 고르지 않은 화면은 `fillRecent`로 최근 7일의 빈 날까지(S1). 고른 날짜를 못 받으면 그 날짜의 빈 상태, 기본 화면이면 저장된 가장 최근 날 + `notice`
+- **request 속성**: `box`(BoxOfficePage — `rows`·`top`·`entered`·`left`·`comparable`·`notice`·`emptyTitle`·`emptyText`·`prevIso`·`nextIso`·…) / `dbError`
+- **응답**: 200. DB를 못 읽으면 500 + 같은 화면 안 안내 (EX-22)
+- **예외**: EX-02·04·08·22·24·25
+
+### U-05 영화 찾기 (03_movies, P123–P124)
+- **파라미터**: `q`(100자까지, 띄어쓰기 무시, 한글·영어 제목) · `genre` · `nation` · `year`(`2026` 또는 `none`) · `sort`(`acc` 기본 · `open` · `rank`) · `page`
+- **검사**(BR-16): 이상한 값은 400이 아니라 기본값으로. LIKE 특수문자는 `!`로 이스케이프
+- **request 속성**: `list`(MovieListPage — `search`·`total`·`rows`·`genres`·`nations`·`years`·`pages`·`lastPage`) / `dbError`
+- **예외**: EX-21·22·24·27
+
+### U-06 영화 상세 (03_movies, P123–P124)
+- **파라미터**: `code` 숫자 8자리. 모양이 다르거나 없는 영화면 404 (EX-09)
+- **request 속성**: `detail`(MovieDetailPage — `movie`·`stateText`·`infos`·숫자 4개·`trend`) / `dbError`
+- 차트 값은 따로 내보내지 않음 — `assets/js/trend.js`가 화면의 표를 읽음 (F7)
+- **예외**: EX-08·09·12·22
+
+### U-07 흥행 비교 (06_compare, P127–P128)
+- **파라미터**: `codes` 영화 코드 8자리를 쉼표로(200자·앞 3편까지) · `metric`(`acc` 기본 · `cnt` · `rank`) · `add` 더할 영화 검색 (머리 검색칸의 `q`와 겹치지 않게, V1)
+- **검사**(EX-10): 이상한 코드는 빼고 `notices`. 모르는 metric은 누적
+- **request 속성**: `cmp`(ComparePage — `movies`·`notices`·`results`·`nthRows`·`allRows`·`mileRows`·`examples`·`codes`·`codesWithout`·`codesPrefix`) / `dbError`
+- 차트 값은 `assets/js/compare.js`가 화면의 전체 표를 읽음
+- **예외**: EX-10·11·12·22·24
+
+### U-08~U-10 회원 (04_member, P132–P133)
+- **공통**: `/my/*`·`/admin/*`은 `LoginFilter`가 요청마다 확인. 화면 응답은 모두 `Cache-Control: no-store`(`NoStoreFilter`, `/assets/` 빼고 — 깨진 주소의 400은 예외). 로그인이 없으면 `/login?need=1`로
+- **U-08 파라미터**: `loginId`·`password`·`password2`·`nickname`. 검사 BR-15. 오류 400 + `form`(JoinForm), DB 오류 500 + `dbError`
+- **U-09 파라미터**: `loginId`·`password`. 틀리면 400 + `loginError`(어느 쪽인지 안 알림). request 속성 `hasBack`·`loginId`. **`need`**(U-08·09 GET): 필터가 보냈다는 표시. 없으면 보려던 주소를 지움, 주소 값은 받지 않음
+- **성공**: 세션 번호를 바꾸고 `loginMember`(LoginMember)를 담음 → 보려던 주소(GET만, 우리 앱 안만) 또는 홈
+- **이미 로그인했으면** 모두 홈으로
+- **예외**: EX-13·14·16·17·22·24·29
+
+### U-11~U-15 회원 화면 (05_watch-wish, P136–P137)
+- **U-11**: `page`(글자·0·음수 → 1쪽, 넘으면 마지막 쪽). request 속성 `watch`(WatchPage)·`myFlash` / `dbError`
+- **U-12 GET**: `id`(내 기록 고치기) · `code`(그 영화로 쓰기) · 둘 다 없으면 영화 고르기 `find`. 검색어 이름이 `q`면 머리 검색칸에도 보여 `find`로 함
+- **U-12 POST**: `id` 또는 `code`, `day`·`rating`·`review`. 검사 BR-12. 오류 400 + `form`, 같은 날 400, 없거나 남의 것 404, 성공 302 `/my/watched`. **`id`가 있으면 `code`는 보지 않음**(영화는 못 바꿈)
+- **U-12·U-13 `page`**: 목록에서 보던 쪽. 고치거나 지운 뒤 그 쪽으로(숫자가 아니면 1쪽, X2)
+- **U-13**: `id`. GET은 확인만, POST가 지움. 없거나 남의 것 404
+- **U-14 POST**: `action`=`add`·`remove`(그 밖 400), `code`(없는 영화 404), `from=list`면 목록으로(뺐으면 [다시 담기] 안내, X1)·아니면 상세로
+- **U-15**: `code`(숫자 8자리 아니면 404) → 302 `/movies/detail?code=`
+- **공통**: 회원 번호는 세션에서만. 로그인 뒤 회원이 지워졌으면 로그아웃시키고 `/login`. **예외**: EX-13·15·18·19·22·23·24
 
 ## B3. (필요하면) JSON을 돌려주는 주소
 [차트·자동완성처럼 화면 JS가 부르는 주소가 생기면 여기에 — 응답 모양 포함]
@@ -160,5 +223,18 @@
 ## D. 변경 기록
 | 버전 | 날짜 | 무엇을·왜 | 영향 | P번호 |
 |---|---|---|---|---|
+| 0.16 | 2026-12-02 | U-12·13 `page`, U-14 다시 담기 | 05 전체 점검 | P139 |
+| 0.15 | 2026-12-01 | U-11~U-15 | 05_watch-wish | P137 |
+| 0.14 | 2026-12-01 | U-08·09 `need`, no-store 전체 | 04 전체 점검 | P135 |
+| 0.13 | 2026-12-01 | U-08~U-10, U-01·02 권한 | 04_member | P133 |
+| 0.12 | 2026-12-01 | U-07 `q` → `add` | 06 | P130 |
+| 0.11 | 2026-12-01 | U-07 | 06_compare | P128 |
+| 0.10 | 2026-12-01 | U-05·U-06 | 03_movies | P124 |
+| 0.9 | 2026-12-01 | U-03·U-04 최근 7일 채우기, 깨진 주소 400 | 02 | P121 |
+| 0.8 | 2026-11-30 | B2 U-03·U-04 홈·날짜별 | 02_boxoffice | P115–P116 |
+| 0.7 | 2026-11-30 | A1 rankOldAndNew의 뜻 실측 | 02 범례 | P114 |
+| 0.6 | 2026-11-30 | U-02 검사·속성에 하한과 마지막 날(낮 12시) | 01 | P114 |
+| 0.5 | 2026-11-30 | A1 값이 바뀌는 시간 | 01·02 (R1 결정 대기) | P112 |
+| 0.4 | 2026-11-30 | A0 https·하루 3,000회, B2 U-01·U-02 수집 | 01_collect | P104–P105 |
 | 0.3 | 2026-11-23 | A1 필드 표에 DB 칸 채움, A3에 넓은 실측(P031) 연결, C절 이름 대응표(KOBIS JSON → DTO → DB, 회원 데이터) 작성 — design.md 0.2 표 정의에 맞춤 | DAO·파싱 함수 | P031–P032 |
 | 0.2 | 2026-11-23 | A절: KOBIS 일별 박스오피스·영화 상세를 실제로 불러 필드·오류 모양·10위 제한·재개봉 문제 기록 | 설계 | P024 |

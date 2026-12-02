@@ -1,0 +1,530 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>샘플 06.24</title><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css"><style>/*
+ * 객석 공통 스타일 (0-4)
+ * Bootstrap 5.3.3이 뼈대. 여기서는 Bootstrap이 열어 둔 CSS 변수를 덮어쓰고(글꼴·색·모서리),
+ * 시안(Home3·HomeMobile3)의 수치(높이·선 색·바탕)만 더한다. 근거: docs/design-rationale.md 3절
+ */
+
+:root {
+  /* 시안 색 (보라 하나 + 무채색) */
+  --gs-purple: #55489E;
+  --gs-purple-dark: #3B3075;
+  --gs-ink: #111111;
+  --gs-sub: #555555;
+  --gs-line: #D6D6D6;
+  --gs-line-light: #E2E2E2;
+  --gs-bg-soft: #F4F4F4;
+
+  /* Bootstrap 변수 덮어쓰기 */
+  --bs-body-font-family: 'Pretendard', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --bs-body-color: #111111;
+  --bs-link-color: #55489E;
+  --bs-link-color-rgb: 85, 72, 158;
+  --bs-link-hover-color: #3B3075;
+  --bs-link-hover-color-rgb: 59, 48, 117;
+  --bs-border-color: #D6D6D6;
+  --bs-border-radius: 0;
+  --bs-border-radius-sm: 0;
+  --bs-border-radius-lg: 0;
+  --bs-border-radius-xl: 0;
+  --bs-border-radius-xxl: 0;
+  --bs-border-radius-pill: 0;
+}
+
+/* 한글은 단어(띄어쓰기) 단위로 줄을 바꾼다 — "주세/요." 대신 "주세요."가 통째로 (0-6, 체크리스트 2.5).
+   칸보다 긴 영어·주소는 칸 안에서 끊어 가로 스크롤을 막는다 */
+body {
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+/* 폭 1200px 가운데 */
+.container.gs-container {
+  max-width: 1200px;
+}
+
+/* ---------- 머리 1줄: 로고 · 검색 · 내 메뉴 ---------- */
+.gs-header {
+  background: #FFFFFF;
+  border-bottom: 1px solid var(--gs-line);
+}
+
+.gs-top {
+  padding-top: 10px;
+  padding-bottom: 10px;
+  column-gap: 32px;
+  row-gap: 10px;
+}
+
+.gs-logo {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--gs-ink);
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.8px;
+  text-decoration: none;
+}
+
+/* hover는 마우스가 있는 기기에서만 — 터치 기기에서 누른 뒤 색이 남지 않게 (0-6, 체크리스트 2.5) */
+@media (hover: hover) {
+  .gs-logo:hover {
+    color: var(--gs-ink);
+  }
+}
+
+/* 모바일 검색·메뉴 버튼 (터치 대상 44px) */
+.gs-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  background: transparent;
+  color: var(--gs-ink);
+  font-size: 20px;
+}
+
+.gs-search {
+  width: 100%;
+}
+
+.gs-search-box {
+  flex-wrap: nowrap;
+  border: 1px solid var(--gs-ink);
+  background: #FFFFFF;
+}
+
+/* 테두리를 바깥 상자가 맡으므로 입력칸 자체의 테두리·그림자는 없앰. 대신 상자에 포커스 표시 */
+.gs-search-box .form-control {
+  height: 44px;
+  border: 0;
+  font-size: 15px;
+}
+
+.gs-search-box .form-control:focus {
+  box-shadow: none;
+}
+
+.gs-search-box:focus-within {
+  outline: 2px solid var(--gs-purple);
+  outline-offset: 2px;
+}
+
+.gs-search-btn {
+  width: 48px;
+  height: 44px;
+  border: 0;
+  color: var(--gs-ink);
+}
+
+/* 내 메뉴: 모바일에서는 펼친 목록, 큰 화면에서는 오른쪽 작은 회색 글자 */
+.gs-util {
+  width: 100%;
+}
+
+.gs-util-link {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--gs-sub);
+  font-size: 15px;
+  text-decoration: none;
+}
+
+@media (hover: hover) {
+  .gs-util-link:hover {
+    color: var(--gs-ink);
+    text-decoration: underline;
+  }
+}
+
+/* ---------- 머리 2줄: 주 메뉴 ---------- */
+.gs-gnb {
+  border-top: 1px solid var(--gs-line-light);
+}
+
+.gs-gnb .nav-item {
+  flex: 1 1 0;
+}
+
+.gs-gnb .nav-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  padding: 0 8px;
+  color: var(--gs-ink);
+  font-size: 15px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+@media (hover: hover) {
+  .gs-gnb .nav-link:hover {
+    color: var(--gs-purple);
+  }
+}
+
+.gs-gnb .nav-link.active {
+  color: var(--gs-purple);
+  font-weight: 700;
+}
+
+/* ---------- 큰 화면 (Bootstrap lg = 992px 이상) ---------- */
+@media (min-width: 992px) {
+  .gs-search {
+    flex: 1 1 360px;
+    width: auto;
+    max-width: 520px;
+    margin: 0 auto;
+  }
+
+  .gs-util {
+    width: auto;
+    align-items: center;
+  }
+
+  .gs-util-link {
+    display: inline-flex;
+    padding: 0 10px;
+    font-size: 13px;
+  }
+
+  .gs-gnb .nav-item {
+    flex: 0 0 auto;
+  }
+
+  .gs-gnb .nav-link {
+    min-height: 52px;
+    padding: 0 28px;
+    font-size: 16px;
+  }
+}
+
+/* ---------- 바닥: 출처 ---------- */
+.gs-footer {
+  padding: 20px 0;
+  background: var(--gs-bg-soft);
+  border-top: 1px solid var(--gs-line);
+  color: var(--gs-sub);
+  font-size: 13px;
+}
+
+.gs-footer a {
+  color: var(--gs-sub);
+  /* 누르는 범위만 44px 이상으로 (0-6 R2). 글자 링크(inline)의 위아래 padding은 줄 배치를 바꾸지 않는다 */
+  padding-block: 15px;
+}
+
+/* 주 버튼 — 검정, 모서리 0, 높이 44px. 보라는 버튼 채움에 쓰지 않는다 (design-rationale 3절 "포인트 색", 01에서 보라 → 검정) */
+.gs-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 20px;
+  border: 0;
+  background: var(--gs-ink);
+  color: #FFFFFF;
+  font-weight: 700;
+  text-decoration: none;
+  border-radius: 0;
+}
+
+/* 마우스가 있는 기기에서만 — 터치 기기에서 눌린 색이 남지 않게 (체크리스트 2.5) */
+@media (hover: hover) {
+  .gs-btn-primary:hover {
+    background: #333333;
+    color: #FFFFFF;
+  }
+}
+
+.gs-btn-primary:disabled {
+  background: #6B6B6B;
+}
+
+.gs-btn-primary:focus-visible {
+  outline: 2px solid var(--gs-purple);
+  outline-offset: 2px;
+}
+
+@media (hover: hover) {
+  .gs-footer a:hover {
+    color: var(--gs-ink);
+  }
+}
+
+/* ---------- 본문 구역 (01_collect에서 처음 씀) ---------- */
+/* 카드 대신 굵은 윗선 + 제목으로 나눈다 (design-rationale 3절 "모서리·카드") */
+.gs-section {
+  margin-bottom: 36px;
+  padding-top: 14px;
+  border-top: 2px solid var(--gs-ink);
+}
+
+.gs-section-title {
+  margin-bottom: 14px;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+/* 세로선으로 나눈 숫자 줄 ("상세 · 요약 숫자 4개") */
+.gs-numbers {
+  display: flex;
+  flex-wrap: wrap;
+  row-gap: 14px;
+  margin: 0;
+}
+
+.gs-numbers > div {
+  padding: 2px 20px;
+  border-left: 1px solid var(--gs-line);
+}
+
+.gs-numbers > div:first-child {
+  padding-left: 0;
+  border-left: 0;
+}
+
+.gs-numbers dt {
+  color: var(--gs-sub);
+  font-size: 14px;
+  font-weight: 400;
+}
+
+.gs-numbers dd {
+  margin: 0;
+}
+
+.gs-numbers b {
+  font-size: 24px;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 575.98px) {
+  .gs-numbers > div {
+    width: 100%;
+    padding-left: 0;
+    border-left: 0;
+  }
+}
+
+.gs-field {
+  min-height: 44px;
+  border-color: var(--gs-ink);
+}
+
+/* 이름표 높이만큼 내려서 버튼을 입력칸과 나란히 */
+@media (min-width: 768px) {
+  .gs-form-button {
+    padding-top: 28px;
+  }
+}
+
+.gs-field-error {
+  margin: 6px 0 0;
+  color: #B3001B;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.gs-help {
+  color: var(--gs-sub);
+  font-size: 14px;
+}
+
+/* 요청 중 안내 (01_collect, I02) */
+.gs-pending {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  margin: 14px 0 0;
+  font-weight: 700;
+}
+
+.gs-pending[hidden] {
+  display: none;
+}
+
+.gs-pending .spinner-border {
+  flex-shrink: 0;
+}
+
+/* 좁은 화면에서 머리글이 한 글자씩 세로로 끊기지 않게 — 넘치면 표 안에서만 옆으로 (body의 overflow-wrap: anywhere 때문) */
+.table th,
+.gs-num {
+  white-space: nowrap;
+}
+
+.gs-num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---- 샘플 표시 (실제 화면에는 없음) ---- */
+.sample-tag { padding: 4px 12px; background: #F4F4F4; color: #555555; font-size: 13px; }
+.sample-h { margin: 22px 0 8px; color: #555555; font-size: 13px; }
+
+/* ---------- 홈 어두운 띠 (Home3) ---------- */
+.gs-hero { background: #2A2B31; color: #FFFFFF; padding: 24px 0; }
+.gs-hero-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 16px; }
+.gs-hero-head h1 { margin: 0; font-size: 20px; font-weight: 700; }
+.gs-hero-head p { margin: 0; color: #B4B6BE; font-size: 13px; }
+.gs-hero-head a { display: inline-flex; align-items: center; min-height: 44px; margin-left: 10px; color: #FFFFFF; }
+.gs-hero-main { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 20px 40px; padding-top: 8px; }
+.gs-hero-movie { flex: 1 1 320px; min-width: 0; }
+.gs-hero-rank { margin: 0; color: #BDB7F0; font-size: 13px; font-weight: 700; }
+.gs-hero-title { margin: 2px 0 0; font-size: 30px; font-weight: 700; letter-spacing: -0.8px; line-height: 1.25; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+.gs-hero-sub { margin: 4px 0 0; color: #B4B6BE; font-size: 14px; }
+.gs-hero-sub .bar { margin: 0 6px; color: #6A6C75; }
+.gs-hero-nums { display: flex; margin: 0; }
+.gs-hero-nums > div { padding: 0 28px; border-left: 1px solid #45464E; }
+.gs-hero-nums > div:last-child { padding-right: 0; }
+.gs-hero-nums dt { color: #B4B6BE; font-size: 13px; font-weight: 400; }
+.gs-hero-nums dd { margin: 0; font-size: 15px; font-weight: 700; white-space: nowrap; }
+.gs-hero-nums b { margin-right: 2px; font-size: 36px; line-height: 1.15; letter-spacing: -0.5px; font-variant-numeric: tabular-nums; }
+
+/* ---------- 순위표 (홈·날짜별 같이 씀) ---------- */
+.gs-cols { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 32px 40px; align-items: start; }
+.gs-top-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; padding-bottom: 8px; }
+.gs-top-head h2 { margin: 0; font-size: 22px; font-weight: 700; letter-spacing: -0.5px; }
+.gs-top-head h2 a { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; color: #111111; text-decoration: none; }
+.gs-top-head h2 a span { font-weight: 400; }
+.gs-more { display: inline-flex; align-items: center; min-height: 44px; color: #555555; font-size: 13px; text-decoration: none; }
+.gs-rank { width: 100%; border-collapse: collapse; border-top: 2px solid #111111; font-size: 15px; }
+.gs-rank th { padding: 10px 12px; background: #F4F4F4; border-bottom: 1px solid #D6D6D6; color: #555555; font-size: 13px; font-weight: 500; white-space: nowrap; }
+.gs-rank td { padding: 10px 12px; border-bottom: 1px solid #E2E2E2; vertical-align: middle; }
+.gs-rank .rk { width: 64px; text-align: center; }
+.gs-rank .rk b { display: block; font-size: 19px; line-height: 1.25; font-variant-numeric: tabular-nums; }
+.gs-rank .r { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.gs-rank .sm { display: none; }
+.gs-chg { display: block; font-size: 12px; font-weight: 700; line-height: 1.4; }
+.gs-chg.inline { display: inline; }
+.gs-chg.up { color: #D1243A; } .gs-chg.down { color: #2556C4; } .gs-chg.same { color: #767676; font-weight: 400; } .gs-chg.new { color: #55489E; }
+.gs-tie { display: block; color: #555555; font-size: 12px; line-height: 1.3; }
+.gs-ttl { color: #111111; font-weight: 500; }
+.gs-rank .gs-ttl { display: -webkit-inline-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; vertical-align: bottom; }
+.gs-sub { margin-top: 2px; color: #555555; font-size: 13px; }
+.gs-tag { display: inline-block; padding: 0 6px; border: 1px solid #767676; color: #555555; font-size: 12px; font-weight: 700; line-height: 18px; white-space: nowrap; }
+.gs-tag.purple { border-color: #55489E; color: #55489E; }
+.gs-legend { margin: 0; padding: 10px 0; color: #555555; font-size: 13px; }
+.gs-changes { margin: 0; }
+.gs-changes > div { display: grid; grid-template-columns: 84px minmax(0, 1fr); gap: 12px; padding: 12px 0; border-bottom: 1px solid #E2E2E2; font-size: 14px; }
+.gs-changes dt { color: #555555; font-weight: 400; }
+.gs-changes dd { margin: 0; }
+.gs-changes ul { list-style: none; margin: 0; padding: 0; }
+.gs-changes li + li { margin-top: 6px; }
+
+/* ---------- 날짜 이동 ---------- */
+.gs-datenav { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 20px; }
+.gs-datenav .pick { display: flex; gap: 8px; }
+.gs-datenav .pick .form-control { width: 170px; }
+.gs-step { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 44px; min-width: 88px; padding: 0 14px; border: 1px solid #D6D6D6; color: #111111; font-variant-numeric: tabular-nums; text-decoration: none; white-space: nowrap; }
+.gs-step.off { color: #767676; background: #F4F4F4; }
+.gs-notice { margin: 0 0 20px; padding: 12px 14px; background: #F4F4F4; }
+.gs-empty { margin-bottom: 20px; padding: 20px 0; border-top: 2px solid #111111; border-bottom: 1px solid #E2E2E2; }
+@media (hover: hover) {
+  .gs-more:hover { color: #111111; text-decoration: underline; }
+  .gs-step[href]:hover { border-color: #111111; color: #111111; }
+  .gs-top-head h2 a:hover { color: #55489E; }
+}
+
+@media (max-width: 991.98px) {
+  .gs-cols { grid-template-columns: minmax(0, 1fr); }
+  .gs-hero-nums > div:first-child { padding-left: 0; border-left: 0; }
+}
+@media (max-width: 767.98px) {
+  .gs-rank .lg { display: none; }
+  .gs-rank .sm { display: block; }
+  .gs-rank thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .gs-rank td { padding: 10px 0; }
+  .gs-rank .rk { width: 44px; padding-right: 8px; }
+  .gs-rank .rk b { font-size: 17px; }
+  .gs-rank .num { font-weight: 700; }
+  .gs-rank td.r { padding-left: 12px; }
+  .gs-hero { padding: 16px 0; }
+  .gs-hero-head h1 { font-size: 17px; }
+  .gs-hero-head a { margin-left: 6px; }
+  .gs-hero-title { font-size: 24px; }
+  .gs-hero-sub { font-size: 13px; }
+  .gs-hero-nums { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); width: 100%; row-gap: 10px; }
+  .gs-hero-nums > div { padding: 0 16px; border-left: 0; }
+  .gs-hero-nums > div:first-child { padding-left: 0; }
+  .gs-hero-nums > div:last-child { border-left: 1px solid #45464E; }
+  .gs-hero-nums .acc { order: -1; grid-column: 1 / -1; padding-left: 0; }
+  .gs-hero-nums b { font-size: 20px; }
+  .gs-hero-nums .acc b { font-size: 30px; }
+  .gs-datenav .pick { order: 3; width: 100%; }
+  .gs-datenav .pick .form-control { flex: 1; width: auto; }
+  .gs-step { flex: 1; }
+}
+</style></head><body class="d-flex flex-column min-vh-100"><div class="sample-tag">샘플 — 날짜별 (2026.06.24: 공동 2위, NEW, ▲30). 링크·버튼은 동작하지 않음</div>
+
+
+
+<header class="gs-header">
+  <div class="container gs-container gs-top d-flex flex-wrap align-items-center">
+    <a class="gs-logo" href="/">객석</a>
+
+    
+    <div class="d-flex d-lg-none ms-auto">
+      <button type="button" class="gs-icon-btn" data-bs-toggle="collapse" data-bs-target="#gsSearch"
+              aria-controls="gsSearch" aria-expanded="false" aria-label="영화 검색 열기">
+        <i class="bi bi-search" aria-hidden="true"></i>
+      </button>
+      <button type="button" class="gs-icon-btn" data-bs-toggle="collapse" data-bs-target="#gsMy"
+              aria-controls="gsMy" aria-expanded="false" aria-label="내 메뉴 열기">
+        <i class="bi bi-list" aria-hidden="true"></i>
+      </button>
+    </div>
+
+    
+    <form id="gsSearch" class="collapse d-lg-flex gs-search" role="search" action="/movies" method="get">
+      <label for="gsQ" class="visually-hidden">영화 제목 검색</label>
+      <div class="input-group gs-search-box">
+        <input id="gsQ" class="form-control" type="search" name="q" placeholder="영화 제목으로 찾기"
+               value="">
+        <button class="btn gs-search-btn" type="submit" aria-label="검색">
+          <i class="bi bi-search" aria-hidden="true"></i>
+        </button>
+      </div>
+    </form>
+
+    <nav id="gsMy" class="collapse d-lg-flex gs-util" aria-label="내 메뉴">
+      
+        
+        
+          <a class="gs-util-link" href="/login">로그인</a>
+          <a class="gs-util-link" href="/join">회원가입</a>
+        
+      
+    </nav>
+  </div>
+
+  <nav class="gs-gnb" aria-label="주 메뉴">
+    <div class="container gs-container">
+      <ul class="nav justify-content-center flex-nowrap">
+        <li class="nav-item"><a class="nav-link active" href="/boxoffice">박스오피스</a></li>
+        <li class="nav-item"><a class="nav-link" href="/movies">영화 찾기</a></li>
+        <li class="nav-item"><a class="nav-link" href="/compare">흥행 비교</a></li>
+        <li class="nav-item"><a class="nav-link" href="/stats">통계</a></li>
+      </ul>
+    </div>
+  </nav>
+</header>
+<main class="flex-grow-1"><div class="container gs-container py-4"><h1 class="h4 fw-bold mb-3">날짜별 박스오피스</h1><form class="gs-datenav" onsubmit="return false"><label for="date" class="visually-hidden">날짜</label><a class="gs-step" href="#"><span aria-hidden="true">‹</span> 06.23</a><div class="pick"><input type="date" id="date" class="form-control gs-field" value="2026-06-24" min="2026-04-01" max="2026-11-29"><button class="gs-btn-primary">보기</button></div><a class="gs-step" href="#">06.25 <span aria-hidden="true">›</span></a></form><div class="gs-cols"><section aria-labelledby="top"><div class="gs-top-head"><h2 id="top">2026.06.24 (수)</h2></div><div class="gs-rank-wrap"><table class="gs-rank"><thead><tr><th scope="col" class="rk">순위</th><th scope="col">영화</th><th scope="col" class="r">그날 관객</th><th scope="col" class="r lg">누적 관객</th><th scope="col" class="r lg">스크린</th></tr></thead><tbody><tr><td class="rk"><b>1</b><span class="gs-chg same"><span aria-hidden="true">–</span><span class="visually-hidden">변동 없음</span></span></td><td><span class="gs-ttl">토이 스토리 5</span><div class="gs-sub">2026.06.17 개봉 · 8일차</div><div class="gs-sub sm">스크린 1,254</div></td><td class="r"><span class="num">75,206</span><div class="gs-sub sm">누적 1,066,778</div></td><td class="r lg">1,066,778</td><td class="r lg">1,254</td></tr><tr><td class="rk"><b>2</b><span class="gs-tie">공동</span><span class="gs-chg up"><span aria-hidden="true">▲11</span><span class="visually-hidden">11계단 오름</span></span></td><td><span class="gs-ttl">슈퍼걸</span><div class="gs-sub">2026.06.24 개봉 · 1일차</div><div class="gs-sub sm">스크린 883</div></td><td class="r"><span class="num">34,938</span><div class="gs-sub sm">누적 35,754</div></td><td class="r lg">35,754</td><td class="r lg">883</td></tr><tr><td class="rk"><b>2</b><span class="gs-tie">공동</span><span class="gs-chg up"><span aria-hidden="true">▲30</span><span class="visually-hidden">30계단 오름</span></span></td><td><span class="gs-ttl">눈동자</span><div class="gs-sub">2026.06.24 개봉 · 1일차</div><div class="gs-sub sm">스크린 789</div></td><td class="r"><span class="num">34,938</span><div class="gs-sub sm">누적 38,411</div></td><td class="r lg">38,411</td><td class="r lg">789</td></tr><tr><td class="rk"><b>4</b><span class="gs-chg down"><span aria-hidden="true">▼2</span><span class="visually-hidden">2계단 내림</span></span></td><td><span class="gs-ttl">군체</span><div class="gs-sub">2026.05.21 개봉 · 35일차</div><div class="gs-sub sm">스크린 706</div></td><td class="r"><span class="num">24,627</span><div class="gs-sub sm">누적 5,600,644</div></td><td class="r lg">5,600,644</td><td class="r lg">706</td></tr><tr><td class="rk"><b>5</b><span class="gs-chg down"><span aria-hidden="true">▼2</span><span class="visually-hidden">2계단 내림</span></span></td><td><span class="gs-ttl">와일드 씽</span><div class="gs-sub">2026.06.03 개봉 · 22일차</div><div class="gs-sub sm">스크린 651</div></td><td class="r"><span class="num">19,418</span><div class="gs-sub sm">누적 1,153,965</div></td><td class="r lg">1,153,965</td><td class="r lg">651</td></tr><tr><td class="rk"><b>6</b><span class="gs-chg down"><span aria-hidden="true">▼2</span><span class="visually-hidden">2계단 내림</span></span></td><td><span class="gs-ttl">백룸</span><div class="gs-sub">2026.05.27 개봉 · 29일차</div><div class="gs-sub sm">스크린 339</div></td><td class="r"><span class="num">8,608</span><div class="gs-sub sm">누적 1,117,070</div></td><td class="r lg">1,117,070</td><td class="r lg">339</td></tr><tr><td class="rk"><b>7</b><span class="gs-chg new">NEW</span></td><td><span class="gs-ttl">짝사랑 세계</span><div class="gs-sub">2026.06.24 개봉 · 1일차</div><div class="gs-sub sm">스크린 150</div></td><td class="r"><span class="num">3,562</span><div class="gs-sub sm">누적 3,994</div></td><td class="r lg">3,994</td><td class="r lg">150</td></tr><tr><td class="rk"><b>8</b><span class="gs-chg new">NEW</span></td><td><span class="gs-ttl">너만 보이는 날</span><div class="gs-sub">2026.06.24 개봉 · 1일차</div><div class="gs-sub sm">스크린 158</div></td><td class="r"><span class="num">3,337</span><div class="gs-sub sm">누적 6,704</div></td><td class="r lg">6,704</td><td class="r lg">158</td></tr><tr><td class="rk"><b>9</b><span class="gs-chg new">NEW</span></td><td><span class="gs-ttl">해피엔드</span> <span class="gs-tag">재개봉</span><div class="gs-sub">2025.04.30 개봉 · 1일차</div><div class="gs-sub sm">스크린 82</div></td><td class="r"><span class="num">1,514</span><div class="gs-sub sm">누적 136,582</div></td><td class="r lg">136,582</td><td class="r lg">82</td></tr><tr><td class="rk"><b>10</b><span class="gs-chg down"><span aria-hidden="true">▼5</span><span class="visually-hidden">5계단 내림</span></span></td><td><span class="gs-ttl">디스클로저 데이</span><div class="gs-sub">2026.06.10 개봉 · 15일차</div><div class="gs-sub sm">스크린 105</div></td><td class="r"><span class="num">1,506</span><div class="gs-sub sm">누적 250,842</div></td><td class="r lg">250,842</td><td class="r lg">105</td></tr></tbody></table></div><p class="gs-legend">단위: 명, 개 · <span class="gs-chg up inline">▲</span> 오름 · <span class="gs-chg down inline">▼</span> 내림 · <span class="gs-chg new inline">NEW</span> 전날 순위에 없던 영화 · <span class="gs-tag">재개봉</span> 처음 10위에 든 날부터 셈</p></section><section class="gs-section side" aria-labelledby="chg"><h2 class="gs-section-title" id="chg">전날과 달라진 순위</h2><dl class="gs-changes"><div><dt>새로 진입</dt><dd><ul><li><span class="gs-ttl">슈퍼걸</span> <span class="gs-sub">2위</span></li><li><span class="gs-ttl">눈동자</span> <span class="gs-sub">2위</span></li><li><span class="gs-ttl">짝사랑 세계</span> <span class="gs-sub">7위</span></li><li><span class="gs-ttl">너만 보이는 날</span> <span class="gs-sub">8위</span></li><li><span class="gs-ttl">해피엔드</span> <span class="gs-sub">9위</span></li></ul></dd></div><div><dt>10위 밖으로</dt><dd><ul><li><span class="gs-ttl">신사: 악귀의 속삭임</span> <span class="gs-sub">전날 6위</span></li><li><span class="gs-ttl">마이클</span> <span class="gs-sub">전날 7위</span></li><li><span class="gs-ttl">비긴 어게인</span> <span class="gs-sub">전날 8위</span></li><li><span class="gs-ttl">상자 속의 양</span> <span class="gs-sub">전날 9위</span></li><li><span class="gs-ttl">비포 선라이즈</span> <span class="gs-sub">전날 10위</span></li></ul></dd></div></dl></section></div></div></main>
+
+<footer class="gs-footer mt-auto">
+  <div class="container gs-container d-flex flex-wrap justify-content-between gap-2">
+    <span>데이터 출처: <a href="https://www.kobis.or.kr/kobisopenapi/homepg/main/main.do" target="_blank" rel="noopener noreferrer">영화진흥위원회 영화관입장권 통합전산망 오픈API</a></span>
+    <span>웹서비스 개발 과제용 비상업 서비스입니다</span>
+  </div>
+</footer>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+
+</body></html>

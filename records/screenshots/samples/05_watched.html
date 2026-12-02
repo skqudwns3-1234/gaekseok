@@ -1,0 +1,85 @@
+
+
+
+
+
+
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>관람 기록 — 객석</title>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css">
+
+<link rel="stylesheet" href="gaekseok.css">
+<link rel="stylesheet" href="05_new.css">
+</head>
+<body class="d-flex flex-column min-vh-100">
+
+
+
+
+
+<header class="gs-header">
+  <div class="container gs-container gs-top d-flex flex-wrap align-items-center">
+    <a class="gs-logo" href="/gaekseok/">객석</a>
+
+    
+    <div class="d-flex d-lg-none ms-auto">
+      <button type="button" class="gs-icon-btn" data-bs-toggle="collapse" data-bs-target="#gsSearch"
+              aria-controls="gsSearch" aria-expanded="false" aria-label="영화 검색 열기">
+        <i class="bi bi-search" aria-hidden="true"></i>
+      </button>
+      <button type="button" class="gs-icon-btn" data-bs-toggle="collapse" data-bs-target="#gsMy"
+              aria-controls="gsMy" aria-expanded="false" aria-label="내 메뉴 열기">
+        <i class="bi bi-list" aria-hidden="true"></i>
+      </button>
+    </div>
+
+    
+    <form id="gsSearch" class="collapse d-lg-flex gs-search" role="search" action="/gaekseok/movies" method="get">
+      <label for="gsQ" class="visually-hidden">영화 제목 검색</label>
+      <div class="input-group gs-search-box">
+        <input id="gsQ" class="form-control" type="search" name="q" placeholder="영화 제목으로 찾기"
+               value="">
+        <button class="btn gs-search-btn" type="submit" aria-label="검색">
+          <i class="bi bi-search" aria-hidden="true"></i>
+        </button>
+      </div>
+    </form>
+
+    <nav id="gsMy" class="collapse d-lg-flex gs-util" aria-label="내 메뉴">
+      
+        
+        
+          <span class="gs-util-name">홍길동 님</span><div class="dropdown"><button type="button" class="gs-util-link dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">내 영화</button><ul class="dropdown-menu dropdown-menu-end"><li><a class="dropdown-item" href="#">관람 기록</a></li><li><a class="dropdown-item" href="#">보고 싶은 영화</a></li></ul></div><form class="gs-logout"><button type="button" class="gs-util-link">로그아웃</button></form></nav>
+  </div>
+
+  <nav class="gs-gnb" aria-label="주 메뉴">
+    <div class="container gs-container">
+      <ul class="nav justify-content-center flex-nowrap">
+        <li class="nav-item"><a class="nav-link" href="/gaekseok/boxoffice">박스오피스</a></li>
+        <li class="nav-item"><a class="nav-link" href="/gaekseok/movies">영화 찾기</a></li>
+        <li class="nav-item"><a class="nav-link" href="/gaekseok/compare">흥행 비교</a></li>
+        <li class="nav-item"><a class="nav-link" href="/gaekseok/stats">통계</a></li>
+      </ul>
+    </div>
+  </nav>
+</header>
+
+
+<main class="flex-grow-1"><div class="container gs-container py-4"><div class="gs-my-head"><h1 class="h4 fw-bold">관람 기록</h1><a class="gs-btn-primary" href="#">기록하기</a></div><nav class="gs-tabs gs-my-tabs" aria-label="내 영화"><a href="#" class="on" aria-current="page">관람 기록</a><a href="#">보고 싶은 영화</a></nav><p class="gs-notice" role="status">저장했어요. 보고 싶은 영화에서 뺐어요.</p><div class="gs-top-head"><h2>9회 · 8편</h2><span class="gs-sub">관람일 최근순</span></div><table class="gs-rank gs-watch"><caption class="visually-hidden">내 관람 기록</caption><thead><tr><th scope="col">관람일</th><th scope="col">영화</th><th scope="col" class="r">평점</th><th scope="col"><span class="visually-hidden">할 일</span></th></tr></thead><tbody><tr><td class="gs-date">2026.12.01<div class="gs-sub">개봉 14일차 · 아직 자료 없음</div></td><td><a class="gs-ttl" href="#">폭설</a> <span class="gs-year">(2026)</span><p class="gs-review">눈 오는 밤 장면이 오래 남는다.</p></td><td class="r"><b class="num">4.5</b></td><td class="r"><div class="gs-acts"><a href="#">수정</a><a href="#">삭제</a></div></td></tr><tr><td class="gs-date">2026.11.28<div class="gs-sub">개봉 전 상영 · 그날 10위</div></td><td><a class="gs-ttl" href="#">극장판 짱구는 못말려: 기기괴괴! 나의 요괴 바캉스</a> <span class="gs-year">(2026)</span><p class="gs-review">시사회. 조카랑 같이 봤는데 조카가 더 무서워했다 👻</p></td><td class="r"><b class="num">3.0</b></td><td class="r"><div class="gs-acts"><a href="#">수정</a><a href="#">삭제</a></div></td></tr><tr><td class="gs-date">2026.11.22<div class="gs-sub">개봉 54일차 · 그날 2위</div></td><td><a class="gs-ttl" href="#">극장판 치이카와: 인어 섬의 비밀</a> <span class="gs-year">(2026)</span><p class="gs-review">두 번째 관람. 아는 내용인데도 또 울었다. 노래가 나오는 장면은 극장에서 봐야 한다고 친구에게도 말해 줬다. 다음에는 특별관에서 한 번 더 볼 생각. 포스터도 받음</p></td><td class="r"><b class="num">5.0</b></td><td class="r"><div class="gs-acts"><a href="#">수정</a><a href="#">삭제</a></div></td></tr><tr><td class="gs-date">2026.10.11<div class="gs-sub">개봉 19일차 · 그날 3위</div></td><td><a class="gs-ttl" href="#">타짜: 벨제붑의 노래</a> <span class="gs-year">(2026)</span></td><td class="r"><b class="num">3.3</b></td><td class="r"><div class="gs-acts"><a href="#">수정</a><a href="#">삭제</a></div></td></tr><tr><td class="gs-date">2026.10.02<div class="gs-sub">개봉 3일차 · 그날 2위</div></td><td><a class="gs-ttl" href="#">극장판 치이카와: 인어 섬의 비밀</a> <span class="gs-year">(2026)</span><p class="gs-review">첫 관람.</p></td><td class="r"><b class="num">4.8</b></td><td class="r"><div class="gs-acts"><a href="#">수정</a><a href="#">삭제</a></div></td></tr><tr><td class="gs-date">2026.08.15<div class="gs-sub">개봉 11일차 · 그날 1위</div></td><td><a class="gs-ttl" href="#">오디세이</a> <span class="gs-year">(2026)</span></td><td class="r"><b class="num">4.0</b></td><td class="r"><div class="gs-acts"><a href="#">수정</a><a href="#">삭제</a></div></td></tr><tr><td class="gs-date">2026.05.25<div class="gs-sub">개봉 6일차 · 그날 9위</div></td><td><a class="gs-ttl" href="#">너바나 더 밴드 : 전설적 밴드 ‘너바나’와는 별 관련 없는 ‘너바나 더 밴드’의 콤비 맷과 제이. 어느 날 공연을 위해 타임머신을 만드는 황당한 작전을 세우고 처음 만났던 17년 전으로 돌</a> <span class="gs-year">(2026)</span><p class="gs-review">제목이 제일 길었다.</p></td><td class="r"><b class="num">2.5</b></td><td class="r"><div class="gs-acts"><a href="#">수정</a><a href="#">삭제</a></div></td></tr><tr><td class="gs-date">2026.05.05<div class="gs-sub">그날 10위 밖</div></td><td><a class="gs-ttl" href="#">라라랜드</a> <span class="gs-year">(2016)</span><p class="gs-review">집 근처 작은 극장.</p></td><td class="r"><b class="num">4.7</b></td><td class="r"><div class="gs-acts"><a href="#">수정</a><a href="#">삭제</a></div></td></tr><tr><td class="gs-date">2026.02.21<div class="gs-sub">개봉 18일차 · 그날 1위</div></td><td><a class="gs-ttl" href="#">왕과 사는 남자</a> <span class="gs-year">(2026)</span><p class="gs-review">500만 돌파한 날 봤다.</p></td><td class="r"><b class="num">4.2</b></td><td class="r"><div class="gs-acts"><a href="#">수정</a><a href="#">삭제</a></div></td></tr></tbody></table><p class="gs-legend">순위는 관람한 날의 박스오피스 · 10위 밖이거나 아직 받지 않은 날은 순위가 없어요</p></div></main><footer class="gs-footer mt-auto">
+  <div class="container gs-container d-flex flex-wrap justify-content-between gap-2">
+    <span>데이터 출처: <a href="https://www.kobis.or.kr/kobisopenapi/homepg/main/main.do" target="_blank" rel="noopener noreferrer">영화진흥위원회 영화관입장권 통합전산망 오픈API</a></span>
+    <span>웹서비스 개발 과제용 비상업 서비스입니다</span>
+  </div>
+</footer>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
+

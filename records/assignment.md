@@ -69,10 +69,10 @@ Maven 기반 외부 Open API 활용 웹 서비스 개발
 
 | 요건 | 어디서 채우나 | 확인 |
 |---|---|---|
-| Maven 프로젝트 구성 | `pom.xml`, 0단계 | [ ] |
-| 외부 Open API로 데이터 수집 | `docs/api-spec.md` A절, 수집 기능 | [ ] |
-| JSON 파싱 → Java 객체 변환 | DTO + 파싱 라이브러리 | [ ] |
-| JDBC + MySQL 저장·관리 | DAO, `db/*.sql` | [ ] |
+| Maven 프로젝트 구성 | `pom.xml`, 0단계 | [x] 0단계 |
+| 외부 Open API로 데이터 수집 | `docs/api-spec.md` A절, 수집 기능 | [x] 01 |
+| JSON 파싱 → Java 객체 변환 | DTO + 파싱 라이브러리 | [x] 01 |
+| JDBC + MySQL 저장·관리 | DAO, `db/*.sql` | [x] 01 |
 | Servlet + JSP MVC | Controller(Servlet) → Service → DAO, View(JSP+JSTL) | [ ] |
 | 검색 · 정렬 · 필터링 · 가공 | 목록 화면, SQL | [ ] |
 | 분석(통계) | 통계 화면 | [ ] |

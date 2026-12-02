@@ -18,12 +18,54 @@
 | filter | `com.boxoffice.filter.EncodingFilter` | `@WebFilter("/*")`로 모든 요청이 Servlet·JSP에 닿기 전에 지나감. `request`·`response`에 UTF-8을 정하고 `chain.doFilter`로 넘김. 응답 형식(contentType)은 건드리지 않음 | 수업 코드처럼 서블릿마다 `setCharacterEncoding`을 적으면 하나만 빠뜨려도 그 폼이 깨짐. 서버(Tomcat) 설정에 기대지도 않음 — 서버 설정을 막고 필터만으로 POST 한글이 지켜지는 것을 확인(LT-02·03). contentType까지 바꾸면 CSS·JS도 HTML로 나가 깨지므로 빼 둠 | P081–P084 |
 | 화면 조각 | `WEB-INF/views/common/header.jsp`·`navbar.jsp`·`footer.jsp` | header가 `<html>`·`<head>`·`<body>`를 열고, navbar가 두 줄 머리(로고·검색·내 메뉴 / 주 메뉴), footer가 출처와 Bootstrap JS를 두고 `</body></html>`로 닫음. 각 화면은 `<jsp:include>` + `<jsp:param>`(title·menu)으로 끼움 | 모든 화면에 같은 머리·바닥(출처 FR-19)을 한 곳에서 고치기 위해. `WEB-INF` 아래라 주소로 조각만 열 수 없음. 수업 MyDiary는 `footer.jsp`가 `<!DOCTYPE><html>`을 또 열어 완성 HTML에 html이 겹쳤음 → 여기서는 여는 것은 header, 닫는 것은 footer만 하도록 나눔(Z10 확인: 각 1개) | P081–P082 |
 | 화면 스타일 | `src/main/webapp/assets/css/gaekseok.css` | Bootstrap CSS 변수(글꼴 Pretendard·글자색·링크 보라·선 색·모서리 0)를 덮어쓰고 시안의 높이·선·바탕 수치만 더함 | Bootstrap은 그대로 뼈대로 쓰고(P080) 시안 색·모양만 한 파일에서 바꾸기 위해. 화면마다 `style=""`을 흩뿌리지 않음 | P081–P082 |
-| DTO | `com.boxoffice.dto.TableInfo`·`DbStatus` | `TableInfo`는 표 한 줄(이름·한글 설명), `DbStatus`는 DB 이름·버전·시각(문자열)·표 목록과 `getTableCount()` | DAO가 `ResultSet`을 화면까지 들고 가지 않고 값만 옮기기 위해. JSP가 getter 이름으로 읽음(`${status.tableCount}`). 시각을 SQL `DATE_FORMAT`으로 문자열로 받아 EL에 `T`가 붙지 않게 (수업은 `model` 패키지, 여기는 design 3절대로 `dto`) | P088–P090 |
-| DAO | `com.boxoffice.dao.DbStatusDao` | `getStatus()`: 연결 하나로 SQL 두 개(상태 1줄, `information_schema` 표 목록)를 실행해 DTO에 담음. 실패는 `SQLException` 그대로 던짐 | 화면에 무엇을 보여 줄지는 Servlet이 정하게 하려고 DAO는 잡지 않음. 연결·문장·결과를 try-with-resources로 닫음 → 요청 20번 뒤에도 MySQL 연결 수 그대로(HT-04). 필드가 없어 여러 요청이 같이 써도 안전 | P088–P090 |
-| Servlet | `com.boxoffice.controller.HomeServlet` | `@WebServlet("")` 첫 주소. DAO 결과를 `status`로 담고, 실패하면 `log()` + 상태 500 + `dbError` → 어느 쪽이든 `home.jsp`로 forward | 수업 Servlet처럼 `ServletException`으로 던지면 Tomcat 기본 500 화면에 스택 트레이스가 보여서 같은 화면 안내로. forward가 마지막 줄이라 `return`은 두지 않고 규칙만 주석으로. `serialVersionUID`는 Eclipse 노란 경고(HttpServlet이 Serializable) 때문 | P088–P090 |
-| 화면 | `WEB-INF/views/home.jsp` | 공통 조각을 끼우고 `c:choose`로 실패 / 표 0개 / 정상 세 갈래, 표 목록은 `c:forEach` | Servlet이 담은 값만 출력(스크립틀릿 없음), 모든 값은 `<c:out>`. 2단계 홈에서 박스오피스로 바뀜. 0-4 임시 `index.jsp`는 지움(커밋 `d68d51e`에 남음) | P088–P090 |
+| DTO (**02에서 지움**, P115) | `com.boxoffice.dto.TableInfo`·`DbStatus` | `TableInfo`는 표 한 줄(이름·한글 설명), `DbStatus`는 DB 이름·버전·시각(문자열)·표 목록과 `getTableCount()` | DAO가 `ResultSet`을 화면까지 들고 가지 않고 값만 옮기기 위해. JSP가 getter 이름으로 읽음(`${status.tableCount}`). 시각을 SQL `DATE_FORMAT`으로 문자열로 받아 EL에 `T`가 붙지 않게 (수업은 `model` 패키지, 여기는 design 3절대로 `dto`) | P088–P090 |
+| DAO (**02에서 지움**, P115) | `com.boxoffice.dao.DbStatusDao` | `getStatus()`: 연결 하나로 SQL 두 개(상태 1줄, `information_schema` 표 목록)를 실행해 DTO에 담음. 실패는 `SQLException` 그대로 던짐 | 화면에 무엇을 보여 줄지는 Servlet이 정하게 하려고 DAO는 잡지 않음. 연결·문장·결과를 try-with-resources로 닫음 → 요청 20번 뒤에도 MySQL 연결 수 그대로(HT-04). 필드가 없어 여러 요청이 같이 써도 안전 | P088–P090 |
+| Servlet (0-5, 02에서 홈으로 바꿈) | `com.boxoffice.controller.HomeServlet` | `@WebServlet("")` 첫 주소. DAO 결과를 `status`로 담고, 실패하면 `log()` + 상태 500 + `dbError` → 어느 쪽이든 `home.jsp`로 forward | 수업 Servlet처럼 `ServletException`으로 던지면 Tomcat 기본 500 화면에 스택 트레이스가 보여서 같은 화면 안내로. forward가 마지막 줄이라 `return`은 두지 않고 규칙만 주석으로. `serialVersionUID`는 Eclipse 노란 경고(HttpServlet이 Serializable) 때문 | P088–P090 |
+| 화면 (0-5, 02에서 홈으로 바꿈) | `WEB-INF/views/home.jsp` | 공통 조각을 끼우고 `c:choose`로 실패 / 표 0개 / 정상 세 갈래, 표 목록은 `c:forEach` | Servlet이 담은 값만 출력(스크립틀릿 없음), 모든 값은 `<c:out>`. 2단계 홈에서 박스오피스로 바뀜. 0-4 임시 `index.jsp`는 지움(커밋 `d68d51e`에 남음) | P088–P090 |
 | 설정 | `src/main/webapp/WEB-INF/web.xml` | 오류 상태(400·404·405·500)와 잡지 않은 예외(`Throwable`)를 `error.jsp`로 보냄. Servlet·Filter 등록은 하지 않음 | 주석(`@WebServlet`)으로는 "오류 때 보여 줄 화면"을 적을 수 없어서 이것만 둠(0-2 G6에서 "필요해지면 추가"로 미뤘던 것). `metadata-complete="false"`를 빼먹으면(true) 주석 등록이 모두 무시되므로 이유를 주석에 적음 | P094–P096 |
 | 화면 | `WEB-INF/views/error.jsp` | Tomcat이 request에 담아 주는 `jakarta.servlet.error.status_code`만 EL로 읽어 "오류 N" + 404 / 그 밖 두 갈래 문구 + [홈으로] | Servlet 없이 JSP 하나로 끝나서 오류 처리 중 또 오류가 날 곳이 적음. 예외 이름·메시지는 일부러 안 꺼냄(원인은 서버 로그) | P094–P096 |
+| API | `api.KobisClient` · `KobisParser` · `KobisException` · `util.ApiConfig` | 호출 → `faultInfo` 확인 → JSON을 DTO로. 실패는 `KobisException`(종류 + 우리 문구) 하나로 | 수업 `MovieSearchUtil`처럼 한 메서드에 다 넣지 않고 "부르기"와 "읽기"를 나눔 — 읽기만 저장한 샘플로 시험할 수 있음. 원래 예외를 넘기지 않는 것은 404 때 키가 든 주소가 메시지에 들어가기 때문(실측) | P104–P105 |
+| DTO | `Movie` · `DailyBoxOffice` · `CollectLog` · `CollectStatus` · `CollectResult` | 표 한 줄 / 현황 숫자 / 수집 한 번의 결과 | 날짜는 `LocalDate`. 화면 글자(`2026.06.01`)는 getter에서 만듦 — JSTL `fmt:formatDate`가 LocalDate를 못 받음 | P104–P105 |
+| DAO | `MovieDao` · `BoxOfficeDao` · `CollectLogDao` | 서비스가 준 `Connection`으로 SQL만 | 0-5 DAO는 연결을 직접 열었지만, 두 DAO를 한 트랜잭션으로 묶으려면 같은 연결이어야 해서 | P104–P105 |
+| Service | `CollectService` | 날짜 반복, 건너뜀, 트랜잭션, 연속 실패, 동시에 하나 | 처음 생긴 Service 층 — 여러 DAO·API를 묶는 규칙이 있어서. Servlet은 검사와 이동만 | P104–P105 |
+| Servlet·화면 | `CollectServlet` · `admin/collect.jsp` | GET 현황, POST 검사 → 수집 → redirect. 결과는 세션에 잠깐 담아 한 번만 보임 | 새로고침으로 다시 수집되지 않게(PRG) | P104–P105 |
+| Service | `BoxOfficeService` | `load(date)`: 저장된 첫날·끝날을 읽고 볼 날짜를 정함 → `fillDay`로 없으면 받음 → 그날·전날 10줄에 공동·N일차·역주행·전날 비교를 붙여 `BoxOfficePage` 하나로 | 홈과 날짜별이 같은 규칙을 쓰므로 한 곳에. Servlet은 부르고 forward만, JSP는 계산하지 않고 보여 주기만 | P115–P116 |
+| Service | `ReleaseDay` | 개봉일·처음 10위에 든 날·보려는 날 → 개봉 전 / N일차 / 재개봉 / 개봉일 미상 | BR-06을 DB 없이 계산해서 03 상세·06 비교도 그대로 쓰고, 경계(1년, 윤년)를 따로 확인할 수 있음 | P115–P116 |
+| Service | `RetryGuard` | 자동 보충이 실패한 시각을 기억해 10분 동안 다시 부르지 않게 함 | KOBIS가 안 될 때 화면마다 최대 15초를 기다리지 않게. 여러 요청이 같이 쓰는 값이라 `volatile`·`ConcurrentHashMap`. 시간을 넣어 확인하려고 `CollectService`에서 떼어 냄 | P115–P116 |
+| Service | `CollectService.fillDay` (바뀜) | 돌려주는 값이 `null` 하나에서 `FillResult` 6가지로 | `null`이 "이미 있음·범위 밖·받는 중"을 모두 뜻해서 화면이 무엇을 말해야 할지 알 수 없었음 | P115–P116 |
+| Service | `CollectService.fillRecent` | 마지막 날을 `fillDay`로 받고, 되면 최근 7일의 빈 날을 하나씩 `fillDay` | 화면을 안 연 날이 비면 N일차 비교 선이 끊김. 이미 있는 규칙(잠금·10분 쉬기·기록)을 그대로 쓰려고 `fillDay`를 되풀이. 마지막 날이 먼저라 KOBIS가 안 되면 한 번만 기다림 | P121 |
+| Filter | `EncodingFilter` (바뀜) | 깨진 주소 글자를 먼저 꺼내 보고 400으로 끝냄 | JSP 안에서 처음 꺼내다 예외가 나면 500이 됨 — 보낸 쪽 잘못은 400 | P121 |
+| DTO | `MovieSearch` · `MovieRow` · `MovieListPage` | 주소 값 다듬기 / 목록 한 줄 / 목록 화면 | 다듬는 규칙(100자, 쪽 번호, 이스케이프)을 한곳에 두어 DB 없이 확인. 쪽 링크에 조건을 다시 붙이는 것도 여기서 | P124 |
+| DTO | `MovieDetailPage` · `TrendRow` | 상세 화면 / 추이 한 줄 또는 10위 밖 구간 | JSP는 줄 종류만 보고 그림. "지금 5위" 같은 글자는 getter에서 | P124 |
+| DAO | `MovieDao.count`·`search`·`findByCode`, `BoxOfficeDao.findByMovie`·`findTopDays` | 고른 조건만 `WHERE`에 붙이고 값은 모두 `?`, 정렬은 정해 둔 3가지 중 하나 | 조건 조합마다 SQL을 따로 두지 않으면서 입력을 이어 붙이지 않음(NFR-02). 정렬 끝에 제목·코드를 더해 쪽이 겹치지 않음 | P124 |
+| Service | `MovieService` | 편수 세기 → 20편, 상세 조립(숫자 4개·구간·N일차) | `build`를 DB와 나눠 경계(30·31일, 저장 안 된 날)를 확인 | P124 |
+| Service | `ReleaseDay.reissueStart` | 저장된 날로 30일 넘게 쉰 뒤 다시 든 날을 찾음 | 두 번째 재개봉이 첫 재개봉부터 세어져 310일차가 나왔음 | P124 |
+| Servlet | `MovieListServlet` · `MovieDetailServlet` | 값 받기 → 서비스 → forward / 없는 영화 404 | 02의 Servlet과 같은 모양 | P124 |
+| 화면 | `movies.jsp` · `movie-detail.jsp` · `assets/js/trend.js` | 목록·상세·차트 | 차트는 화면의 표를 읽어 그림 — 값을 두 번 만들지 않고, 차트가 안 떠도 표가 남음 | P124 |
+| DTO | `Milestone` · `MilestoneNews` · `CompareMovie` · `CompareRow` · `ComparePage` | 돌파 기준 하나 / 홈의 한 줄 / 고른 영화 / 비교 표 한 줄 / 비교 화면 | 빈 칸의 이유("아직"·"10위 밖"·"자료 없음")를 값과 함께 들고 다님 | P128 |
+| Service | `MilestoneRule` | 흥행 추이를 앞에서부터 읽어 기준 6개를 처음 넘은 곳을 찾음 | 10위 밖 구간(gap)이 추이에 들어 있어 "전날 줄이 있는가"와 "안 받은 날이 낀 것인가"를 한 번에 앎 | P128 |
+| Service | `CompareService` | 주소의 코드 다듬기 → 영화마다 "N일차 → 그날" 표 → 줄 맞추기 | 03의 `MovieService.build`가 만든 일차를 그대로 써서 상세와 비교의 N일차가 어긋나지 않음 | P128 |
+| DAO | `BoxOfficeDao.findRecentPassed`, `MovieDao.findOpened`·`findSharedOpenDay` | 최근 돌파 영화 / 예시용 | 하루 전 줄과 자기 자신을 잇는 JOIN으로 "그 사이에 넘었는가"를 SQL 한 번에 | P128 |
+| Servlet | `CompareServlet` | 값 받기 → forward | 02·03과 같은 모양 | P128 |
+| 화면 | `compare.jsp` · `assets/js/compare.js` | 비교 화면·차트 | 고른 영화는 주소에만 있어 빼기·담기·탭이 모두 링크 | P128 |
+| DTO | `Member` · `LoginMember` · `JoinForm` | members 한 줄 / 세션에 담는 네 가지 / 가입 입력값과 칸별 안내 | 해시가 든 `Member`를 세션·화면에 내보내지 않으려고 나눔 | P133 |
+| DAO | `MemberDao` | 아이디로 찾기, 넣기 | role을 SQL에 안 적어 가입으로 관리자가 될 길이 없음 | P133 |
+| Service | `MemberService` | 검사 → 해시 → 저장 / 해시 비교 | 없는 아이디도 해시를 한 번 비교해 시간으로 드러나지 않게. 검사(`check`)와 비교(`match`)는 DB 없이 확인 | P133 |
+| Servlet | `JoinServlet` · `LoginServlet` · `LogoutServlet` | 화면 / 처리 뒤 redirect | 가입과 로그인의 마무리(`finish`)를 같이 써서 세션 번호 바꾸기를 빠뜨리지 않음 | P133 |
+| Filter | `LoginFilter` | `/my/*`·`/admin/*`을 요청마다 확인 | 서블릿마다 적으면 하나만 빠뜨려도 뚫림. 앞으로 만들 회원 화면도 저절로 보호 | P133 |
+| Filter | `NoStoreFilter` | 화면 응답을 브라우저가 보관하지 않게 (`/assets/` 빼고) | 머리 메뉴가 모든 화면에 있어 화면마다 적지 않고 한 곳에서. `LoginFilter`의 같은 줄은 일부러 남김(필터 순서가 정해져 있지 않아 회원 화면은 혼자서도 지켜지게) | P135 |
+| 화면 | `assets/js/form-lock.js` | `data-lock-once` 폼의 버튼을 한 번 누르면 잠금 | 가입 화면 안에 있던 스크립트를 파일로 빼 로그인과 같이 씀 | P135 |
+| DTO | `WatchRecord` · `WatchRow` · `WatchPage` · `WatchForm` · `WishRow` · `MyMovie` | 기록 한 줄 / 목록 한 줄 / 목록 화면 / 입력값과 안내 / 찜 한 줄 / 상세의 내 상태 | 적은 글자(`WatchForm`)와 저장할 값(`WatchRecord`)을 나눠, 오류 때 적은 그대로 되보여 줌 | P137 |
+| DAO | `WatchRecordDao` · `WishDao` | 기록·찜 | 한 건을 다루는 SQL마다 `member_id = ?` — 서블릿이 잊어도 남의 것은 0줄 | P137 |
+| Service | `WatchService` · `WishService` | 검사, 저장 트랜잭션, 관람 시점 / 켜기·끄기 | 트랜잭션 시작·되돌리기를 `inTransaction` 하나에 모아 쓰기·고치기가 같이 씀 | P137 |
+| Servlet | `WatchListServlet` · `WatchEditServlet` · `WatchDeleteServlet` · `WishServlet` · `MyMovieServlet` · `MyPage` | 화면 / 처리 뒤 redirect / 같이 쓰는 것 | 쓰기와 고치기는 폼과 검사가 같아 한 서블릿. 회원 번호는 `MyPage.memberId`로만 꺼냄 | P137 |
+| 화면 | `my/watched.jsp` · `watch-edit.jsp` · `watch-delete.jsp` · `wish.jsp` | 회원 화면 | 모바일에서 줄을 grid로 바꾸므로 `role`을 적어 표라는 뜻을 남김 | P137 |
+| 화면 | `member/join.jsp` · `member/login.jsp` · `navbar.jsp`(바뀜) | 폼, 머리 메뉴 | 비밀번호 칸은 늘 비움, 로그아웃은 POST 버튼 | P133 |
+| 설정 | `web.xml` `session-config` | 쿠키 `HttpOnly`·`SameSite=Lax`, 세션 30분 | 스크립트·다른 사이트가 세션을 쓰기 어렵게 | P133 |
+| DTO | `BoxOfficeRow` · `BoxOfficePage` · `FillResult` | 순위표 한 줄 / 화면 하나 / 받아 본 결과 | JSTL이 `LocalDate`·쉼표 숫자를 브라우저 언어대로 바꿔서, 화면 글자를 getter에서 만들어 어디서나 같은 모양으로 | P115–P116 |
+| DAO | `BoxOfficeDao.findByDate`·`findFirstDay`·`findLastDay`, `MovieDao.findGenres`·`findDirectors` | 그날 10줄을 영화와 조인해 한 번에 읽음. 줄마다 "처음 10위에 든 날"은 서브쿼리로 | 영화마다 SELECT를 또 하지 않게(10줄이면 10번 → 1번). 정렬은 순위 → 관객 → 매출 → 코드라 공동 순위도 늘 같은 순서 | P115–P116 |
+| Servlet | `HomeServlet`(바뀜) · `BoxOfficeServlet` | `service.load(…)` → `box` 또는 `dbError` + 500 → forward | 날짜 검사를 서비스에 두어 두 Servlet이 똑같이 짧음. 이상한 날짜를 400으로 막지 않고 볼 수 있는 화면을 줌 | P115–P116 |
+| 화면 | `home.jsp`(바뀜) · `boxoffice.jsp` · `common/rank-table.jsp` · `common/rank-changes.jsp` | 순위표와 달라진 순위는 조각 하나를 두 화면이 같이 끼움 | 표를 두 벌 두면 한쪽만 고치게 됨. 조각은 request의 `box`를 그대로 읽음 | P115–P116 |
 | 설정 | `src/main/resources/db.properties.example` | DB 주소(3306·boxoffice·UTF-8·Asia/Seoul)·사용자 예시, 비밀번호 칸은 비움 | 진짜 파일(`db.properties`)은 Git에서 빼고 예시만 올려, 다른 PC에서도 복사해 값만 채우면 되게 | P068–P069 |
 
 ## 3. 외부 API → JSON 파싱 → DB 저장 흐름
@@ -32,6 +74,14 @@
 ## 4. AI 코드에서 이상하거나 불필요했던 부분
 | 날짜 | 파일 | 발견한 점 | 조치 | P번호 |
 |---|---|---|---|---|
+| 2026-12-01 | (수업) MyDiary `MemberDAO.login` | `BCrypt.checkpw`가 주석으로 막혀 있어 **비밀번호가 틀려도 로그인됨**. 04에서 이 코드를 그대로 옮기면 안 됨. 로그인 뒤 세션 번호를 바꾸지 않고, 로그아웃이 GET 링크인 점도 다르게 함 | 04 가이드에 반영 | P130 |
+| 2026-12-01 | `compare.jsp`·`gaekseok.css` | AI 코드에서 EL 예약어 `empty`를 이름으로 씀(500, E10), 두 줄에서 자르는 링크에 여백을 줘 셋째 줄이 보임 | 고침 | P128 |
+| 2026-12-01 | `movies.jsp`·`gaekseok.css` | AI 코드에서 106자 제목이면 개봉연도까지 잘려 BR-18을 어김, 위치 표시가 두 줄, 링크 높이 29~43px | 화면을 보고 고침 | P124 |
+| 2026-11-30 | `common/rank-changes.jsp`·`gaekseok.css` | AI가 긴 제목 규칙(E8)을 순위표에만 넣음 → 달라진 순위 목록에서 106자 제목이 5줄, "전날 / 9위"가 중간에서 끊김. 샘플(P114) 때도 표만 쟀음 | 목록에도 두 줄 자르기 + `white-space: nowrap` (P116) | P116 |
+| 2026-11-30 | 02 계획·코드 | AI가 수업 밖 문법(스트림·람다·enum·`ConcurrentHashMap`·`Instant` 등)을 쓰면서 **미리 알리지 않음**(CLAUDE.md "배우지 않은 기술을 쓰기 전에는 먼저 알리고"). favicon(체크리스트 4절 02 항목)을 가이드·계획에 넣지 않음 | 5절에 남기고 P116에 알림. 반복문으로 바꿀지는 사용자 선택 | P116 |
+| 2026-11-30 | `KobisParser`·`MovieDao`·`CollectServlet` | 01 전체 점검에서 찾음: `20260230`을 조용히 2026-02-28로 바꿈(R3), 악센트만 다른 이름이 오면 상세가 계속 실패(R4), 기간 하한이 없음(R2) | 모두 고치고 확인 (CT-26~28) | P112–P114 |
+| 2026-11-30 | `CollectService`·RQ1·K17 | "같은 날짜를 다시 불러도 같다"(표본 1일, 몇 시간 간격)를 근거로 건너뛰기만 둠 → 실제로 값이 바뀌는 것을 11-23 기록과 비교해 확인 (E09). 공동 순위(E08)에 이어 **적은 표본을 규칙으로 삼은 두 번째 사례** | R1 낮 12시 기준 (P114) | P112–P114 |
+| 2026-11-30 | `db/001`(UNIQUE)·`KobisParser` | 실측 83일에 동순위가 없다고 "늘 없다"로 보고 DB 제약과 검사를 둠 → 실제 공동 2위인 날을 저장하지 못함. 오류 문구도 두 원인을 하나로 묶어 어느 쪽인지 안 보임 | 002로 제약을 풀고 검사·문구를 나눔 (E08) | P108–P110 |
 | 2026-11-24 | 디자인 캔버스 2차 `Home2`·`MovieDetail2` (1차도 같은 경향) | 사용자가 "AI 티가 난다(박스 구성·색)"고 지적 → AI가 코드로 확인: ① 색이 Tailwind 기본 팔레트 값 그대로(`#4F46E5`·`#4338CA` indigo, `#1D4ED8` blue, `#9A3412` orange) — 레퍼런스의 보라를 뽑지 않고 익숙한 기본값으로 대신함 ② 모든 구역이 "흰 바탕 + 1px 연한 테두리 + 둥근 모서리 + 같은 안쪽 여백" 카드, 경고 카드 안에 또 카드(카드 속 카드) ③ 같은 크기 카드 3장 한 줄, 큰 숫자 줄(KPI), 설명 + 버튼만 있는 홍보 카드("개봉 N일차로 겨뤄 보기") ④ 모든 버튼·제목 앞에 같은 선 아이콘 ⑤ 제목마다 회색 설명 한 줄("~해요"), 배지 제목과 본문이 같은 말 반복 ⑥ 상태마다 "연한 바탕 + 연한 테두리 + 진한 글자" 배지 쌍. Bootstrap 때문은 아님 — Bootstrap도 테두리 없는 표, `list-group-flush`, 굵은 구분선 섹션 제목, `$primary` 색 변경이 가능 | 고칠 방향을 사용자에게 제시하고 고르게 함 (적용 전) | P048 |
 | 2026-11-24 | 디자인 캔버스 3차 `Home3` | 사용자가 "주황색이 '나 클로드에요' 같다"고 지적 → AI 확인: 경고색 `#B23A12`(녹슨 주황)와 글자색 `#141414`가 Claude(Anthropic) 브랜드의 클레이 주황 `#D97757`·슬레이트 `#141413`과 같은 계열 — AI가 익숙한 조합을 또 고름. 폰트: Noto Sans KR은 읽기 무난하지만 AI 시안 기본값, Oswald(숫자)는 한글 단위와 높이·모양이 어긋나고 템플릿 느낌 | 경고색·폰트 선택지를 사용자에게 제시 (적용 전) | P050 |
 | 2026-11-24 | 디자인 캔버스 3차 `Home3`·`HomeMobile3` 돌파 소식 | AI가 흥행 비교 3차 숫자를 홈 TOP 10 표와 맞추다 스스로 발견: ① 퇴근길 히어로 "450만 돌파" — BR-09 기준(100·200·300·500·700·1000만)에 없는 숫자 ② 북쪽 바다의 등대 "300만 돌파 · 11.21 · 24일차" — 같은 화면 표(11.22 누적 3,021,447, 그날 32,118)로 계산하면 11.21 누적은 2,989,329라 돌파일은 11.22·25일차. 시안의 숫자를 화면끼리·요구사항과 맞춰 보지 않고 그럴듯하게 지어낸 것 | 사용자 "숫자 수정 가자" → ② 11.22·25일차로, ①은 기준에 맞는 최근 돌파(어느 여름날…: 감독판 100만 · 11.15 · 11일차)로 바꿈. 데스크톱·모바일 둘 다 | P056–P058 |
@@ -98,3 +148,37 @@ try {
 | 제약에 이름 붙이기 (`CONSTRAINT chk_wr_rating CHECK …`) | `db/001_init.sql` 모든 FK·UNIQUE·CHECK | 오류 메시지에 이름이 나와 어느 규칙에 걸렸는지 바로 보임 (`Check constraint 'chk_wr_rating' is violated`) | MySQL이 붙이는 자동 이름(`watch_records_chk_1`) | P042 |
 | `information_schema`로 구조 조회 | `db/test/001_check.sql` B절 | 만든 표·칸·FK·CHECK·인덱스가 설계와 같은지 SQL로 한 번에 확인 | `DESC 표`·`SHOW CREATE TABLE`을 표마다 실행 | P043 |
 | mysql 명령줄 실행 (`-e "source"` / `< 파일`, `--force`) | 001 실행·확인 스크립트 실행 | 비밀번호를 사용자가 직접 입력하고, 스크립트 전체를 한 번에 실행 | Workbench에서 파일 열어 실행 | P044–P046 |
+| 트랜잭션을 서비스에서 묶기 (`setAutoCommit(false)`·`commit`·`rollback`) | `CollectService.saveDay`·`saveDetail` (01) | 하루 10줄이 모두 저장되거나 모두 안 되게. 한 줄만 남으면 그 날짜가 "이미 있음"이 되어 영영 안 채워짐 | 한 줄씩 저장 — 도중 실패를 되돌릴 수 없음 | P034, P105 |
+| `AtomicBoolean.compareAndSet` | `CollectService.run` (01) | 확인과 바꾸기를 한 번에 해서 두 요청이 같이 통과하지 못하게 (BR-17). `finally`에서 반드시 풀어 줌 | `boolean` 변수 — 거의 동시에 오면 둘 다 통과할 수 있음 | P105 |
+| `PreparedStatement.addBatch`·`executeBatch` | `MovieDao`·`BoxOfficeDao` (01) | 같은 문장을 10줄 모아 보냄 | 반복문에서 `executeUpdate` | P105 |
+| 세션에 담아 한 번만 보여 주기 (flash) | `CollectServlet` (01) | redirect하면 request 값이 사라지므로 | redirect 주소에 값을 붙이기 — 주소를 고치면 결과를 꾸며 낼 수 있음 | P105 |
+| `java.util.logging.Logger` | `CollectService` (01) | Servlet의 `log()`는 Service에서 못 씀 | `System.out.println` | P105 |
+| `DateTimeFormatter`의 `ResolverStyle.STRICT` | `KobisParser` (01 전체 점검) | 기본(SMART)은 없는 날짜 20260230을 그 달 마지막 날로 바꿔 버림. STRICT는 오류로 알림 — 이때 연도는 `yyyy`가 아니라 `uuuu` | 받은 글자와 다시 만든 글자를 비교 | P114 |
+| `enum` (정해진 이름만 쓰는 타입) | `FillResult`, `ReleaseDay.Kind`, 01의 `KobisException.Kind` (미리 알리지 않음) | 결과 종류를 글자로 적으면 오타를 컴파일러가 못 잡음 | `"SAVED"` 같은 문자열 상수 | P116 |
+| 람다·스트림 (`stream().filter(r -> …).forEach(…)`, `anyMatch(BoxOfficeRow::isReissue)`, `Map.merge`) | `BoxOfficeService`·`BoxOfficePage` (02, 미리 알리지 않음) | 조건에 맞는 줄만 골라 담는 코드를 짧게 | `for` + `if` + `add` — 결과는 같음 | P116 |
+| `volatile`·`ConcurrentHashMap` | `RetryGuard` (02, 미리 알리지 않음) | 여러 요청(스레드)이 같은 값을 동시에 읽고 씀. `volatile`은 한 요청이 바꾼 값을 다른 요청이 바로 보게, `ConcurrentHashMap`은 동시에 넣어도 안 깨지게 | `synchronized` 메서드 | P116 |
+| `Instant`·`Duration` | `RetryGuard` (02, 미리 알리지 않음) | "언제까지"와 "얼마 동안"을 다른 타입으로 — 10분을 600000으로 적지 않음 | `System.currentTimeMillis()` + 숫자 | P116 |
+| `String.format("%,d", n)` | `BoxOfficeRow` (02, 미리 알리지 않음) | 쉼표 숫자. `fmt:formatNumber`는 브라우저 언어에 따라 모양이 바뀜(NFR-10) | `fmt:setLocale` + `fmt:formatNumber` | P116 |
+| `ChronoUnit.DAYS.between`·`plusYears` | `ReleaseDay`·`BoxOfficeService` (02) | N일차·1년 계산을 윤년·월말까지 맞게 | 밀리초를 빼서 86400000으로 나누기 | P116 |
+| `static`으로 함께 쓰는 객체 (`RUNNING`·`GUARD`) | `CollectService` (01·02) | Servlet마다 서비스 객체가 따로 생겨도 "하나만"이어야 하는 것 | `ServletContext` 속성 | P116 |
+| SQL 안의 SELECT (상관 서브쿼리) | `BoxOfficeDao.FIND_BY_DATE` (02) | 줄마다 그 영화가 처음 10위에 든 날을 한 번에 | 영화마다 SELECT를 한 번 더 | P116 |
+| CSS grid, `-webkit-line-clamp` | `gaekseok.css` (02, 미리 알리지 않음) | 표와 옆 목록의 2열 배치, 긴 제목을 두 줄에서 자르기 | Bootstrap `row`·`col` / `text-truncate`(한 줄만) | P116 |
+| Chart.js 막대 + 선 (CDN 4.4.4) | `trend.js` (03, Q9에서 채택) | 날짜별 흐름을 한눈에. `null`을 넣으면 그 날은 비고 선이 끊김 | 표만 보여 주기 | P124 |
+| 조건에 따라 SQL 조립 (`StringBuilder` + 값 목록) | `MovieDao.where` (03) | 고른 조건만 붙임. `?` 개수와 값 순서가 같아야 함 | 조건 조합마다 SQL을 따로 두기 | P124 |
+| `LIKE … ESCAPE '!'` | `MovieSearch.getLikeValue` (03) | `%`·`_`를 글자 그대로 찾게 | 다 읽어 와 Java에서 거르기 | P124 |
+| `LIMIT ? OFFSET ?`, `GROUP_CONCAT`, `GROUP BY` 서브쿼리 | `MovieDao.search` (03) | 20편만 읽기 / 장르를 한 줄로 / 영화마다 누적·최고 순위 | 전부 읽고 Java에서 나누기, 영화마다 SELECT | P124 |
+| `<script defer>` | `movie-detail.jsp` (03) | 화면을 먼저 그리고 적힌 순서대로 실행 — 차트를 못 받아도 다음 스크립트는 돎 | `</body>` 바로 앞에 두기 | P124 |
+| Bootstrap `stretched-link` | 순위표·목록 (03) | 글자만 있는 링크의 누르는 자리를 칸 전체로 (44px) | 링크에 여백 주기 | P124 |
+| `java.text.Normalizer` (NFC) | `MovieSearch` (03 전체 점검) | 같은 글자인데 자모로 나뉘어 온 한글(NFD)을 합쳐야 찾을 수 있음 | 그대로 두기 (그 글은 못 찾음) | P126 |
+| Chart.js 여러 선·축 뒤집기 (`reverse`) | `compare.js` (06) | 1위가 위로 오게, 점선으로도 구분 | 표만 보여 주기 | P128 |
+| 같은 표끼리 JOIN (전날 줄과 잇기) | `BoxOfficeDao.RECENT_PASSED` (06) | 전날 누적과 그날 누적을 한 줄에서 비교 | 모두 읽어 Java에서 비교 | P128 |
+| `<details>`·`<summary>` | `compare.jsp` (06) | 긴 표를 스크립트 없이 접고 펴기 | 늘 펼쳐 두기 | P128 |
+| `request.changeSessionId()` | `LoginServlet.finish` (04) | 로그인 전에 남이 심어 둔 세션 번호를 못 쓰게 | `invalidate()` 뒤 새 세션 — 보려던 주소를 옮겨 담아야 함 | P133 |
+| 쿠키 `SameSite`·`HttpOnly` (`web.xml`) | 세션 쿠키 (04) | 다른 사이트의 폼이 보낸 POST에 로그인이 실리지 않게 | 폼마다 토큰 | P133 |
+| `Cache-Control: no-store` | `LoginFilter` (04) | 로그아웃 뒤 뒤로 가기로 회원 화면이 보이지 않게 | 화면마다 헤더 적기 | P133 |
+| `Statement.RETURN_GENERATED_KEYS` | `MemberDao.insert` (04) | 방금 넣은 회원 번호로 바로 로그인 | 아이디로 다시 찾기 | P133 |
+| `codePointCount` (글자 수 세기) | `MemberService` (04), `MovieSearch` (03) | 이모지는 `length()`로 2라 DB의 글자 수와 다름 | `length()` — 이모지 닉네임이 짧게 제한됨 | P133 |
+| `SELECT … FOR UPDATE` (줄 잠금) | `MemberDao.lock` (05) | 같은 회원의 저장을 한 번에 하나씩 — 같은 날 두 번 기록과 교착을 막음 | UNIQUE 키를 더하기 — 표를 바꿔야 함 |  P137 |
+| 람다와 함수형 인터페이스 (`conn -> { … }`) | `WatchService.inTransaction` (05) | 트랜잭션 시작·commit·rollback을 한 번만 적음 | 메서드마다 try/catch/rollback을 되풀이 | P137 |
+| `BigDecimal` | `WatchRecord.rating` (05) | 소수 첫째 자리를 정확히 (DB `DECIMAL(2,1)`과 짝) | `double` — 3.3이 정확히 담기지 않음 | P137 |
+| `enum`으로 결과 돌려주기 | `WatchService.Saved`, `WishService.Result` (05) | 저장됨·같은 날·없음·회원 없음을 이름으로 구분 | 숫자·문자열 | P137 |
