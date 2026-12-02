@@ -1,6 +1,6 @@
 # 객석 API 명세
 
-> 버전 0.19 (A절 실제 응답 P024 · C절 이름 대응표 P032) · 코드보다 먼저 정하고 확정한다. 바꿔야 하면 이 문서를 먼저 고치고(버전·변경 기록) 코드에 반영한다.
+> 버전 0.20 (A절 실제 응답 P024 · C절 이름 대응표 P032) · 코드보다 먼저 정하고 확정한다. 바꿔야 하면 이 문서를 먼저 고치고(버전·변경 기록) 코드에 반영한다.
 > A절은 **우리가 부르는 외부 Open API**, B절은 **우리가 만드는 서블릿 주소**다.
 > **인증키 값은 여기에 적지 않는다** — 설정 파일 이름만 적는다.
 
@@ -127,6 +127,7 @@
 | U-14 | GET·POST | `/my/wish` | WishServlet | 보고 싶은 영화 / 담기·빼기 | `my/wish.jsp` / redirect | FR-13 |
 | U-15 | GET | `/my/movie` | MyMovieServlet | 로그인하고 상세로 돌아옴 | redirect 상세 | FR-13 |
 | U-16 | GET | `/my/report` | ReportServlet | 내 취향 리포트 | `my/report.jsp` | FR-15 |
+| U-17 | GET | `/stats` | StatsServlet | 통계 | `stats.jsp` | FR-16 |
 
 ### U-01·U-02 박스오피스 수집 (01_collect, P104–P105)
 - **누가**: `ADMIN`만 — `LoginFilter`가 확인 (로그인 없으면 로그인 화면, `USER`는 403). 04 전에는 이 컴퓨터에서만(C1)이었음
@@ -179,6 +180,7 @@
 - **U-13**: `id`. GET은 확인만, POST가 지움. 없거나 남의 것 404
 - **U-14 POST**: `action`=`add`·`remove`(그 밖 400), `code`(없는 영화 404), `from=list`면 목록으로(뺐으면 [다시 담기] 안내, X1)·아니면 상세로
 - **07 종료 임박**: 홈(`/`)은 로그인했고 종료 임박인 찜이 있을 때만 request 속성 `alerts`(EndingAlerts), 찜이 0편이면 `noWish`. U-14 목록은 경고 먼저(Q1). U-14 GET은 `wishes`의 줄마다 `level`·`reason`, 그리고 `wishBasis`·`wishStale`
+- **U-17**: `month`(yyyy-MM, 저장된 달만). 없거나 잘못되면 전체 기간 + `notice`. request 속성 `stats`(StatsPage) / `dbError`. 로그인 필요 없음
 - **U-16**: 파라미터 없음 — 주소에 회원 번호가 없어 남의 리포트는 볼 수 없다. request 속성 `report`(ReportPage) / `dbError`
 - **U-15**: `code`(숫자 8자리 아니면 404) → 302 `/movies/detail?code=`
 - **공통**: 회원 번호는 세션에서만. 로그인 뒤 회원이 지워졌으면 로그아웃시키고 `/login`. **예외**: EX-13·15·18·19·22·23·24
@@ -226,6 +228,7 @@
 ## D. 변경 기록
 | 버전 | 날짜 | 무엇을·왜 | 영향 | P번호 |
 |---|---|---|---|---|
+| 0.20 | 2026-12-02 | U-17 | 09_stats | P159 |
 | 0.19 | 2026-12-02 | U-16 | 08_report | P149 |
 | 0.18 | 2026-12-02 | 홈 `noWish`, 찜 목록 순서 | 07 전체 점검 | P146 |
 | 0.17 | 2026-12-02 | 홈 `alerts`, U-14 경고 속성 | 07_ending-alert | P144 |

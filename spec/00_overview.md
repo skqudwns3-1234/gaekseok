@@ -14,8 +14,8 @@
 | 5 | `05_watch-wish` | FR-12 관람 기록 · FR-13 보고 싶은 영화 · (FR-18 관람 시점) | watch_records, wishes | WatchRecordDao·WishDao | `/my/watched`, `/my/wish` | 관람 기록, 찜 | 12/03 | **끝** (전체 점검 P139) — 커밋 `1db86ef` |
 | 6 | `06_compare` | ★ FR-08 개봉 N일차 비교 · ★ FR-09 관객 돌파 기록 | daily_box_offices | (계산) | `/compare` | 흥행 비교, 상세·홈의 돌파 | 12/02 | **끝** (전체 점검 P130) — 커밋 `1db86ef` |
 | 7 | `07_ending-alert` | ★ FR-14 상영 종료 임박 경고 — BR-08 기준(DQ2)을 수집한 데이터로 여기서 정함 | wishes, daily_box_offices | (계산) | (홈·찜 안에서) | 경고 카드·배지 | 12/03 | **끝** (전체 점검 P146) — 커밋 `3d8fd7b` |
-| 8 | `08_report` | ★ FR-15 내 취향 리포트 | watch_records, movie_genres·nations·directors, daily_box_offices | (집계) | `/my/report` | 취향 리포트 | 12/04 | **끝** (전체 점검 P152) — 커밋 전 |
-| 9 | `09_stats` | (선택) FR-16 통계 | daily_box_offices, movie_genres | (집계) | `/stats` | 통계 | 시간 되면 | |
+| 8 | `08_report` | ★ FR-15 내 취향 리포트 | watch_records, movie_genres·nations·directors, daily_box_offices | (집계) | `/my/report` | 취향 리포트 | 12/04 | **끝** (전체 점검 P152) — 커밋 `1eab10d` |
+| 9 | `09_stats` | (선택) FR-16 통계 | daily_box_offices, movie_genres | (집계) | `/stats` | 통계 | 시간 되면 | **끝** (전체 점검 P161) — 커밋 전 |
 
 ## 순서를 정하는 기준
 - **실제 진행 순서 (P103)**: 1 → 2 → 3 → **6** → 4 → 5 → 7 → 8 → 9. 6(비교·돌파)은 로그인 없이 되므로 앞으로 당김. 범위는 미리 줄이지 않고 12/03 저녁에 정한다

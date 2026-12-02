@@ -1,0 +1,12 @@
+/* 09 샘플에서 새로 더한 것 (08 리포트의 막대·옆 목록을 그대로 씀) */
+.gs-report-head{display:flex}
+.gs-stats-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:12px 24px;margin-bottom:20px}
+.gs-stats-find{margin:0;padding:0;border:0;flex:0 1 360px}
+.gs-month tr.on th,.gs-month tr.on td{background:#F1EFFC}
+.gs-genre th[scope=row]{font-weight:500}.gs-genre td{padding-top:8px;padding-bottom:8px}
+.gs-bars{width:50%}.gs-bars .gs-bar{display:block;height:10px}.gs-bar.me{background:var(--gs-purple)}
+.gs-side-list ul{margin:0;padding:0;list-style:none}.gs-side-list li{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--gs-line-light);font-size:14px}
+.gs-side-list li>span:first-child{flex:none;min-width:72px}.gs-side-list .gs-bars.one{flex:1;width:auto}.gs-side-list li b{min-width:36px;text-align:right}.gs-side-list li.rest span:first-child{color:var(--gs-sub)}
+.gs-rank.gs-genre th[scope=row]{background:none;color:var(--gs-ink);font-size:15px}
+.gs-rank.gs-month th[scope=row]{width:56px;background:none;color:var(--gs-ink);font-size:15px;font-weight:500;white-space:nowrap}.gs-month td{padding-top:8px;padding-bottom:8px}
+@media (max-width:767.98px){.gs-bars{width:30%}.gs-month td.r:last-child{font-size:12px}}

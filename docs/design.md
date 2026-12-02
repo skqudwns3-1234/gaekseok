@@ -1,6 +1,6 @@
 # 객석 설계 문서
 
-> 버전 0.20 (**A. 데이터베이스 확정**, P035 · 0.4 연결 주소 시간 제한 P075 · 0.5 공통 조각·인코딩 필터 P082 · 0.6 첫 주소 P090 · 0.7 오류 화면 P096) · requirements v1.1을 이어받는다 · AI 초안 → 사용자 검토 → 확정
+> 버전 0.21 (**A. 데이터베이스 확정**, P035 · 0.4 연결 주소 시간 제한 P075 · 0.5 공통 조각·인코딩 필터 P082 · 0.6 첫 주소 P090 · 0.7 오류 화면 P096) · requirements v1.1을 이어받는다 · AI 초안 → 사용자 검토 → 확정
 > A절의 결정 근거(KOBIS 실측 K1~K28, 결정 D1~D16)는 `docs/db-design-review.md`. B절(백엔드)·C절(화면)은 아직 빈 틀
 > 외부 Open API의 요청·응답과 서블릿 주소 목록은 `docs/api-spec.md`에 따로 둔다. 이 문서는 안쪽 구조를 다룬다.
 
@@ -274,6 +274,9 @@ erDiagram
 | dao | `ReportDao` | 내 영화와 마지막 평점, 장르·국가·감독, 기간의 대중 장르 합 | `findLastRatings` · `findPublicGenres` … | ReportService |
 | service | `ReportRule` · `ReportService` | 리포트 계산(BR-10·11) — 계산은 DB 없이 / 읽어서 넘김 | `build` · `publicPeriod` · `load` | ReportServlet |
 | controller | `ReportServlet` | `/my/report` GET | `doGet` | 회원 |
+| service | `GenreShare` | 장르 비율·"그 밖" — 08 리포트와 09 통계가 같이 씀 | `fractions` · `foldRest` | ReportRule, StatsRule |
+| dao·service | `StatsDao` · `StatsRule` · `StatsService` | 월별 합계·롱런 / 기간 다듬기·막대 폭·표시 / 읽어서 넘김 | `findMonths` · `findLongRuns` · `pickMonth` · `load` | StatsServlet |
+| controller | `StatsServlet` | `/stats` GET, 누구나 | `doGet` | — |
 | controller | `WatchListServlet` · `WatchEditServlet` · `WatchDeleteServlet` · `WishServlet` · `MyMovieServlet` | 화면 / 처리 뒤 redirect | `doGet` · `doPost` | `/my/…` |
 | controller | `MyPage` | 회원 번호·번호 다듬기·한 번 안내(되돌릴 찜 포함)·보던 쪽을 서블릿들이 같이 씀 | `memberId` · `id` · `flash` · `listUrl` | 위 서블릿들 |
 
@@ -320,6 +323,7 @@ erDiagram
 | `/my/wish` (`WishServlet`) | `my/wish.jsp` | 보고 싶은 영화 / 담기·빼기(POST) | 회원 |
 | `/my/movie?code=` (`MyMovieServlet`) | — | 로그인하고 영화 상세로 돌아옴 | 회원 |
 | `/my/report` (`ReportServlet`) | `my/report.jsp` | 내 취향 리포트 — 5편 미만이면 빈 상태 | 회원 |
+| `/stats?month=` (`StatsServlet`) | `stats.jsp` | 월별 관객, 장르 점유율, 롱런 TOP 10 | 누구나 |
 | `/admin/collect` (`CollectServlet`) | `admin/collect.jsp` | 저장 현황, 기간 수집, 결과, 최근 기록 10줄 | 관리자 (로그인 없으면 로그인 화면, USER는 403) |
 | (오류) | `error.jsp` | 400·403·404·405·500·잡지 않은 예외 | 누구나 |
 
@@ -339,6 +343,7 @@ erDiagram
 | `my/watch-delete.jsp` | `record`·`dayText`·`yearText` / `dbError` | POST `id` | 〃 | — |
 | `my/wish.jsp` | `wishes`·`myFlash` / `dbError` | POST `action`·`code`·`from` | 〃 | visually-hidden |
 | `my/report.jsp` | `report` / `dbError` | — | `c:forEach`·`c:choose`·`c:if` | — (막대는 CSS 폭) |
+| `stats.jsp` | `stats` / `dbError` | GET `month`(yyyy-MM) | `c:forEach`(`varStatus`)·`c:choose` | form-select |
 | `error.jsp` | `jakarta.servlet.error.status_code` (Tomcat이 담음) | — | `c:choose` (403 / 404 / 그 밖) | — |
 
 - **공통 조각 (0-4, P081–P082)** — `WEB-INF/views/common/`, `<jsp:include>` + `<jsp:param>`으로 끼움. 조각마다 `pageEncoding="UTF-8"` 필수(빠지면 그 조각의 한글만 깨짐, Z4)
@@ -435,12 +440,13 @@ GET /boxoffice?date=2026-05-02
 | FR-13 찜 | wishes, movies, members(잠금) | WishServlet·MyMovieServlet, MovieDetailServlet | WishService · WishDao | `my/wish.jsp`, `movie-detail.jsp` |
 | FR-14 종료 임박 | wishes, daily_box_offices | HomeServlet·WishServlet | WishService · EndingRule · WishDao.findAll | `home.jsp` 카드, `my/wish.jsp` 배지 |
 | FR-15 취향 리포트 | watch_records, movie_genres·nations·directors, daily_box_offices | ReportServlet | ReportService · ReportRule · ReportDao · BoxOfficeDao | `my/report.jsp` |
-| FR-16 통계 (선택) | daily_box_offices, movie_genres | | | |
+| FR-16 통계 | daily_box_offices, movies, movie_genres | StatsServlet | StatsService · StatsRule · GenreShare · StatsDao · ReportDao.findPublicGenres | `stats.jsp` |
 | FR-17 NEW·역주행 | daily_box_offices, movies | HomeServlet·BoxOfficeServlet | BoxOfficeService.isComeback | `rank-table.jsp` |
 
 ## 15. 설계 검토 및 변경 기록
 | 버전 | 날짜 | 무엇을·왜 | P번호 |
 |---|---|---|---|
+| 0.21 | 2026-12-02 | 7·10·11·14절 09 통계, GenreShare | P159 |
 | 0.20 | 2026-12-02 | 7·10·11·14절 08 취향 리포트 | P149 |
 | 0.19 | 2026-12-02 | DQ2 결정, 7·14절 07 상영 종료 임박 | P144 |
 | 0.18 | 2026-12-02 | 7절 `MyPage` — 05 전체 점검 X1·X2 | P139 |

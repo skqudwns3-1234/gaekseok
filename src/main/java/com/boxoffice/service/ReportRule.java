@@ -21,10 +21,8 @@ import com.boxoffice.dto.Share;
  */
 public final class ReportRule {
 
-    static final String UNKNOWN = "미상";
-    /** 나 또는 대중이 이 비율(%) 이상인 장르만 줄로, 나머지는 "그 밖" (R6) */
-    static final double SHOW_PERCENT = 3;
-    static final String REST = "그 밖";
+    static final String UNKNOWN = GenreShare.UNKNOWN;
+    static final String REST = GenreShare.REST;
 
     private ReportRule() {
     }
@@ -65,15 +63,7 @@ public final class ReportRule {
         page.setAverage(sum.divide(BigDecimal.valueOf(movies), 1, RoundingMode.HALF_UP));
 
         Map<String, Double> myGenres = split(ratings.keySet(), genres);
-        Map<String, Double> publicShare = new HashMap<>();
-        double total = 0;
-        for (double v : audience.values()) {
-            total += v;
-        }
-        for (Map.Entry<String, Double> e : audience.entrySet()) {
-            String name = e.getKey().isEmpty() ? UNKNOWN : e.getKey();
-            publicShare.merge(name, total > 0 ? e.getValue() / total : 0, Double::sum);
-        }
+        Map<String, Double> publicShare = GenreShare.fractions(audience);
         Set<String> all = new HashSet<>(myGenres.keySet());
         all.addAll(publicShare.keySet());
         double match = 0;
@@ -88,7 +78,10 @@ public final class ReportRule {
         rows.sort(Comparator.comparingDouble(Share::getCount).reversed()
                 .thenComparing(Comparator.comparingDouble(Share::getPublicPercent).reversed()).thenComparing(Share::getName));
         page.setTopGenre(topGenre(rows));
-        page.setGenres(showOrRest(rows, page));
+        // 나 또는 대중이 3% 이상인 장르만 줄로, 나머지는 "그 밖" (R6)
+        page.setGenres(GenreShare.foldRest(rows,
+                row -> row.getMyPercent() >= GenreShare.SHOW_PERCENT || row.getPublicPercent() >= GenreShare.SHOW_PERCENT));
+        page.setRestGenres(GenreShare.restCount(page.getGenres()));
 
         Map<String, Double> myNations = split(ratings.keySet(), nations);
         List<Share> nationRows = new ArrayList<>();
@@ -130,29 +123,6 @@ public final class ReportRule {
             }
         }
         return counts;
-    }
-
-    private static List<Share> showOrRest(List<Share> rows, ReportPage page) {
-        List<Share> shown = new ArrayList<>();
-        double count = 0;
-        double mine = 0;
-        double pub = 0;
-        int rest = 0;
-        for (Share row : rows) {
-            if (row.getMyPercent() >= SHOW_PERCENT || row.getPublicPercent() >= SHOW_PERCENT) {
-                shown.add(row);
-            } else {
-                rest++;
-                count += row.getCount();
-                mine += row.getMyPercent();
-                pub += row.getPublicPercent();
-            }
-        }
-        if (rest > 0) {
-            shown.add(new Share(REST + " " + rest + "개", count, mine, pub));
-        }
-        page.setRestGenres(rest);
-        return shown;
     }
 
     private static void countDirectors(Set<String> movies, Map<String, List<String>> directors, ReportPage page, int total) {

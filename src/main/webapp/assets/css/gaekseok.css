@@ -1946,6 +1946,52 @@ a.gs-ttl {
   }
 }
 
+/* ---------- 통계 (09_stats) — 막대·옆 목록은 08 리포트 것을 그대로 쓴다 ---------- */
+.gs-stats-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 12px 24px;
+  margin-bottom: 20px;
+}
+
+.gs-stats-find {
+  flex: 0 1 360px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.gs-rank.gs-month th[scope="row"] {
+  width: 56px;
+  background: none;
+  color: var(--gs-ink);
+  font-size: 15px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.gs-month td {
+  padding-top: 8px;
+  padding-bottom: 8px;
+}
+
+.gs-month tr.on th,
+.gs-month tr.on td {
+  background: #F1EFFC;
+}
+
+@media (max-width: 767.98px) {
+  .gs-month .gs-bars {
+    width: 30%;
+  }
+
+  .gs-month td.r:last-child {
+    font-size: 12px;
+  }
+}
+
 /* ---------- 날짜 이동·안내 ---------- */
 .gs-datenav {
   display: flex;

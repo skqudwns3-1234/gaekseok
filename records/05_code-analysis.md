@@ -65,6 +65,9 @@
 | DTO | `ReportPage` · `Share` | 리포트 화면 / 한 줄 | 막대 폭을 DTO가 숫자로만 만들어 `style`에 다른 글자가 들어갈 길을 없앰 | P149 |
 | DAO | `ReportDao` | 리포트 재료 | 영화마다 마지막 평점을 "더 늦은 기록이 없는 줄"(`NOT EXISTS`)로 고름 — 같은 날 두 번이면 번호가 큰 것 | P149 |
 | Service | `ReportRule` · `ReportService` | 계산 / 읽기 | 07 `EndingRule`과 같은 나눔 — 계산은 DB 없이 확인 클래스로, 서비스는 읽어서 넘기기만 | P149 |
+| Service | `GenreShare` | 장르 비율·"그 밖" | 08과 09가 같은 규칙이라 한 곳으로 — 리포트를 고치지 않고도 확인 클래스 31개가 그대로 통과 | P159 |
+| DTO·DAO·Service | `MonthRow` · `LongRunRow` · `StatsPage` · `StatsDao` · `StatsRule` · `StatsService` | 통계 | 08과 같은 나눔 — 계산은 DB 없이, 서비스는 읽어서 넘김. 장르 합계 SQL은 08 것을 그대로 씀 | P159 |
+| Servlet·화면 | `StatsServlet` · `stats.jsp` | `/stats` | 누구나 보는 화면이라 필터 밖. 기간은 GET 주소에 남아 공유·새로고침해도 같음 | P159 |
 | 화면 | `member/join.jsp` · `member/login.jsp` · `navbar.jsp`(바뀜) | 폼, 머리 메뉴 | 비밀번호 칸은 늘 비움, 로그아웃은 POST 버튼 | P133 |
 | 설정 | `web.xml` `session-config` | 쿠키 `HttpOnly`·`SameSite=Lax`, 세션 30분 | 스크립트·다른 사이트가 세션을 쓰기 어렵게 | P133 |
 | DTO | `BoxOfficeRow` · `BoxOfficePage` · `FillResult` | 순위표 한 줄 / 화면 하나 / 받아 본 결과 | JSTL이 `LocalDate`·쉼표 숫자를 브라우저 언어대로 바꿔서, 화면 글자를 getter에서 만들어 어디서나 같은 모양으로 | P115–P116 |
@@ -190,3 +193,5 @@ try {
 | `Comparator` 이어 붙이기 (`comparingInt(...).reversed().thenComparing(...)`) | `EndingRule.URGENT` (07) | "10위 밖 오래된 순, 그다음 많이 준 순"을 한 줄로 | `compareTo`를 직접 구현 | P144 |
 | CSS `display: contents` · `order` | `gaekseok.css` 홈 옆 칸 (07) | 휴대폰에서만 카드를 TOP 10 위로 — HTML은 그대로 | 카드를 두 번 쓰고 하나씩 숨김 | P144 |
 | `RoundingMode.HALF_UP` (`BigDecimal.divide`) | `ReportRule` 평균 평점 (08) | 4.15를 4.2로 — 실수(`double`)는 4.1499…로 내려갈 수 있음(샘플에서 실제로 4.1이 나옴) | `Math.round(x * 10) / 10.0` | P149 |
+| `YearMonth` | `StatsRule.pickMonth`, `MonthRow` (09) | "2026-08" 같은 달을 날짜 없이 — 그달 날 수(`lengthOfMonth`)로 덜 찬 달을 앎 | 문자열을 잘라 숫자로 | P159 |
+| `Predicate`(조건을 넘기기) | `GenreShare.foldRest` (09) | "3% 미만은 그 밖"의 기준을 08(나 또는 대중)·09(대중만)이 각자 넘김 | 메서드를 둘로 | P159 |
