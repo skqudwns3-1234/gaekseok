@@ -1,7 +1,7 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 <%@ taglib prefix="c" uri="jakarta.tags.core" %>
 <%--
-  영화 찾기 화면 (FR-06) : MovieListServlet이 넘겨주는 값
+  영화 찾기 화면 : MovieListServlet이 넘겨주는 값
     list(MovieListPage) : DB를 읽었을 때만 / dbError : 못 읽었을 때만
   조건은 모두 주소에 남음 (GET) : 새로고침하거나 공유해도 같은 결과
 --%>

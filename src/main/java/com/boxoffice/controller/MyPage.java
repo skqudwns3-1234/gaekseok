@@ -17,12 +17,12 @@ final class MyPage {
     private MyPage() {
     }
 
-    // 로그인한 회원 번호 : LoginFilter가 확인한 값, 폼이나 주소의 회원 번호는 사용하지 않음 (BR-14)
+    // 로그인한 회원 번호 : LoginFilter가 확인한 값, 폼이나 주소의 회원 번호는 사용하지 않음
     static int memberId(HttpServletRequest request) {
         return ((LoginMember) request.getAttribute(LoginMember.SESSION_KEY)).getMemberId();
     }
 
-    // 1 이상의 번호만, 아니면 0 : 0번 기록은 없으므로 404 (EX-15)
+    // 1 이상의 번호만, 아니면 0 : 0번 기록은 없으므로 404
     static int id(String value) {
         return value != null && value.matches("[0-9]{1,9}") ? Integer.parseInt(value) : 0;
     }

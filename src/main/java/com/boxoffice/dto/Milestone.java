@@ -3,12 +3,12 @@ package com.boxoffice.dto;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 
-// 관객 돌파 기준 하나의 결과 (FR-09, BR-09)
+// 관객 돌파 기준 하나의 결과
 public class Milestone {
 
     private static final DateTimeFormatter DAY = DateTimeFormatter.ofPattern("yyyy.MM.dd");
 
-    // 돌파 기준 (BR-09) : 계산(MilestoneRule)과 SQL(BoxOfficeDao)이 같이 사용
+    // 돌파 기준 : 계산(MilestoneRule)과 SQL(BoxOfficeDao)이 같이 사용
     public static final int[] LEVELS = {1_000_000, 2_000_000, 3_000_000, 5_000_000, 7_000_000, 10_000_000};
 
     public enum State {

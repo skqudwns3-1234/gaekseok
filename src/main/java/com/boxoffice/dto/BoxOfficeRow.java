@@ -4,7 +4,7 @@ import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 
 // 순위표 한 줄 : DAO가 채운 값과 서비스가 계산한 값(tied·comeback·dayText…)을 함께 담음
-// 화면 글자는 getter에서 만듦 : JSTL fmt는 LocalDate를 못 받고, 숫자 쉼표 모양이 브라우저 언어를 따라 바뀜 (NFR-10)
+// 화면 글자는 getter에서 만듦 : JSTL fmt는 LocalDate를 못 받고, 숫자 쉼표 모양이 브라우저 언어를 따라 바뀜
 public class BoxOfficeRow {
 
     private static final DateTimeFormatter DAY = DateTimeFormatter.ofPattern("yyyy.MM.dd");
@@ -20,12 +20,12 @@ public class BoxOfficeRow {
     private String movieCd;
     private String movieNm;
     private LocalDate openDt;  // 없으면 null
-    private LocalDate firstTopDt;  // 저장된 자료에서 처음 10위에 든 날 (BR-06)
+    private LocalDate firstTopDt;  // 저장된 자료에서 처음 10위에 든 날
 
     // ---- 서비스가 계산 ----
-    private boolean tied;  // 공동 순위 (BR-01)
-    private boolean reissue;  // 재개봉 (BR-06)
-    private boolean comeback;  // 역주행 (FR-17)
+    private boolean tied;  // 공동 순위
+    private boolean reissue;  // 재개봉
+    private boolean comeback;  // 역주행
     private String dayText;  // 12일차 · 개봉 전 상영 · 10위 안 5일차
     private String heroDayText;  // 개봉 12일차 · 재개봉 3일차
 

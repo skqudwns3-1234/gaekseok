@@ -4,7 +4,7 @@ import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 
 // 영화 상세의 흥행 추이 한 줄
-// 10위 안에 있던 하루이거나, 그 사이 10위 밖이던 기간(gap) (EX-12)
+// 10위 안에 있던 하루이거나, 그 사이 10위 밖이던 기간(gap)
 public class TrendRow {
 
     private static final DateTimeFormatter DAY = DateTimeFormatter.ofPattern("yyyy.MM.dd");

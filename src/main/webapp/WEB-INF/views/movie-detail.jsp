@@ -1,7 +1,7 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 <%@ taglib prefix="c" uri="jakarta.tags.core" %>
 <%--
-  영화 상세 + 흥행 추이 화면 (FR-07) : MovieDetailServlet이 넘겨주는 값
+  영화 상세 + 흥행 추이 화면 : MovieDetailServlet이 넘겨주는 값
     detail(MovieDetailPage) : DB를 읽었을 때만 / my(MyMovie) : 로그인했을 때만 / dbError : 못 읽었을 때만
   차트는 assets/js/trend.js가 아래 표(#trend)를 읽어 그림 : 값을 두 번 만들지 않고, 차트가 안 떠도 표는 표시
 --%>

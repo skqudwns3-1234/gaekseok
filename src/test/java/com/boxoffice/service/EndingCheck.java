@@ -8,7 +8,7 @@ import com.boxoffice.dto.EndingAlerts;
 import com.boxoffice.dto.WishRow;
 import com.boxoffice.service.EndingRule.Level;
 
-// 상영 종료 임박 규칙 확인 (BR-08)
+// 상영 종료 임박 규칙 확인
 // 실행 : Eclipse에서 Run As → Java Application
 // DB를 쓰지 않으므로 몇 번이든 다시 실행 가능, 기준일은 2026-12-01로 고정
 public class EndingCheck {

@@ -25,7 +25,7 @@ import com.boxoffice.dto.MovieDetailPage;
 import com.boxoffice.dto.TrendRow;
 import com.boxoffice.util.DBUtil;
 
-// 홈·날짜별 박스오피스 서비스 (FR-02, FR-04, FR-05, FR-17)
+// 홈·날짜별 박스오피스 서비스
 // 볼 날짜 정하기 → 없으면 받아 보기 → 그날 10줄에 전날 비교·N일차·역주행을 붙여 화면 하나로 묶기
 public class BoxOfficeService {
 
@@ -103,7 +103,7 @@ public class BoxOfficeService {
         return page;
     }
 
-    // 최근 관객 돌파 (FR-09) : 영화마다 흥행 추이를 읽어 계산하므로 홈에서 몇 편만
+    // 최근 관객 돌파 : 영화마다 흥행 추이를 읽어 계산하므로 홈에서 몇 편만
     public List<MilestoneNews> recentMilestones() throws SQLException {
         List<MilestoneNews> all = new ArrayList<>();
         try (Connection conn = DBUtil.getConnection()) {
@@ -196,7 +196,7 @@ public class BoxOfficeService {
         return codes;
     }
 
-    // 역주행인지 판단 (FR-17) : 재개봉·개봉 전·개봉일 미상·NEW는 제외
+    // 역주행인지 판단 : 재개봉·개봉 전·개봉일 미상·NEW는 제외
     static boolean isComeback(BoxOfficeRow row, ReleaseDay release, LocalDate day) {
         if (release.getKind() != ReleaseDay.Kind.NORMAL || row.isNewEntry()) {
             return false;

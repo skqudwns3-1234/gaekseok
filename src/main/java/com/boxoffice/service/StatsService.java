@@ -12,7 +12,7 @@ import com.boxoffice.dto.MonthRow;
 import com.boxoffice.dto.StatsPage;
 import com.boxoffice.util.DBUtil;
 
-// 통계 서비스 (FR-16) : 저장된 자료만 읽고 계산은 StatsRule이 담당
+// 통계 서비스 : 저장된 자료만 읽고 계산은 StatsRule이 담당
 public class StatsService {
 
     private final StatsDao statsDao = new StatsDao();

@@ -15,7 +15,7 @@ import java.util.Set;
 import com.boxoffice.dto.ReportPage;
 import com.boxoffice.dto.Share;
 
-// 취향 리포트 계산 (BR-10, BR-11) : DB 없이 계산만 함
+// 취향 리포트 계산 : DB 없이 계산만 함
 // 장르·국가는 영화 1편을 그 수로 나눠 세어 합계가 본 편수와 같음, 감독은 각자 1편
 public final class ReportRule {
 

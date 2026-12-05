@@ -3,7 +3,7 @@ package com.boxoffice.dto;
 import java.math.BigDecimal;
 import java.time.LocalDate;
 
-// 관람 기록 입력값과 칸별 안내 : 적은 글자를 그대로 담아 두었다가 오류 때 다시 표시 (EX-18)
+// 관람 기록 입력값과 칸별 안내 : 적은 글자를 그대로 담아 두었다가 오류 때 다시 표시
 public class WatchForm {
 
     private String day = "";

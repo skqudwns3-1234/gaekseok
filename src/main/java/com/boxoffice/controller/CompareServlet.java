@@ -11,7 +11,7 @@ import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 
-// 흥행 비교 화면 : /compare?codes=A,B,C&metric=acc&add= (FR-08)
+// 흥행 비교 화면 : /compare?codes=A,B,C&metric=acc&add=
 // 검색 파라미터 이름이 q면 상단 검색칸에도 나타나므로 add로 사용
 @WebServlet("/compare")
 public class CompareServlet extends HttpServlet {

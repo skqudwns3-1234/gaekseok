@@ -3,7 +3,7 @@ package com.boxoffice.dto;
 import java.util.ArrayList;
 import java.util.List;
 
-// 흥행 비교 화면 하나 (FR-08) : CompareService가 채움, 고른 영화는 주소(codes)에만 있음
+// 흥행 비교 화면 하나 : CompareService가 채움, 고른 영화는 주소(codes)에만 있음
 public class ComparePage {
 
     public static final int MAX = 3;

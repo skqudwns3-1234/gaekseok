@@ -3,7 +3,7 @@ package com.boxoffice.dto;
 import java.util.ArrayList;
 import java.util.List;
 
-// 홈의 "곧 내려갈 수 있는 찜한 영화" 카드 (FR-14) : 종료 임박인 것만 담음
+// 홈의 "곧 내려갈 수 있는 찜한 영화" 카드 : 종료 임박인 것만 담음
 public class EndingAlerts {
 
     // 홈에 보이는 수

@@ -17,7 +17,7 @@ public class MovieRow {
     private int bestRank;
     private int days;  // 10위 안에 든 날 수
 
-    // 같은 제목의 다른 영화를 구분하는 개봉연도 (BR-18)
+    // 같은 제목의 다른 영화를 구분하는 개봉연도
     public String getYearText() {
         return openDt == null ? "미상" : String.valueOf(openDt.getYear());
     }

@@ -1,7 +1,7 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 <%@ taglib prefix="c" uri="jakarta.tags.core" %>
 <%--
-  흥행 비교 화면 (FR-08) : CompareServlet이 넘겨주는 값
+  흥행 비교 화면 : CompareServlet이 넘겨주는 값
     cmp(ComparePage) : DB를 읽었을 때만 / dbError : 못 읽었을 때만
   고른 영화는 주소(codes)에만 있음, 차트는 assets/js/compare.js가 아래 전체 표(#allDays)를 읽어 그림
 --%>

@@ -179,7 +179,7 @@ public class MovieDao {
         return movie;
     }
 
-    // 조건에 맞는 영화 수 (FR-06)
+    // 조건에 맞는 영화 수
     public int count(Connection conn, MovieSearch search) throws SQLException {
         List<String> values = new ArrayList<>();
         String sql = "SELECT COUNT(*)" + SEARCH_FROM + where(search, values);
@@ -224,7 +224,7 @@ public class MovieDao {
     }
 
     // 고른 조건만 WHERE에 붙이기 : 값은 모두 ?로 두고 values에 순서대로 담음
-    // 입력을 SQL에 이어 붙이지 않음 (NFR-02)
+    // 입력을 SQL에 이어 붙이지 않음
     private static String where(MovieSearch search, List<String> values) {
         StringBuilder sb = new StringBuilder(" WHERE 1 = 1");
         if (!search.getCompactQ().isEmpty()) {

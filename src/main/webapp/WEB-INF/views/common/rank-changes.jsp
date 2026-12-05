@@ -1,7 +1,7 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 <%@ taglib prefix="c" uri="jakarta.tags.core" %>
 <%--
-  전날과 달라진 순위 조각 (FR-17) : request의 box(BoxOfficePage)를 읽음
+  전날과 달라진 순위 조각 : request의 box(BoxOfficePage)를 읽음
   받는 값(jsp:param) : heading(제목), 전날 자료가 있을 때(box.comparable)만 끼움
 --%>
 <section class="gs-section" aria-labelledby="changeTitle" id="rankChanges">

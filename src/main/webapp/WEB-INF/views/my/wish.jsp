@@ -1,7 +1,7 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 <%@ taglib prefix="c" uri="jakarta.tags.core" %>
 <%--
-  보고 싶은 영화 화면 (FR-13) : WishServlet이 넘겨주는 값
+  보고 싶은 영화 화면 : WishServlet이 넘겨주는 값
     wishes(WishRow 목록, 종료 임박 단계·이유 포함), wishBasis, wishStale : DB를 읽었을 때만 / dbError / myFlash
 --%>
 <c:set var="ctx" value="${pageContext.request.contextPath}" />

@@ -17,10 +17,10 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
 
-// 박스오피스 수집 화면 : /admin/collect (FR-01)
+// 박스오피스 수집 화면 : /admin/collect
 // 관리자(ADMIN) 확인은 LoginFilter가 먼저 처리
 // GET은 현황·폼·기록 표시, POST는 기간 검사 → 수집 → redirect
-// redirect하는 이유 : 새로고침해도 다시 수집하지 않도록 (PRG, EX-23)
+// redirect하는 이유 : 새로고침해도 다시 수집하지 않도록 (PRG)
 @WebServlet("/admin/collect")
 public class CollectServlet extends HttpServlet {
 
@@ -50,7 +50,7 @@ public class CollectServlet extends HttpServlet {
         LocalDate from = readDate(request, "from", "fromError", "시작일");
         LocalDate to = readDate(request, "to", "toError", "종료일");
         if (from == null || to == null || !isValidPeriod(request, from, to)) {
-            // 잘못된 입력 : 저장한 것이 없으므로 redirect하지 않고 입력값을 그대로 둔 채 다시 표시 (EX-05)
+            // 잘못된 입력 : 저장한 것이 없으므로 redirect하지 않고 입력값을 그대로 둔 채 다시 표시
             response.setStatus(HttpServletResponse.SC_BAD_REQUEST);
             show(request, response);
             return;
@@ -130,7 +130,7 @@ public class CollectServlet extends HttpServlet {
         }
     }
 
-    // 기간 검사 : 2025-01-01 ≤ 시작일 ≤ 종료일 ≤ 받을 수 있는 마지막 날, 최대 31일 (BR-02, BR-03)
+    // 기간 검사 : 2025-01-01 ≤ 시작일 ≤ 종료일 ≤ 받을 수 있는 마지막 날, 최대 31일
     private boolean isValidPeriod(HttpServletRequest request, LocalDate from, LocalDate to) {
         LocalDate last = CollectService.lastDay();
         boolean inRange = true;

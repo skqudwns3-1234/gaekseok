@@ -14,7 +14,7 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
 
-// 로그인 화면 : /login (FR-11)
+// 로그인 화면 : /login
 @WebServlet("/login")
 public class LoginServlet extends HttpServlet {
 
@@ -56,7 +56,7 @@ public class LoginServlet extends HttpServlet {
         }
         // 3. 틀렸으면 로그인 화면 다시 표시
         if (member == null) {
-            // 아이디와 비밀번호 중 어느 쪽이 틀렸는지 알리지 않음 (EX-17)
+            // 아이디와 비밀번호 중 어느 쪽이 틀렸는지 알리지 않음
             response.setStatus(HttpServletResponse.SC_BAD_REQUEST);
             request.setAttribute("loginError", true);
             show(request, response);

@@ -5,7 +5,7 @@ import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 
 // 수집 기록 한 줄 (collect_logs) : 수집이 끝날 때 추가
-// message에는 인증키·비밀번호를 넣지 않음 (NFR-04)
+// message에는 인증키·비밀번호를 넣지 않음
 public class CollectLog {
 
     private int logId;
@@ -23,7 +23,7 @@ public class CollectLog {
     private static final DateTimeFormatter DAY = DateTimeFormatter.ofPattern("yyyy.MM.dd");
     private static final DateTimeFormatter TIME = DateTimeFormatter.ofPattern("MM.dd HH:mm");
 
-    // 화면용 기간 글자 : JSTL fmt:formatDate는 LocalDate를 받지 못해서 여기서 바꿈 (NFR-10)
+    // 화면용 기간 글자 : JSTL fmt:formatDate는 LocalDate를 받지 못해서 여기서 바꿈
     public String getPeriodText() {
         return fromDt.equals(toDt) ? DAY.format(fromDt) : DAY.format(fromDt) + " ~ " + DAY.format(toDt);
     }

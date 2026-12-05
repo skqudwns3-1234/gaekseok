@@ -13,7 +13,7 @@ import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 
-// 회원가입 화면 : /join (FR-10)
+// 회원가입 화면 : /join
 // 가입하면 바로 로그인한 상태로 홈 또는 보려던 화면으로 이동
 @WebServlet("/join")
 public class JoinServlet extends HttpServlet {
@@ -65,7 +65,7 @@ public class JoinServlet extends HttpServlet {
         }
         // 4. 저장하지 못했으면 입력값을 둔 채 가입 화면 다시 표시
         if (member == null) {
-            // 저장한 것이 없으므로 redirect하지 않음 (EX-16)
+            // 저장한 것이 없으므로 redirect하지 않음
             response.setStatus(HttpServletResponse.SC_BAD_REQUEST);
             show(request, response, form);
             return;

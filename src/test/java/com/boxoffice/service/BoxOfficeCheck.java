@@ -29,7 +29,7 @@ public class BoxOfficeCheck {
         System.out.println(failures == 0 ? "== 모두 통과 ==" : "== 실패 " + failures + "개 ==");
     }
 
-    // 개봉 N일차 (BR-06)
+    // 개봉 N일차
     private static void releaseDay() {
         LocalDate open = d("2026-06-24");
         text("V12 개봉 첫날", open, open, open, "1일차", "개봉 1일차");
@@ -49,7 +49,7 @@ public class BoxOfficeCheck {
         check(name + " → " + r.getText() + " / " + r.getHeroText(), r.getText().equals(text) && r.getHeroText().equals(hero));
     }
 
-    // 역주행 경계 (FR-17)
+    // 역주행 경계
     private static void comeback() {
         LocalDate open = d("2026-03-01");
         back("V14 14일차는 아님", row(1, 2, "OLD", 10, open), open.plusDays(13), false);

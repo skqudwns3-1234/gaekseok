@@ -12,7 +12,7 @@ import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 
-// 관람 기록 삭제 : /my/watched/delete?id= (FR-12)
+// 관람 기록 삭제 : /my/watched/delete?id=
 // GET은 확인 화면만, 실제 삭제는 POST
 @WebServlet("/my/watched/delete")
 public class WatchDeleteServlet extends HttpServlet {
@@ -29,7 +29,7 @@ public class WatchDeleteServlet extends HttpServlet {
             // 1. 내 기록 한 건 조회
             WatchRecord record = service.find(MyPage.memberId(request), MyPage.id(request.getParameter("id")));
             if (record == null) {
-                response.sendError(HttpServletResponse.SC_NOT_FOUND);  // 없거나 남의 기록 : 404 (EX-15)
+                response.sendError(HttpServletResponse.SC_NOT_FOUND);  // 없거나 남의 기록 : 404
                 return;
             }
             // 2. 확인 화면에 보일 값을 request 객체에 저장
@@ -49,7 +49,7 @@ public class WatchDeleteServlet extends HttpServlet {
         try {
             // 1. 내 기록 삭제
             if (!service.delete(MyPage.memberId(request), MyPage.id(request.getParameter("id")))) {
-                response.sendError(HttpServletResponse.SC_NOT_FOUND);  // 없거나 남의 기록 : 404 (EX-15)
+                response.sendError(HttpServletResponse.SC_NOT_FOUND);  // 없거나 남의 기록 : 404
                 return;
             }
             // 2. 안내를 담고 보던 목록 쪽으로 redirect

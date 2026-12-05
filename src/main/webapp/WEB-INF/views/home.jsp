@@ -1,7 +1,7 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 <%@ taglib prefix="c" uri="jakarta.tags.core" %>
 <%--
-  홈 화면 (FR-05) : HomeServlet이 넘겨주는 값
+  홈 화면 : HomeServlet이 넘겨주는 값
     box(BoxOfficePage) : DB를 읽었을 때만 / dbError : 못 읽었을 때만
     alerts(EndingAlerts) : 로그인했고 종료 임박인 찜이 있을 때만, 없으면 카드 숨김
     noWish : 로그인했는데 찜이 0편일 때만, 기능을 알리는 한 줄
@@ -45,7 +45,7 @@
             <div class="gs-hero-movie">
               <p class="gs-hero-rank"><c:if test="${box.top.tied}">공동 </c:if>${box.top.rank}위</p>
               <p class="gs-hero-title" id="heroMovie"><a class="stretched-link" href="${ctx}/movies/detail?code=${box.top.movieCd}"><c:out value="${box.top.movieNm}" /></a></p>
-              <%-- 상세를 아직 못 받았거나 감독이 없는 영화는 그 부분만 제외 (EX-08) --%>
+              <%-- 상세를 아직 못 받았거나 감독이 없는 영화는 그 부분만 제외 --%>
               <p class="gs-hero-sub"><c:if test="${not empty box.topDirectorText}"><c:out value="${box.topDirectorText}" /> 감독<span class="bar" aria-hidden="true">|</span></c:if><c:if test="${not empty box.topGenreText}"><c:out value="${box.topGenreText}" /><span class="bar" aria-hidden="true">|</span></c:if><c:out value="${box.top.heroDayText}" /></p>
             </div>
             <dl class="gs-hero-nums">

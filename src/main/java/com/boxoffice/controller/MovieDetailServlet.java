@@ -15,7 +15,7 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
 
-// 영화 상세 + 흥행 추이 화면 : /movies/detail?code=12345678 (FR-07)
+// 영화 상세 + 흥행 추이 화면 : /movies/detail?code=12345678
 @WebServlet("/movies/detail")
 public class MovieDetailServlet extends HttpServlet {
 
@@ -32,7 +32,7 @@ public class MovieDetailServlet extends HttpServlet {
             // 1. 주소의 code로 영화 상세 조회
             MovieDetailPage page = service.detail(request.getParameter("code"));
             if (page == null) {
-                response.sendError(HttpServletResponse.SC_NOT_FOUND);  // 없는 영화 : 404 (EX-09)
+                response.sendError(HttpServletResponse.SC_NOT_FOUND);  // 없는 영화 : 404
                 return;
             }
             // 2. JSP에서 쓸 수 있도록 request 객체에 저장

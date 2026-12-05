@@ -20,7 +20,7 @@ import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 
-// 관람 기록 쓰기·고치기 화면 : /my/watched/edit (FR-12)
+// 관람 기록 쓰기·고치기 화면 : /my/watched/edit
 // id가 있으면 내 기록 고치기, code가 있으면 그 영화로 새로 쓰기
 // 둘 다 없으면 영화 고르기 : 검색 파라미터는 find (q면 상단 검색칸에도 보임)
 @WebServlet("/my/watched/edit")
@@ -44,7 +44,7 @@ public class WatchEditServlet extends HttpServlet {
             // 2. 고칠 기록 또는 새로 쓸 영화 조회
             WatchRecord record = target(request);
             if (record == null) {
-                response.sendError(HttpServletResponse.SC_NOT_FOUND);  // 없거나 남의 기록 : 404 (EX-15)
+                response.sendError(HttpServletResponse.SC_NOT_FOUND);  // 없거나 남의 기록 : 404
                 return;
             }
             // 3. 폼 채우기 : 고칠 때는 원래 값, 새로 쓸 때는 오늘 날짜
@@ -76,7 +76,7 @@ public class WatchEditServlet extends HttpServlet {
             // 2. 고칠 기록 또는 새로 쓸 영화 조회
             WatchRecord record = target(request);
             if (record == null) {
-                response.sendError(HttpServletResponse.SC_NOT_FOUND);  // 없거나 남의 기록 : 404 (EX-15)
+                response.sendError(HttpServletResponse.SC_NOT_FOUND);  // 없거나 남의 기록 : 404
                 return;
             }
             // 3. 입력값 검사 : 고칠 때는 원래 관람일을 그대로 받음 (그 뒤 개봉일이 생겨 범위를 벗어났어도)
@@ -98,7 +98,7 @@ public class WatchEditServlet extends HttpServlet {
                 if (saved == Saved.SAME_DAY) {
                     form.setDayError("그날 이 영화의 기록이 이미 있어요. 다른 날을 고르거나 그 기록을 고쳐 주세요.");
                 }
-                // 저장한 것이 없으므로 redirect하지 않고 적은 값을 둔 채 다시 표시 (EX-18)
+                // 저장한 것이 없으므로 redirect하지 않고 적은 값을 둔 채 다시 표시
                 response.setStatus(HttpServletResponse.SC_BAD_REQUEST);
                 show(request, response);
             }

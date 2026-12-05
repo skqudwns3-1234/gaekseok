@@ -18,7 +18,7 @@ import com.boxoffice.dto.MovieSearch;
 import com.boxoffice.dto.TrendRow;
 import com.boxoffice.util.DBUtil;
 
-// 영화 찾기·영화 상세 서비스 (FR-06, FR-07) : 저장된 자료만 조회, KOBIS를 부르지 않음
+// 영화 찾기·영화 상세 서비스 : 저장된 자료만 조회, KOBIS를 부르지 않음
 public class MovieService {
 
     private final MovieDao movieDao = new MovieDao();
@@ -43,7 +43,7 @@ public class MovieService {
         return page;
     }
 
-    // 목록에 없는 장르·국가·연도(주소를 손으로 고친 것)는 조건에서 제외 (EX-21)
+    // 목록에 없는 장르·국가·연도(주소를 손으로 고친 것)는 조건에서 제외
     static void dropUnknown(MovieListPage page) {
         MovieSearch s = page.getSearch();
         if (!page.getGenres().contains(s.getGenre())) {
@@ -57,7 +57,7 @@ public class MovieService {
         }
     }
 
-    // 영화 상세 : 코드 모양이 다르거나 없는 영화면 null (EX-09)
+    // 영화 상세 : 코드 모양이 다르거나 없는 영화면 null
     public MovieDetailPage detail(String code) throws SQLException {
         if (code == null || !code.matches("[0-9]{8}")) {
             return null;

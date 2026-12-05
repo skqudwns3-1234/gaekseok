@@ -116,7 +116,7 @@ public class CollectFlowCheck {
         r = f.collect(day(1), day(4));
         check("X5 상세에서 거절되면 전체 멈춤 " + text(r), r.getSavedDays() == 1 && r.getNotTriedDays() == 3 && r.getStopReason() != null && !r.isDetailsStopped());
 
-        // 예전에 실패한 상세는 관리자 수집에서만 다시 시도 (BR-04)
+        // 예전에 실패한 상세는 관리자 수집에서만 다시 시도
         f = new Fake();
         f.oldWithoutDetail.add("20990001");
         f.stored.add(day(1));

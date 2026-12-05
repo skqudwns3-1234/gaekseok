@@ -12,7 +12,7 @@ import com.boxoffice.dao.ReportDao;
 import com.boxoffice.dto.ReportPage;
 import com.boxoffice.util.DBUtil;
 
-// 내 취향 리포트 서비스 (FR-15) : 저장된 자료만 읽고 계산은 ReportRule이 담당
+// 내 취향 리포트 서비스 : 저장된 자료만 읽고 계산은 ReportRule이 담당
 public class ReportService {
 
     private final ReportDao reportDao = new ReportDao();
@@ -25,7 +25,7 @@ public class ReportService {
             LocalDate first = (LocalDate) summary[1];
             LocalDate last = (LocalDate) summary[2];
             if (ratings.size() < ReportPage.MIN_MOVIES) {
-                // 5편 미만이면 나머지는 조회하지 않음 (EX-20)
+                // 5편 미만이면 나머지는 조회하지 않음
                 return ReportRule.build((Integer) summary[0], first, last, ratings, null, null, null, null, null);
             }
             Object[] period = ReportRule.publicPeriod(first, last, boxOfficeDao.findFirstDay(conn), boxOfficeDao.findLastDay(conn));

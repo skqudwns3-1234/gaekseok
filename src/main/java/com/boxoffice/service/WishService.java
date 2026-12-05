@@ -16,7 +16,7 @@ import com.boxoffice.dto.WishRow;
 import com.boxoffice.service.EndingRule.Level;
 import com.boxoffice.util.DBUtil;
 
-// 보고 싶은 영화 서비스 (FR-13) : 켜기와 끄기를 따로 받아 두 번 눌러도 뒤집히지 않음
+// 보고 싶은 영화 서비스 : 켜기와 끄기를 따로 받아 두 번 눌러도 뒤집히지 않음
 public class WishService {
 
     public enum Result { OK, NO_MOVIE, NO_MEMBER }
@@ -25,7 +25,7 @@ public class WishService {
     private final MovieDao movieDao = new MovieDao();
     private final MemberDao memberDao = new MemberDao();
 
-    // 담기 : 이미 담은 영화면 담긴 그대로 (EX-19)
+    // 담기 : 이미 담은 영화면 담긴 그대로
     public Result add(int memberId, String code) throws SQLException {
         return change(memberId, code, true);
     }
@@ -73,7 +73,7 @@ public class WishService {
         }
     }
 
-    // 찜 목록 : 영화마다 종료 임박 단계와 이유가 붙어 있음 (FR-14)
+    // 찜 목록 : 영화마다 종료 임박 단계와 이유가 붙어 있음
     public List<WishRow> list(int memberId) throws SQLException {
         List<WishRow> rows;
         try (Connection conn = DBUtil.getConnection()) {

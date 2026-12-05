@@ -1,7 +1,7 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 <%@ taglib prefix="c" uri="jakarta.tags.core" %>
 <%--
-  날짜별 박스오피스 화면 (FR-04) : BoxOfficeServlet이 넘겨주는 값
+  날짜별 박스오피스 화면 : BoxOfficeServlet이 넘겨주는 값
     box(BoxOfficePage) : DB를 읽었을 때만 / dbError : 못 읽었을 때만
   box.rows가 비면 box.emptyTitle, emptyText 표시 (자료 없음 / 못 받음 / 받는 중)
 --%>

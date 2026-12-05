@@ -9,7 +9,7 @@ import java.util.function.Predicate;
 import com.boxoffice.dto.Share;
 
 // 장르 비율 계산 : 취향 리포트와 통계가 같이 사용, DB 없이 계산만 함
-// 관객은 SQL에서 이미 그 영화의 장르 수로 나눠 더해 옴 (BR-10), 장르 없는 영화는 빈 글자 키
+// 관객은 SQL에서 이미 그 영화의 장르 수로 나눠 더해 옴, 장르 없는 영화는 빈 글자 키
 public final class GenreShare {
 
     static final String UNKNOWN = "미상";

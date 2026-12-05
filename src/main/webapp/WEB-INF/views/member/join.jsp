@@ -1,9 +1,9 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 <%@ taglib prefix="c" uri="jakarta.tags.core" %>
 <%--
-  회원가입 화면 (FR-10) : JoinServlet이 넘겨주는 값
+  회원가입 화면 : JoinServlet이 넘겨주는 값
     form(JoinForm, 입력값과 칸별 안내) / hasBack / dbError
-  비밀번호 칸은 늘 비워 둠 (EX-16), 같은 규칙을 서버(MemberService)가 다시 검사
+  비밀번호 칸은 늘 비워 둠, 같은 규칙을 서버(MemberService)가 다시 검사
 --%>
 <c:set var="ctx" value="${pageContext.request.contextPath}" />
 <jsp:include page="/WEB-INF/views/common/header.jsp">

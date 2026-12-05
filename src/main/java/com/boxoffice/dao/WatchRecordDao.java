@@ -14,14 +14,14 @@ import com.boxoffice.dto.WatchRecord;
 import com.boxoffice.dto.WatchRow;
 
 // watch_records 테이블 DAO : 연결은 서비스에서 받음
-// 한 건을 읽고 고치고 지우는 SQL에는 모두 회원 조건 : 남의 번호를 넣으면 0줄 (BR-14)
+// 한 건을 읽고 고치고 지우는 SQL에는 모두 회원 조건 : 남의 번호를 넣으면 0줄
 public class WatchRecordDao {
 
     private static final String SAME_DAY =
             "SELECT COUNT(*) FROM watch_records WHERE member_id = ? AND movie_cd = ? AND watched_on = ? AND record_id <> ?";
     private static final String INSERT =
             "INSERT INTO watch_records (member_id, movie_cd, watched_on, rating, review) VALUES (?, ?, ?, ?, ?)";
-    // 영화는 바꾸지 않음 (BR-12)
+    // 영화는 바꾸지 않음
     private static final String UPDATE =
             "UPDATE watch_records SET watched_on = ?, rating = ?, review = ? WHERE record_id = ? AND member_id = ?";
     private static final String DELETE = "DELETE FROM watch_records WHERE record_id = ? AND member_id = ?";

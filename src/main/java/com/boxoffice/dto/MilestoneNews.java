@@ -1,6 +1,6 @@
 package com.boxoffice.dto;
 
-// 홈의 "최근 관객 돌파" 한 줄 (FR-09)
+// 홈의 "최근 관객 돌파" 한 줄
 public class MilestoneNews {
 
     private final String movieCd;

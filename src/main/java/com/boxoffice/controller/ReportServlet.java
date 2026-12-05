@@ -11,7 +11,7 @@ import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 
-// 내 취향 리포트 화면 : /my/report (FR-15)
+// 내 취향 리포트 화면 : /my/report
 // 읽기만 하므로 GET만, 주소에 회원 번호가 없어 남의 리포트는 볼 수 없음
 @WebServlet("/my/report")
 public class ReportServlet extends HttpServlet {

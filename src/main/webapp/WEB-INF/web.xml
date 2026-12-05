@@ -33,7 +33,7 @@
     </session-config>
 
     <!--
-      오류 화면 (EX-22) : Tomcat 기본 오류 화면은 서버 버전과 (예외일 때) 스택 트레이스를 보여 주므로
+      오류 화면 : Tomcat 기본 오류 화면은 서버 버전과 (예외일 때) 스택 트레이스를 보여 주므로
       모든 오류를 사이트 모양의 error.jsp 하나로 보냄, 상태 코드(404, 500 …)는 그대로 유지
       주의 : 서블릿이 setStatus(500)만 하고 직접 forward하는 경우(홈 DB 오류)는 여기로 오지 않음
       sendError()나 잡지 않은 예외일 때만 옴
@@ -42,7 +42,7 @@
         <error-code>400</error-code>
         <location>/WEB-INF/views/error.jsp</location>
     </error-page>
-    <!-- 권한 없음 (EX-14) -->
+    <!-- 권한 없음 -->
     <error-page>
         <error-code>403</error-code>
         <location>/WEB-INF/views/error.jsp</location>

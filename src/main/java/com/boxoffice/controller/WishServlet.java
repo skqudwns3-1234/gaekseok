@@ -16,7 +16,7 @@ import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 
-// 보고 싶은 영화 화면 : /my/wish (FR-13)
+// 보고 싶은 영화 화면 : /my/wish
 // GET은 목록, POST는 담기(add)·빼기(remove)
 @WebServlet("/my/wish")
 public class WishServlet extends HttpServlet {

@@ -4,7 +4,7 @@ import java.net.URLEncoder;
 import java.nio.charset.StandardCharsets;
 import java.text.Normalizer;
 
-// 영화 찾기 조건 (FR-06) : 주소에서 온 글자를 다듬어 담음
+// 영화 찾기 조건 : 주소에서 온 글자를 다듬어 담음
 // 장르·국가·연도가 실제로 있는 값인지는 MovieService가 저장된 목록과 비교해 판단
 public class MovieSearch {
 
@@ -44,7 +44,7 @@ public class MovieSearch {
         return value.substring(0, value.offsetByCodePoints(0, MAX_Q));
     }
 
-    // 쪽 번호 정리 : 글자·0·음수는 1쪽, 너무 큰 수는 마지막 쪽으로 가도록 아주 큰 값 (EX-21)
+    // 쪽 번호 정리 : 글자·0·음수는 1쪽, 너무 큰 수는 마지막 쪽으로 가도록 아주 큰 값
     private static int toPage(String value) {
         String v = trim(value);
         if (!v.matches("[0-9]+")) {
@@ -58,12 +58,12 @@ public class MovieSearch {
     }
 
     // 띄어쓰기와 제목에 흔한 기호(: , . · ~ -)를 뺀 검색어 : 이 기호를 무시하고 찾기 위함, 전각 공백(p{Z})도 제외
-    // %·_·!는 빼지 않음 : 글자 그대로 찾아야 함 (EX-27), MovieDao.compact와 같은 기호여야 함
+    // %·_·!는 빼지 않음 : 글자 그대로 찾아야 함, MovieDao.compact와 같은 기호여야 함
     public String getCompactQ() {
         return q.replaceAll("[\\s\\p{Z}:,.·~-]+", "");
     }
 
-    // LIKE에 넣을 값 : %와 _를 글자 그대로 찾도록 앞에 !를 붙임, SQL에는 ESCAPE '!'를 적음 (EX-27)
+    // LIKE에 넣을 값 : %와 _를 글자 그대로 찾도록 앞에 !를 붙임, SQL에는 ESCAPE '!'를 적음
     public String getLikeValue() {
         return "%" + getCompactQ().replace("!", "!!").replace("%", "!%").replace("_", "!_") + "%";
     }

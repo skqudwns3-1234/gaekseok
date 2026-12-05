@@ -12,7 +12,7 @@ import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 
-// 영화 찾기 화면 : /movies?q=&genre=&nation=&year=&sort=&page= (FR-06)
+// 영화 찾기 화면 : /movies?q=&genre=&nation=&year=&sort=&page=
 @WebServlet("/movies")
 public class MovieListServlet extends HttpServlet {
 

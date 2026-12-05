@@ -30,7 +30,7 @@ public class BoxOfficeDao {
             + "(SELECT MIN(target_dt) FROM daily_box_offices), (SELECT MAX(target_dt) FROM daily_box_offices), "
             + "(SELECT COUNT(*) FROM movies), (SELECT COUNT(*) FROM movies WHERE detail_loaded = FALSE)";
 
-    // first_dt : 저장된 자료에서 그 영화가 처음 10위에 든 날 (BR-06), 공동 순위는 매출 많은 순 (BR-01)
+    // first_dt : 저장된 자료에서 그 영화가 처음 10위에 든 날, 공동 순위는 매출 많은 순
     private static final String FIND_BY_DATE =
             "SELECT d.rank_no, d.rank_inten, d.rank_old_and_new, d.audi_cnt, d.audi_inten, d.audi_acc, d.scrn_cnt, "
             + "m.movie_cd, m.movie_nm, m.open_dt, "
@@ -170,7 +170,7 @@ public class BoxOfficeDao {
     // 관객 기준을 최근에 넘은 영화 코드 조회 : 최근 것부터
     public List<String> findRecentPassed(Connection conn, int limit) throws SQLException {
         List<String> codes = new ArrayList<>();
-        // 전날 줄이 있고 그 사이에 기준을 넘은 줄 (BR-09)
+        // 전날 줄이 있고 그 사이에 기준을 넘은 줄
         // 기준은 Milestone.LEVELS의 정수라 사용자 입력이 들어가지 않음
         StringBuilder passed = new StringBuilder();
         for (int level : Milestone.LEVELS) {

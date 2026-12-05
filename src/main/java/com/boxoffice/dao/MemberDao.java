@@ -16,7 +16,7 @@ public class MemberDao {
 
     private static final String LOCK = "SELECT member_id FROM members WHERE member_id = ? FOR UPDATE";
 
-    // role은 적지 않음 : 가입은 늘 DB 기본값 USER (BR-15)
+    // role은 적지 않음 : 가입은 늘 DB 기본값 USER
     private static final String INSERT = "INSERT INTO members (login_id, password_hash, nickname) VALUES (?, ?, ?)";
 
     // 회원 줄을 트랜잭션이 끝날 때까지 잠금 : 같은 회원의 저장은 한 번에 하나씩, 회원이 없으면 false

@@ -146,7 +146,7 @@ public class CollectServiceCheck {
         t.join();
         check("X13 먼저 시작한 것은 끝까지", slow[0] != null && slow[0].getSavedDays() == 1 && rows(5) == 10);
 
-        // 자동 보충 (FR-02)
+        // 자동 보충
         check("AC-02-1 자동 보충", new CollectService(new Tricky()).fillDay(day(6)) == FillResult.SAVED && rows(6) == 10);
         check("자동 보충 — 있는 날짜는 기록도 안 남김", new CollectService(new Tricky()).fillDay(day(6)) == FillResult.ALREADY);
         check("자동 보충 — 오늘은 안 부름", new CollectService(new Tricky()).fillDay(CollectService.lastDay().plusDays(1)) == FillResult.OUT_OF_RANGE);

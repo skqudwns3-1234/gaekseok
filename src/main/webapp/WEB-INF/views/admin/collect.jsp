@@ -2,7 +2,7 @@
 <%@ taglib prefix="c" uri="jakarta.tags.core" %>
 <%@ taglib prefix="fmt" uri="jakarta.tags.fmt" %>
 <%--
-  박스오피스 수집 화면 (FR-01) : CollectServlet이 넘겨주는 값
+  박스오피스 수집 화면 : CollectServlet이 넘겨주는 값
     status(CollectStatus), logs(CollectLog 목록) : DB를 읽었을 때만 / dbError : 못 읽었을 때만
     collectResult(CollectResult), collectError(문장) : 방금 수집했을 때 한 번만
     fromError, toError : 입력 오류 문장, 이때 입력값은 param에서 다시 표시
@@ -135,7 +135,7 @@
 </main>
 
 <script>
-  // 요청 중 안내 : 같은 요청이 두 번 도는 것은 서버가 막고(BR-17), 여기서는 지금 무엇을 하는 중인지만 표시
+  // 요청 중 안내 : 같은 요청이 두 번 도는 것은 서버가 막고, 여기서는 지금 무엇을 하는 중인지만 표시
   (function () {
     var form = document.getElementById('collectForm');
     var button = document.getElementById('collectButton');

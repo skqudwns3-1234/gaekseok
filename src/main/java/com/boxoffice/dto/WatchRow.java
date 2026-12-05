@@ -28,7 +28,7 @@ public class WatchRow {
         return DAY.format(watchedOn);
     }
 
-    // 관람 시점 글자 (FR-18) : 예) "개봉 54일차 · 그날 2위", 10위 밖과 자료 없음을 나눠 적음
+    // 관람 시점 글자 : 예) "개봉 54일차 · 그날 2위", 10위 밖과 자료 없음을 나눠 적음
     public String getWhenText() {
         String rankText = rank != null ? "그날 " + rank + "위" : stored ? "그날 10위 밖" : "순위 자료 없음";
         return releaseText == null ? rankText : releaseText + " · " + rankText;

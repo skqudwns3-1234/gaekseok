@@ -31,19 +31,19 @@ import com.boxoffice.dto.FillResult;
 import com.boxoffice.dto.Movie;
 import com.boxoffice.util.DBUtil;
 
-// 박스오피스 수집 서비스 (FR-01, FR-02, FR-03)
+// 박스오피스 수집 서비스
 // 한 날짜의 10줄은 한 트랜잭션(모두 저장되거나 모두 안 됨), 영화 상세는 영화마다 따로 한 트랜잭션
-//   이유 : 상세가 실패해도 박스오피스는 남아야 함 (EX-08)
+//   이유 : 상세가 실패해도 박스오피스는 남아야 함
 // KOBIS를 기다리는 동안에는 DB 연결을 잡고 있지 않음
-// 수집은 한 번에 하나만 (BR-17)
+// 수집은 한 번에 하나만
 public class CollectService {
 
     public static final ZoneId SEOUL = ZoneId.of("Asia/Seoul");
-    // 받을 수 있는 가장 이른 날 (BR-03)
+    // 받을 수 있는 가장 이른 날
     public static final LocalDate FIRST_DAY = LocalDate.of(2025, 1, 1);
-    // 한 번에 받을 수 있는 최대 날짜 수 (BR-03)
+    // 한 번에 받을 수 있는 최대 날짜 수
     public static final int MAX_DAYS = 31;
-    // 이 시각 전에는 어제 자료를 받지 않음 : KOBIS의 전날 통계는 다음 날 오전까지 바뀜 (BR-02)
+    // 이 시각 전에는 어제 자료를 받지 않음 : KOBIS의 전날 통계는 다음 날 오전까지 바뀜
     private static final LocalTime SETTLED_AT = LocalTime.NOON;
     // 이만큼 연속으로 실패하면 중단
     private static final int MAX_STREAK = 3;
@@ -81,7 +81,7 @@ public class CollectService {
         this.guard = guard;
     }
 
-    // 지금 받을 수 있는 마지막 날 : 낮 12시 전이면 그저께, 뒤면 어제 (BR-02)
+    // 지금 받을 수 있는 마지막 날 : 낮 12시 전이면 그저께, 뒤면 어제
     public static LocalDate lastDay() {
         return lastDay(LocalDateTime.now(SEOUL));
     }
@@ -91,7 +91,7 @@ public class CollectService {
         return now.toLocalDate().minusDays(now.toLocalTime().isBefore(SETTLED_AT) ? 2 : 1);
     }
 
-    // 관리자 기간 수집 (FR-01) : 기간 검사는 서블릿이 먼저 하지만 여기서도 다시 막음
+    // 관리자 기간 수집 : 기간 검사는 서블릿이 먼저 하지만 여기서도 다시 막음
     // 반환 : 결과, 이미 다른 수집이 도는 중이면 null
     public CollectResult collect(LocalDate from, LocalDate to) throws SQLException {
         long days = ChronoUnit.DAYS.between(from, to) + 1;
@@ -101,7 +101,7 @@ public class CollectService {
         return run("ADMIN", from, to);
     }
 
-    // 없는 날짜 자동 보충 (FR-02) : 이미 있으면 부르지 않고 기록도 남기지 않음
+    // 없는 날짜 자동 보충 : 이미 있으면 부르지 않고 기록도 남기지 않음
     public FillResult fillDay(LocalDate day) throws SQLException {
         if (day.isBefore(FIRST_DAY) || day.isAfter(lastDay())) {
             return FillResult.OUT_OF_RANGE;
@@ -227,7 +227,7 @@ public class CollectService {
             }
         }
         if (retryOldDetails) {
-            // 예전에 실패한 상세 다시 시도 (BR-04)
+            // 예전에 실패한 상세 다시 시도
             collectDetails(withoutDetail(null), result, triedDetails, detailStreak);
             if (detailStreak.isFatal()) {
                 result.setStopReason(detailStreak.getReason());
@@ -235,7 +235,7 @@ public class CollectService {
         }
     }
 
-    // 영화 상세 수집 (FR-03) : 실패하면 detail_loaded=FALSE로 남아 다음 수집 때 다시 시도
+    // 영화 상세 수집 : 실패하면 detail_loaded=FALSE로 남아 다음 수집 때 다시 시도
     private void collectDetails(List<String> codes, CollectResult result, Set<String> tried, Streak streak) {
         for (String code : codes) {
             if (tried.contains(code)) {

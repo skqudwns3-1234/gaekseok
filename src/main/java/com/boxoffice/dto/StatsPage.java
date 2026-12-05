@@ -6,7 +6,7 @@ import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.List;
 
-// 통계 화면 하나 (FR-16) : StatsRule이 채움
+// 통계 화면 하나 : StatsRule이 채움
 public class StatsPage {
 
     private static final DateTimeFormatter DAY = DateTimeFormatter.ofPattern("yyyy.MM.dd");

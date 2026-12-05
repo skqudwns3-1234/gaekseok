@@ -5,7 +5,7 @@ import java.time.format.DateTimeFormatter;
 
 import com.boxoffice.service.EndingRule.Level;
 
-// 보고 싶은 영화 목록 한 줄 + 종료 임박 판단 재료와 결과 (FR-13, FR-14)
+// 보고 싶은 영화 목록 한 줄 + 종료 임박 판단 재료와 결과
 // 누적 관객은 10위 안에 있던 마지막 날까지의 값
 public class WishRow {
 

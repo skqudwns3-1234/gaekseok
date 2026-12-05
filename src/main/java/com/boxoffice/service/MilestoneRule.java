@@ -6,7 +6,7 @@ import java.util.List;
 import com.boxoffice.dto.Milestone;
 import com.boxoffice.dto.TrendRow;
 
-// 관객 돌파 계산 (BR-09) : DB 없이 MovieService.build가 만든 흥행 추이를 읽음
+// 관객 돌파 계산 : DB 없이 MovieService.build가 만든 흥행 추이를 읽음
 // 돌파일 : 바로 전날 줄이 있고, 전날 누적 < 기준 ≤ 그날 누적인 날
 public final class MilestoneRule {
 

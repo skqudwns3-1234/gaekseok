@@ -19,7 +19,7 @@ import com.boxoffice.dto.Movie;
 
 // KOBIS JSON을 DTO로 바꾸는 클래스
 // 값이 모두 문자열로 오므로 공백 제거, 숫자·날짜 변환을 여기 한곳에서 처리
-// 꼭 있어야 하는 값이 없거나 모양이 다르면 그 날짜 전체를 실패로 처리 (EX-07, BR-05)
+// 꼭 있어야 하는 값이 없거나 모양이 다르면 그 날짜 전체를 실패로 처리
 public class KobisParser {
 
     private static final int ROWS_PER_DAY = 10;
@@ -87,7 +87,7 @@ public class KobisParser {
 
     public static Movie parseMovie(JSONObject json, String movieCd) throws KobisException {
         JSONObject o = object(object(json, "movieInfoResult"), "movieInfo");
-        // 없는 영화 코드는 faultInfo 없이 값이 모두 null로 옴 (EX-26)
+        // 없는 영화 코드는 faultInfo 없이 값이 모두 null로 옴
         if (!movieCd.equals(text(o, "movieCd"))) {
             throw bad("영화 상세가 비어 있거나 다른 영화임");
         }
@@ -123,7 +123,7 @@ public class KobisParser {
         return child;
     }
 
-    // 문자열 값 꺼내기 : 앞뒤 공백 제거, 없거나 null이거나 비면 null (EX-28)
+    // 문자열 값 꺼내기 : 앞뒤 공백 제거, 없거나 null이거나 비면 null
     private static String text(JSONObject o, String name) {
         Object value = o.opt(name);
         if (value == null || JSONObject.NULL.equals(value)) {

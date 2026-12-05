@@ -3,7 +3,7 @@
 <%--
   공통 오류 화면 : web.xml의 error-page가 403, 404, 400, 405, 500과 잡지 않은 예외를 여기로 보냄
   Tomcat이 request에 담아 주는 값 중 상태 코드만 사용, 예외 이름·메시지·주소는 화면에 내지 않음
-  원인은 서버 로그에서 확인 (EX-22)
+  원인은 서버 로그에서 확인
 --%>
 <c:set var="code" value="${requestScope['jakarta.servlet.error.status_code']}" />
 <c:if test="${empty code}"><c:set var="code" value="500" /></c:if>

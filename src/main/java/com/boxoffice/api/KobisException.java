@@ -22,7 +22,7 @@ public class KobisException extends Exception {
         return kind;
     }
 
-    // 다음 날짜를 불러도 똑같이 실패할 문제인지 확인 : 그러면 수집을 바로 중단 (EX-01·03)
+    // 다음 날짜를 불러도 똑같이 실패할 문제인지 확인 : 그러면 수집을 바로 중단
     public boolean isFatal() {
         return kind == Kind.CONFIG || kind == Kind.KEY || kind == Kind.FAULT;
     }

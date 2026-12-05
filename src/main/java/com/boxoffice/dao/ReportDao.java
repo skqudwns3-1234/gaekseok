@@ -12,7 +12,7 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 
-// 취향 리포트 재료를 읽는 DAO : 모두 읽기만, 내 것은 늘 회원 조건으로 (BR-14)
+// 취향 리포트 재료를 읽는 DAO : 모두 읽기만, 내 것은 늘 회원 조건으로
 public class ReportDao {
 
     // 영화마다 마지막 관람의 평점 : 더 늦은 기록이 없는 줄만
@@ -26,7 +26,7 @@ public class ReportDao {
     private static final String GENRES = "SELECT movie_cd, genre_nm FROM movie_genres WHERE movie_cd IN " + MY_MOVIES + " ORDER BY movie_cd, seq";
     private static final String NATIONS = "SELECT movie_cd, nation_nm FROM movie_nations WHERE movie_cd IN " + MY_MOVIES + " ORDER BY movie_cd, seq";
     private static final String DIRECTORS = "SELECT movie_cd, director_nm FROM movie_directors WHERE movie_cd IN " + MY_MOVIES + " ORDER BY movie_cd, director_nm";
-    // 대중 장르 : 관객을 그 영화의 장르 수로 나눠 장르별로 더함, 장르 없는 영화는 빈 글자(미상) (BR-10)
+    // 대중 장르 : 관객을 그 영화의 장르 수로 나눠 장르별로 더함, 장르 없는 영화는 빈 글자(미상)
     private static final String PUBLIC_GENRES =
             "SELECT IFNULL(g.genre_nm, '') AS genre, SUM(d.audi_cnt / IFNULL(c.n, 1)) AS audience "
             + "FROM daily_box_offices d LEFT JOIN movie_genres g ON g.movie_cd = d.movie_cd "

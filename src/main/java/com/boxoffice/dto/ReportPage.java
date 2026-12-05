@@ -6,10 +6,10 @@ import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.List;
 
-// 내 취향 리포트 화면 하나 (FR-15) : ReportRule이 채움
+// 내 취향 리포트 화면 하나 : ReportRule이 채움
 public class ReportPage {
 
-    // 서로 다른 영화가 이만큼 있어야 리포트를 만듦 (BR-10)
+    // 서로 다른 영화가 이만큼 있어야 리포트를 만듦
     public static final int MIN_MOVIES = 5;
 
     private static final DateTimeFormatter DAY = DateTimeFormatter.ofPattern("yyyy.MM.dd");
@@ -20,7 +20,7 @@ public class ReportPage {
     private LocalDate lastDay;
     private BigDecimal average;  // 영화마다 마지막 평점의 평균, 소수 한 자리
     private Share topGenre;
-    private int match;  // 대중과 겹치는 정도 0~100 (BR-11)
+    private int match;  // 대중과 겹치는 정도 0~100
     private List<Share> genres = new ArrayList<>();  // "그 밖"이 있으면 맨 끝
     private int restGenres;  // "그 밖"으로 합친 장르 수
     private List<Share> nations = new ArrayList<>();

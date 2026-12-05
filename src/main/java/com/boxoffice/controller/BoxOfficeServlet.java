@@ -11,8 +11,8 @@ import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 
-// 날짜별 박스오피스 화면 : /boxoffice?date=yyyy-MM-dd (FR-04)
-// 날짜가 이상하면 오류 화면 대신 볼 수 있는 날짜와 안내 표시 (EX-04)
+// 날짜별 박스오피스 화면 : /boxoffice?date=yyyy-MM-dd
+// 날짜가 이상하면 오류 화면 대신 볼 수 있는 날짜와 안내 표시
 @WebServlet("/boxoffice")
 public class BoxOfficeServlet extends HttpServlet {
 

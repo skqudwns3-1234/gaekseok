@@ -12,7 +12,7 @@ import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 
-// 관람 기록 목록 화면 : /my/watched?page= (FR-12, FR-18)
+// 관람 기록 목록 화면 : /my/watched?page=
 @WebServlet("/my/watched")
 public class WatchListServlet extends HttpServlet {
 

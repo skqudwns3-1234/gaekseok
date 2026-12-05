@@ -5,7 +5,7 @@ import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.List;
 
-// 영화 상세 화면 하나 (FR-07) : MovieService가 채움
+// 영화 상세 화면 하나 : MovieService가 채움
 public class MovieDetailPage {
 
     private static final DateTimeFormatter DAY = DateTimeFormatter.ofPattern("yyyy.MM.dd");

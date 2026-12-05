@@ -24,7 +24,7 @@ import com.boxoffice.dto.MovieSearch;
 import com.boxoffice.dto.TrendRow;
 import com.boxoffice.util.DBUtil;
 
-// 흥행 비교 서비스 (FR-08) : 개봉한 날(또는 이번 재개봉 첫날)을 1일차로 맞춰 2~3편을 나란히 배치
+// 흥행 비교 서비스 : 개봉한 날(또는 이번 재개봉 첫날)을 1일차로 맞춰 2~3편을 나란히 배치
 // 저장된 자료만 조회
 public class CompareService {
 
@@ -58,7 +58,7 @@ public class CompareService {
         return page;
     }
 
-    // 주소의 codes 정리 : 숫자 8자리만, 겹치는 것은 한 번만, 순서는 그대로 (EX-10)
+    // 주소의 codes 정리 : 숫자 8자리만, 겹치는 것은 한 번만, 순서는 그대로
     static List<String> cleanCodes(String codesParam) {
         Set<String> codes = new LinkedHashSet<>();
         String text = codesParam == null ? "" : codesParam;

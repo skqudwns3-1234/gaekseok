@@ -36,7 +36,7 @@ public class CompareCheck {
         check("N2 아주 긴 값", CompareService.cleanCodes("20261807," + "9".repeat(5000)).equals(List.of("20261807")));
     }
 
-    // 관객 돌파 (BR-09) : 줄은 날짜와 누적
+    // 관객 돌파 : 줄은 날짜와 누적
     private static void milestones() {
         check("N14 넘은 날", one("2026-11-25", 100, "2026-11-25 900000", "2026-11-26 1000001").equals("2026.11.26 2일차"));
         check("N14 딱 같으면 그날", one("2026-11-25", 100, "2026-11-25 999999", "2026-11-26 1000000").equals("2026.11.26 2일차"));

@@ -13,7 +13,7 @@ import com.boxoffice.dto.LoginMember;
 import com.boxoffice.dto.Member;
 import com.boxoffice.util.DBUtil;
 
-// 회원가입·로그인 서비스 (FR-10, FR-11, BR-15) : 비밀번호 원본은 이 클래스의 메서드 안에서만 쓰고 남기지 않음
+// 회원가입·로그인 서비스 : 비밀번호 원본은 이 클래스의 메서드 안에서만 쓰고 남기지 않음
 public class MemberService {
 
     private static final Logger LOG = Logger.getLogger(MemberService.class.getName());
@@ -32,7 +32,7 @@ public class MemberService {
 
     private final MemberDao memberDao = new MemberDao();
 
-    // 입력 검사 (EX-16, EX-29) : 안내가 하나도 없으면 가입 가능
+    // 입력 검사 : 안내가 하나도 없으면 가입 가능
     public static JoinForm check(String loginId, String password, String password2, String nickname) {
         JoinForm form = new JoinForm();
         form.setLoginId(strip(loginId));
@@ -97,7 +97,7 @@ public class MemberService {
         }
     }
 
-    // 로그인 : 맞지 않으면 null, 아이디와 비밀번호 중 어느 쪽인지 알리지 않음 (EX-17)
+    // 로그인 : 맞지 않으면 null, 아이디와 비밀번호 중 어느 쪽인지 알리지 않음
     public LoginMember login(String loginId, String password) throws SQLException {
         String id = strip(loginId);
         Member found = null;

@@ -1,7 +1,7 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 <%@ taglib prefix="c" uri="jakarta.tags.core" %>
 <%--
-  로그인 화면 (FR-11) : LoginServlet이 넘겨주는 값
+  로그인 화면 : LoginServlet이 넘겨주는 값
     hasBack : 로그인이 필요한 화면에서 왔음 / loginError : 맞지 않음 / loginId : 적었던 아이디 / dbError
   맨 위 안내(로그인되어 있지 않음, 회원가입)는 사용자 요청으로 추가
 --%>

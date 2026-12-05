@@ -13,7 +13,7 @@ import com.boxoffice.dto.MonthRow;
 import com.boxoffice.dto.Share;
 import com.boxoffice.dto.StatsPage;
 
-// 통계 계산 (FR-16) : DB 없이 계산만 함
+// 통계 계산 : DB 없이 계산만 함
 public final class StatsRule {
 
     // 롱런 줄 수
@@ -97,7 +97,7 @@ public final class StatsRule {
         return GenreShare.foldRest(rows, row -> row.getPublicPercent() >= GenreShare.SHOW_PERCENT);
     }
 
-    // 롱런 줄에 재개봉(BR-06)·"1.1 전부터" 표시 붙이기
+    // 롱런 줄에 재개봉·"1.1 전부터" 표시 붙이기
     static void marks(List<LongRunRow> rows, LocalDate storedFirst) {
         for (LongRunRow row : rows) {
             row.setReissue(row.getFirstTopDay() != null && ReleaseDay.isReissue(row.getOpenDt(), row.getFirstTopDay()));

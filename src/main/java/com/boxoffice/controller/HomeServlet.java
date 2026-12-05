@@ -18,7 +18,7 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
 
-// 홈 화면 : 첫 주소(/gaekseok/)에서 가장 최근 박스오피스 표시 (FR-05)
+// 홈 화면 : 첫 주소(/gaekseok/)에서 가장 최근 박스오피스 표시
 // 주소를 ""(빈 문자열)로 둔 이유 : 첫 주소 하나만 받기 위함
 // "/"로 적으면 Tomcat 기본 서블릿 자리를 차지해, CSS·JS 같은 파일 요청과 없는 주소까지
 // 모두 이 서블릿이 받아 홈 HTML을 돌려줌 (개발 중 실제로 확인)
@@ -55,7 +55,7 @@ public class HomeServlet extends HttpServlet {
         request.getRequestDispatcher("/WEB-INF/views/home.jsp").forward(request, response);
     }
 
-    // 종료 임박 카드 조회 : 로그인했을 때만, 못 읽으면 홈은 그대로 두고 카드만 숨김 (FR-14)
+    // 종료 임박 카드 조회 : 로그인했을 때만, 못 읽으면 홈은 그대로 두고 카드만 숨김
     private void alerts(HttpServletRequest request) {
         HttpSession session = request.getSession(false);
         LoginMember member = session == null ? null : (LoginMember) session.getAttribute(LoginMember.SESSION_KEY);

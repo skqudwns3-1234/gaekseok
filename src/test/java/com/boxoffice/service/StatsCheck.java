@@ -12,7 +12,7 @@ import com.boxoffice.dto.MonthRow;
 import com.boxoffice.dto.Share;
 import com.boxoffice.dto.StatsPage;
 
-// 통계 계산 확인 (FR-16)
+// 통계 계산 확인
 // 실행 : Eclipse에서 Run As → Java Application
 // DB를 쓰지 않으므로 몇 번이든 다시 실행 가능
 // 숫자는 시험용으로 지어낸 값

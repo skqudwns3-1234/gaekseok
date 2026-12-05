@@ -11,7 +11,7 @@ import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 
-// 통계 화면 : /stats?month=yyyy-MM (FR-16)
+// 통계 화면 : /stats?month=yyyy-MM
 // 누구나 볼 수 있는 읽기 화면, month가 없으면 전체 기간
 @WebServlet("/stats")
 public class StatsServlet extends HttpServlet {

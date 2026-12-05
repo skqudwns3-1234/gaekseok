@@ -15,7 +15,7 @@ public class LongRunRow {
     private LocalDate firstDay;  // 고른 기간 안에서 처음·마지막 10위 날
     private LocalDate lastDay;
     private int audiAcc;  // 10위 안 마지막 날까지의 누적 관객
-    private LocalDate firstTopDay;  // 저장된 자료 전체에서 처음 10위에 든 날 : 재개봉 판단에 사용 (BR-06)
+    private LocalDate firstTopDay;  // 저장된 자료 전체에서 처음 10위에 든 날 : 재개봉 판단에 사용
     private boolean reissue;
     private boolean before;  // 저장을 시작한 날 이미 10위 안 : 그 앞의 일수를 모름
 

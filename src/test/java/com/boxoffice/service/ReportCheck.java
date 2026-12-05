@@ -10,7 +10,7 @@ import java.util.Map;
 import com.boxoffice.dto.ReportPage;
 import com.boxoffice.dto.Share;
 
-// 취향 리포트 계산 확인 (BR-10, BR-11)
+// 취향 리포트 계산 확인
 // 실행 : Eclipse에서 Run As → Java Application
 // DB를 쓰지 않으므로 몇 번이든 다시 실행 가능
 // 영화 코드와 장르는 시험용으로 지어낸 값

@@ -1,7 +1,7 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 <%@ taglib prefix="c" uri="jakarta.tags.core" %>
 <%--
-  내 취향 리포트 화면 (FR-15) : ReportServlet이 넘겨주는 값
+  내 취향 리포트 화면 : ReportServlet이 넘겨주는 값
     report(ReportPage) : DB를 읽었을 때만 / dbError
   막대는 CSS 폭(%)으로만 그림 : 스크립트가 필요 없고, 옆에 숫자가 같이 있어 색을 못 봐도 알 수 있음
   막대 폭 값은 Share가 숫자로만 만듦(getMyWidth) : style에 다른 글자가 들어가지 않음

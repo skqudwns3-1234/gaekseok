@@ -27,7 +27,7 @@ import com.boxoffice.dto.WatchRecord;
 import com.boxoffice.dto.WatchRow;
 import com.boxoffice.util.DBUtil;
 
-// 관람 기록 서비스 (FR-12, FR-18, BR-12, BR-13, BR-14)
+// 관람 기록 서비스
 public class WatchService {
 
     // 저장 결과
@@ -61,7 +61,7 @@ public class WatchService {
         return check(day, rating, review, openDt, keepDay, today());
     }
 
-    // 입력 검사 (EX-18) : today를 받아 확인할 때 날짜를 바꿔 볼 수 있음
+    // 입력 검사 : today를 받아 확인할 때 날짜를 바꿔 볼 수 있음
     static WatchForm check(String day, String rating, String review, LocalDate openDt, LocalDate keepDay, LocalDate today) {
         WatchForm form = new WatchForm();
         form.setDay(strip(day));
@@ -131,7 +131,7 @@ public class WatchService {
         }
     }
 
-    // 새 기록 저장 + 그 영화의 찜 지우기 : 함께 성공하거나 함께 실패 (BR-13)
+    // 새 기록 저장 + 그 영화의 찜 지우기 : 함께 성공하거나 함께 실패
     public Saved add(int memberId, String movieCd, WatchForm form) throws SQLException {
         WatchRecord r = toRecord(memberId, form);
         r.setMovieCd(movieCd);
@@ -147,7 +147,7 @@ public class WatchService {
         });
     }
 
-    // 기록 수정 : 관람일·평점·한줄평만, 영화는 DB에 있는 것을 사용 (BR-12)
+    // 기록 수정 : 관람일·평점·한줄평만, 영화는 DB에 있는 것을 사용
     public Saved update(int memberId, int recordId, WatchForm form) throws SQLException {
         WatchRecord r = toRecord(memberId, form);
         r.setRecordId(recordId);
@@ -202,14 +202,14 @@ public class WatchService {
         }
     }
 
-    // 기록 삭제 : 지웠으면 true, 없거나 남의 것이면 false (EX-15)
+    // 기록 삭제 : 지웠으면 true, 없거나 남의 것이면 false
     public boolean delete(int memberId, int recordId) throws SQLException {
         try (Connection conn = DBUtil.getConnection()) {
             return recordDao.delete(conn, memberId, recordId) > 0;
         }
     }
 
-    // 내 기록 한 건 조회 : 없거나 남의 것이면 null (EX-15)
+    // 내 기록 한 건 조회 : 없거나 남의 것이면 null
     public WatchRecord find(int memberId, int recordId) throws SQLException {
         try (Connection conn = DBUtil.getConnection()) {
             return recordDao.findMine(conn, memberId, recordId);
@@ -256,7 +256,7 @@ public class WatchService {
         return result;
     }
 
-    // 개봉 1년 뒤(재개봉일 수 있음)나 개봉일 없는 영화는 그날 10위 안일 때만 일차를 알 수 있음 (FR-18)
+    // 개봉 1년 뒤(재개봉일 수 있음)나 개봉일 없는 영화는 그날 10위 안일 때만 일차를 알 수 있음
     static boolean needsTopDays(LocalDate openDt, LocalDate day, Integer rank) {
         return rank != null && (openDt == null || day.isAfter(openDt.plusYears(1)));
     }

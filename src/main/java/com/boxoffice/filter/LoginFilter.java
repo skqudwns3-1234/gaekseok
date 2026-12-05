@@ -15,7 +15,7 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
 
-// 회원 화면(/my)과 관리자 화면(/admin)을 요청마다 확인하는 필터 (NFR-05)
+// 회원 화면(/my)과 관리자 화면(/admin)을 요청마다 확인하는 필터
 // 서블릿마다 확인하면 하나만 빠뜨려도 뚫리므로 한 곳에서 차단
 @WebFilter({"/my/*", "/admin/*"})
 public class LoginFilter implements Filter {
@@ -41,7 +41,7 @@ public class LoginFilter implements Filter {
             return;
         }
         if (request.getServletPath().startsWith("/admin") && !member.isAdmin()) {
-            response.sendError(HttpServletResponse.SC_FORBIDDEN);  // 관리자가 아니면 403 (EX-14)
+            response.sendError(HttpServletResponse.SC_FORBIDDEN);  // 관리자가 아니면 403
             return;
         }
         // 로그인 회원 정보를 request에 저장 : 회원 서블릿은 이 값을 사용, 처리하는 사이 다른 탭에서 로그아웃해도 사라지지 않음

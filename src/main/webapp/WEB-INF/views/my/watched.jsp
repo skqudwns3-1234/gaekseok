@@ -1,7 +1,7 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 <%@ taglib prefix="c" uri="jakarta.tags.core" %>
 <%--
-  관람 기록 목록 화면 (FR-12, FR-18) : WatchListServlet이 넘겨주는 값
+  관람 기록 목록 화면 : WatchListServlet이 넘겨주는 값
     watch(WatchPage) : DB를 읽었을 때만 / dbError / myFlash : 저장·수정·삭제 뒤 한 번만 보일 안내
   모바일에서는 표의 줄을 칸 나누기(grid)로 바꾸므로 role을 적어 표라는 뜻을 유지
 --%>
