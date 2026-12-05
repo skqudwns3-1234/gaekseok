@@ -17,14 +17,13 @@ import org.json.JSONObject;
 import com.boxoffice.dto.DailyBoxOffice;
 import com.boxoffice.dto.Movie;
 
-/**
- * KOBIS JSON → DTO (01_collect, api-spec C1). 값은 모두 문자열로 오므로 공백 제거·숫자·날짜 변환을 여기 한곳에서 한다.
- * 꼭 있어야 하는 값이 없거나 모양이 다르면 그 날짜 전체를 실패로 본다 (EX-07, BR-05).
- */
+// KOBIS JSON을 DTO로 바꾸는 클래스
+// 값이 모두 문자열로 오므로 공백 제거, 숫자·날짜 변환을 여기 한곳에서 처리
+// 꼭 있어야 하는 값이 없거나 모양이 다르면 그 날짜 전체를 실패로 처리 (EX-07, BR-05)
 public class KobisParser {
 
     private static final int ROWS_PER_DAY = 10;
-    // STRICT가 아니면 20260230을 2026-02-28로 조용히 바꿔 버린다 (R3). STRICT에서는 연도를 uuuu로 적는다
+    // STRICT 사용 : 아니면 20260230을 2026-02-28로 조용히 바꿔 버림. STRICT에서는 연도를 uuuu로 적음
     private static final DateTimeFormatter COMPACT =
             DateTimeFormatter.ofPattern("uuuuMMdd").withResolverStyle(ResolverStyle.STRICT);
 
@@ -43,7 +42,7 @@ public class KobisParser {
         if (list.length() != ROWS_PER_DAY) {
             throw bad("10줄이 아니라 " + list.length() + "줄");
         }
-        // 다른 날짜의 응답을 그날 것으로 저장하지 않게
+        // 다른 날짜의 응답을 그날 것으로 저장하지 않게 확인
         String expected = COMPACT.format(day) + "~" + COMPACT.format(day);
         if (!expected.equals(text(result, "showRange"))) {
             throw bad("요청한 날짜의 응답이 아님");
@@ -77,7 +76,7 @@ public class KobisParser {
             row.setSalesAmt(longOrNull(o, "salesAmt"));
             row.setSalesShare(decimalOrNull(o, "salesShare"));
             row.setSalesAcc(longOrNull(o, "salesAcc"));
-            // 같은 순위는 막지 않는다 — 관객 수가 같으면 실제로 공동 순위가 온다 (E08, 2026-06-24 공동 2위)
+            // 같은 순위는 막지 않음 : 관객 수가 같으면 실제로 공동 순위가 옴 (2026-06-24 공동 2위)
             if (!codes.add(row.getMovieCd())) {
                 throw bad("같은 영화가 두 번 나옴");
             }
@@ -88,7 +87,7 @@ public class KobisParser {
 
     public static Movie parseMovie(JSONObject json, String movieCd) throws KobisException {
         JSONObject o = object(object(json, "movieInfoResult"), "movieInfo");
-        // 없는 영화 코드는 faultInfo 없이 값이 모두 null로 온다 (EX-26, K24)
+        // 없는 영화 코드는 faultInfo 없이 값이 모두 null로 옴 (EX-26)
         if (!movieCd.equals(text(o, "movieCd"))) {
             throw bad("영화 상세가 비어 있거나 다른 영화임");
         }
@@ -104,7 +103,7 @@ public class KobisParser {
         m.setGenres(names(o, "genres", "genreNm"));
         m.setNations(names(o, "nations", "nationNm"));
         m.setDirectors(names(o, "directors", "peopleNm"));
-        // 재개봉 때 다시 심의받아 여러 개가 온다 — 마지막 것 (D14)
+        // 심의 정보는 마지막 것 사용 : 재개봉 때 다시 심의받아 여러 개가 옴
         JSONArray audits = o.optJSONArray("audits");
         if (audits != null && !audits.isEmpty()) {
             JSONObject last = audits.optJSONObject(audits.length() - 1);
@@ -114,7 +113,7 @@ public class KobisParser {
         return m;
     }
 
-    // ---------- 값 하나씩 ----------
+    // 값 하나씩 꺼내는 도우미 메서드
 
     private static JSONObject object(JSONObject o, String name) throws KobisException {
         JSONObject child = o.optJSONObject(name);
@@ -124,7 +123,7 @@ public class KobisParser {
         return child;
     }
 
-    /** 앞뒤 공백을 지우고, 없거나 null이거나 비면 null (EX-28) */
+    // 문자열 값 꺼내기 : 앞뒤 공백 제거, 없거나 null이거나 비면 null (EX-28)
     private static String text(JSONObject o, String name) {
         Object value = o.opt(name);
         if (value == null || JSONObject.NULL.equals(value)) {
@@ -194,7 +193,7 @@ public class KobisParser {
         }
     }
 
-    /** 2026-11-18(박스오피스)과 20261118(상세) 두 형식. 비면 null */
+    // 날짜 값 꺼내기 : 2026-11-18(박스오피스)과 20261118(상세) 두 형식, 비면 null
     private static LocalDate date(JSONObject o, String name) throws KobisException {
         String s = text(o, name);
         if (s == null) {
@@ -207,7 +206,8 @@ public class KobisParser {
         }
     }
 
-    /** 상세의 개봉일은 박스오피스에 개봉일이 없을 때만 쓴다 (D11) — 모양이 이상하면 이것만 비우고 나머지 상세는 살린다 */
+    // 상세의 개봉일 꺼내기 : 박스오피스에 개봉일이 없을 때만 사용
+    // 모양이 이상하면 이것만 비우고 나머지 상세는 살림
     private static LocalDate detailDate(JSONObject o, String name) {
         try {
             return date(o, name);
@@ -216,7 +216,7 @@ public class KobisParser {
         }
     }
 
-    /** 배열에서 이름만, 겹치는 값은 거르고 순서는 지킨다 */
+    // 배열에서 이름만 꺼내기 : 겹치는 값은 거르고 순서는 유지
     private static List<String> names(JSONObject o, String array, String field) {
         Set<String> names = new LinkedHashSet<>();
         JSONArray list = o.optJSONArray(array);

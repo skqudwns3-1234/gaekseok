@@ -1,9 +1,9 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 <%@ taglib prefix="c" uri="jakarta.tags.core" %>
 <%--
-  관람 기록 쓰기·고치기 (05_watch-wish, FR-12). WatchEditServlet이 넘겨주는 값:
-    영화를 골랐을 때 — record(WatchRecord, 번호 0이면 새로 쓰기), form(WatchForm), yearText, openText, minDay, maxDay
-    아직일 때 — q(찾은 글자), found(찾은 수, 안 찾았으면 -1), rows(MovieRow 10편까지) / dbError
+  관람 기록 쓰기·고치기 화면 (FR-12) : WatchEditServlet이 넘겨주는 값
+    영화를 골랐을 때 : record(WatchRecord, 번호 0이면 새로 쓰기), form(WatchForm), yearText, openText, minDay, maxDay
+    아직 안 골랐을 때 : q(찾은 글자), found(찾은 수, 안 찾았으면 -1), rows(MovieRow 10편까지) / dbError
 --%>
 <c:set var="heading" value="${not empty record and record.recordId gt 0 ? '관람 기록 고치기' : '관람 기록 쓰기'}" />
 <c:set var="ctx" value="${pageContext.request.contextPath}" />

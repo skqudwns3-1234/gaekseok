@@ -3,7 +3,7 @@ package com.boxoffice.dto;
 import java.util.ArrayList;
 import java.util.List;
 
-/** 흥행 비교 화면 하나 (06_compare, FR-08). CompareService가 채운다. 고른 영화는 주소(codes)에만 있다 (H1) */
+// 흥행 비교 화면 하나 (FR-08) : CompareService가 채움, 고른 영화는 주소(codes)에만 있음
 public class ComparePage {
 
     public static final int MAX = 3;
@@ -17,12 +17,12 @@ public class ComparePage {
     private List<MovieRow> results = new ArrayList<>();
 
     private final List<CompareRow> nthRows = new ArrayList<>();  // 1·3·7·14·30일차
-    private final List<CompareRow> allRows = new ArrayList<>();  // 1일차부터 — 차트가 읽는 표
+    private final List<CompareRow> allRows = new ArrayList<>();  // 1일차부터, 차트가 읽는 표
     private final List<CompareRow> mileRows = new ArrayList<>();
     private boolean anyMissing;  // 저장되지 않은 날이 있음
     private final List<Example> examples = new ArrayList<>();
 
-    /** 고르기 전에 보여 주는 묶음 (H11) */
+    // 고르기 전에 보여 주는 예시 묶음
     public static class Example {
 
         private final String title;
@@ -52,12 +52,12 @@ public class ComparePage {
         return movies.size() >= MAX;
     }
 
-    /** 비교할 수 있는가 (2편 이상) */
+    // 비교할 수 있는지 (2편 이상)
     public boolean isReady() {
         return movies.size() >= 2;
     }
 
-    /** 빈 칸의 번호 — 고른 뒤 남은 자리 */
+    // 빈 칸의 번호 : 고른 뒤 남은 자리
     public List<Integer> getSlots() {
         List<Integer> slots = new ArrayList<>();
         for (int i = movies.size() + 1; i <= MAX; i++) {
@@ -74,7 +74,7 @@ public class ComparePage {
         return String.join(",", codes);
     }
 
-    /** 빼기 링크용 — 영화마다 그 영화를 뺀 나머지 */
+    // 빼기 링크용 : 영화마다 그 영화를 뺀 나머지
     public List<String> getCodesWithout() {
         List<String> list = new ArrayList<>();
         for (CompareMovie out : movies) {
@@ -89,12 +89,12 @@ public class ComparePage {
         return list;
     }
 
-    /** 담기 링크용 — 지금 고른 것 뒤에 붙일 때 쓰는 앞부분 ("A,B,") */
+    // 담기 링크용 : 지금 고른 것 뒤에 붙일 때 쓰는 앞부분 ("A,B,")
     public String getCodesPrefix() {
         return movies.isEmpty() ? "" : getCodes() + ",";
     }
 
-    /** 차트의 빈 곳이 뜻하는 것 (V3) — 있는 경우만 적는다 */
+    // 차트의 빈 곳이 뜻하는 것 : 있는 경우만 적음
     public String getBlankText() {
         boolean notYet = false;
         for (CompareMovie m : movies) {

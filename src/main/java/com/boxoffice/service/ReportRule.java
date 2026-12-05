@@ -15,10 +15,8 @@ import java.util.Set;
 import com.boxoffice.dto.ReportPage;
 import com.boxoffice.dto.Share;
 
-/**
- * 취향 리포트 계산 (08_report, BR-10·11, RQ7·12·13). DB를 쓰지 않는 계산만 한다.
- * 장르·국가는 영화 1편을 그 수로 나눠 세어 합계가 본 편수와 같다. 감독은 각자 1편.
- */
+// 취향 리포트 계산 (BR-10, BR-11) : DB 없이 계산만 함
+// 장르·국가는 영화 1편을 그 수로 나눠 세어 합계가 본 편수와 같음, 감독은 각자 1편
 public final class ReportRule {
 
     static final String UNKNOWN = GenreShare.UNKNOWN;
@@ -27,7 +25,8 @@ public final class ReportRule {
     private ReportRule() {
     }
 
-    /** 대중을 볼 기간 — 내 기간 중 수집한 기간과 겹치는 부분. 겹치지 않으면 수집 전체 (R1, RQ8). [시작, 끝, 전체였나] */
+    // 대중을 볼 기간 : 내 기간 중 수집한 기간과 겹치는 부분, 겹치지 않으면 수집 전체
+    // 반환 : [시작, 끝, 전체였는지]
     static Object[] publicPeriod(LocalDate first, LocalDate last, LocalDate storedFirst, LocalDate storedLast) {
         if (storedFirst == null) {
             return null;
@@ -40,11 +39,10 @@ public final class ReportRule {
         return new Object[] {from, to, false};
     }
 
-    /**
-     * @param ratings  영화 코드 → 마지막 평점
-     * @param genres   영화 코드 → 장르 (없는 영화는 키가 없음)
-     * @param audience 장르 → 대중 관객 (장르 없는 영화는 빈 글자 키)
-     */
+    // 리포트 만들기
+    // ratings : 영화 코드 → 마지막 평점
+    // genres : 영화 코드 → 장르 (없는 영화는 키가 없음)
+    // audience : 장르 → 대중 관객 (장르 없는 영화는 빈 글자 키)
     static ReportPage build(int records, LocalDate first, LocalDate last, Map<String, BigDecimal> ratings, Map<String, List<String>> genres,
             Map<String, List<String>> nations, Map<String, List<String>> directors, Map<String, Double> audience, Object[] period) {
         ReportPage page = new ReportPage();
@@ -78,7 +76,7 @@ public final class ReportRule {
         rows.sort(Comparator.comparingDouble(Share::getCount).reversed()
                 .thenComparing(Comparator.comparingDouble(Share::getPublicPercent).reversed()).thenComparing(Share::getName));
         page.setTopGenre(topGenre(rows));
-        // 나 또는 대중이 3% 이상인 장르만 줄로, 나머지는 "그 밖" (R6)
+        // 나 또는 대중이 3% 이상인 장르만 줄로, 나머지는 "그 밖"
         page.setGenres(GenreShare.foldRest(rows,
                 row -> row.getMyPercent() >= GenreShare.SHOW_PERCENT || row.getPublicPercent() >= GenreShare.SHOW_PERCENT));
         page.setRestGenres(GenreShare.restCount(page.getGenres()));
@@ -100,7 +98,7 @@ public final class ReportRule {
         return page;
     }
 
-    /** 가장 많이 본 장르 — "미상"은 빼고 고른다. 모두 미상이면 미상 (08 T2) */
+    // 가장 많이 본 장르 : "미상"은 빼고 고름, 모두 미상이면 미상
     static Share topGenre(List<Share> rows) {
         for (Share row : rows) {
             if (!UNKNOWN.equals(row.getName()) && row.getCount() > 0) {
@@ -110,7 +108,7 @@ public final class ReportRule {
         return rows.get(0);
     }
 
-    /** 영화 1편을 값의 수로 나눠 더한다. 값이 없는 영화는 미상 1편 (RQ7·12) */
+    // 영화 1편을 값의 수로 나눠 더하기 : 값이 없는 영화는 미상 1편
     static Map<String, Double> split(Set<String> movies, Map<String, List<String>> values) {
         Map<String, Double> counts = new HashMap<>();
         for (String movie : movies) {

@@ -3,7 +3,7 @@ package com.boxoffice.dto;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 
-/** 영화 찾기 목록 한 줄 (03_movies). 누적 관객은 10위 안에 있던 마지막 날까지의 값이다 */
+// 영화 찾기 목록 한 줄 : 누적 관객은 10위 안에 있던 마지막 날까지의 값
 public class MovieRow {
 
     private static final DateTimeFormatter DAY = DateTimeFormatter.ofPattern("yyyy.MM.dd");
@@ -11,13 +11,13 @@ public class MovieRow {
     private String movieCd;
     private String movieNm;
     private LocalDate openDt;  // 없으면 null
-    private String genres;  // "액션, 드라마". 없으면 null
+    private String genres;  // 예) "액션, 드라마", 없으면 null
     private String nations;
     private int audiAcc;
     private int bestRank;
     private int days;  // 10위 안에 든 날 수
 
-    /** 같은 제목의 다른 영화를 가르는 개봉연도 (BR-18) */
+    // 같은 제목의 다른 영화를 구분하는 개봉연도 (BR-18)
     public String getYearText() {
         return openDt == null ? "미상" : String.valueOf(openDt.getYear());
     }

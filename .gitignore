@@ -22,3 +22,6 @@ api.properties
 
 # KOBIS 응답 원본 — 저장소에 두지 않는다 (api-spec A절, 이용약관). 확인용으로 이 PC에만 둠
 src/test/resources/kobis/
+
+# 프롬프트 기록 : 로컬에만 두고 커밋하지 않음 (P201)
+records/prompt-log.md

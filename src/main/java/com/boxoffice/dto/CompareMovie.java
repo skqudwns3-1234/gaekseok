@@ -9,7 +9,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
-/** 비교하려고 고른 영화 하나 (06_compare). CompareService가 채운다 */
+// 비교하려고 고른 영화 하나 : CompareService가 채움
 public class CompareMovie {
 
     private static final DateTimeFormatter DAY = DateTimeFormatter.ofPattern("yyyy.MM.dd");
@@ -18,7 +18,7 @@ public class CompareMovie {
     private final Movie movie;
     private LocalDate startDay;  // 1일차인 날
     private LocalDate latest;  // 저장된 가장 최근 날
-    private long nowNth;  // latest가 며칠째인가
+    private long nowNth;  // latest가 며칠째인지
     private int audiAcc;
     private boolean reissue;
     private final Map<Integer, TrendRow> byNth = new HashMap<>();  // N일차 → 그날
@@ -46,7 +46,7 @@ public class CompareMovie {
         return movie.getOpenDt() == null ? "개봉일 미상" : DAY.format(movie.getOpenDt()) + " 개봉";
     }
 
-    /** "오늘"이 아니라 저장된 마지막 날 기준이다 */
+    // 기준 문구 : "오늘"이 아니라 저장된 마지막 날 기준
     public String getBasisText() {
         if (nowNth < 1) {
             return "개봉 전";
@@ -58,7 +58,7 @@ public class CompareMovie {
         return String.format("%,d", audiAcc);
     }
 
-    /** 그 일차에 값이 없는 이유 (H7) — 안 온 날 / 저장했는데 10위에 없음 / 저장하지 않아 모름 */
+    // 그 일차에 값이 없는 이유 : 안 온 날 / 저장했는데 10위에 없음 / 저장하지 않아 모름
     public String whyEmpty(int nth) {
         LocalDate day = startDay.plusDays(nth - 1);
         if (day.isAfter(latest)) {

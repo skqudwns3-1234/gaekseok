@@ -1,6 +1,6 @@
 package com.boxoffice.dto;
 
-/** 가입 입력값과 칸별 안내 (04_member). 비밀번호는 담지 않는다 — 오류 때 칸을 비워야 한다 (EX-16) */
+// 가입 입력값과 칸별 안내 : 비밀번호는 담지 않음, 오류 때 칸을 비워야 하기 때문 (EX-16)
 public class JoinForm {
 
     private String loginId = "";

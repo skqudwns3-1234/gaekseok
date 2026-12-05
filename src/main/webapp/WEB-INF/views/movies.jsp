@@ -1,9 +1,9 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 <%@ taglib prefix="c" uri="jakarta.tags.core" %>
 <%--
-  영화 찾기 (03_movies, FR-06). MovieListServlet이 넘겨주는 값:
-    list(MovieListPage) — DB를 읽었을 때만 / dbError — 못 읽었을 때만
-  조건은 모두 주소에 남는다 (GET) — 새로고침·공유해도 같은 결과 (AC-06-2).
+  영화 찾기 화면 (FR-06) : MovieListServlet이 넘겨주는 값
+    list(MovieListPage) : DB를 읽었을 때만 / dbError : 못 읽었을 때만
+  조건은 모두 주소에 남음 (GET) : 새로고침하거나 공유해도 같은 결과
 --%>
 <c:set var="ctx" value="${pageContext.request.contextPath}" />
 <jsp:include page="/WEB-INF/views/common/header.jsp">

@@ -1,9 +1,9 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 <%@ taglib prefix="c" uri="jakarta.tags.core" %>
 <%--
-  공통 오류 화면 (0-6, R1). web.xml의 error-page가 403·404·400·405·500과 잡지 않은 예외를 여기로 보낸다.
-  Tomcat이 request에 담아 주는 값 중 상태 코드만 쓴다. 예외 이름·메시지·주소는 화면에 내지 않는다
-  (원인은 서버 로그에서 본다 — EX-22, 체크리스트 2.9).
+  공통 오류 화면 : web.xml의 error-page가 403, 404, 400, 405, 500과 잡지 않은 예외를 여기로 보냄
+  Tomcat이 request에 담아 주는 값 중 상태 코드만 사용, 예외 이름·메시지·주소는 화면에 내지 않음
+  원인은 서버 로그에서 확인 (EX-22)
 --%>
 <c:set var="code" value="${requestScope['jakarta.servlet.error.status_code']}" />
 <c:if test="${empty code}"><c:set var="code" value="500" /></c:if>

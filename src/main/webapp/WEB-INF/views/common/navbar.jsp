@@ -1,21 +1,20 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 <%@ taglib prefix="c" uri="jakarta.tags.core" %>
 <%--
-  공통 두 줄 머리 (0-4, 시안 Home3·HomeMobile3).
-  1줄: 글자 로고 · 검색창 · 내 메뉴 / 2줄: 주 메뉴 4개.
-  사용:
+  공통 두 줄 머리
+  1줄 : 글자 로고, 검색창, 내 메뉴 / 2줄 : 주 메뉴 4개
+  사용 방법 :
     <jsp:include page="/WEB-INF/views/common/navbar.jsp">
-      <jsp:param name="menu" value="boxoffice" />   (boxoffice · movies · compare · stats 중 하나, 없으면 강조 없음)
+      <jsp:param name="menu" value="boxoffice" />   (boxoffice, movies, compare, stats 중 하나, 없으면 강조 없음)
     </jsp:include>
-  로그인 여부는 세션 속성 loginMember(LoginMember)로 판단한다 (P082, 04_member). 메뉴를 숨기는 것은 편의일 뿐, 막는 것은 LoginFilter다.
-  주소는 spec/00_overview 임시 주소 — api-spec B절에서 확정.
+  로그인 여부는 세션 속성 loginMember(LoginMember)로 판단 : 메뉴를 숨기는 것은 편의일 뿐, 실제로 막는 것은 LoginFilter
 --%>
 <c:set var="ctx" value="${pageContext.request.contextPath}" />
 <header class="gs-header">
   <div class="container gs-container gs-top d-flex flex-wrap align-items-center">
     <a class="gs-logo" href="${ctx}/">객석</a>
 
-    <%-- 모바일에서만 보이는 버튼: 검색창·내 메뉴를 펼친다 --%>
+    <%-- 모바일에서만 보이는 버튼 : 검색창, 내 메뉴 펼치기 --%>
     <div class="d-flex d-lg-none ms-auto">
       <button type="button" class="gs-icon-btn" data-bs-toggle="collapse" data-bs-target="#gsSearch"
               aria-controls="gsSearch" aria-expanded="false" aria-label="영화 검색 열기">
@@ -27,7 +26,7 @@
       </button>
     </div>
 
-    <%-- 검색창: 큰 화면에서는 늘 보이고(d-lg-flex), 작은 화면에서는 버튼으로 펼친다(collapse) --%>
+    <%-- 검색창 : 큰 화면에서는 늘 보이고(d-lg-flex), 작은 화면에서는 버튼으로 펼침(collapse) --%>
     <form id="gsSearch" class="collapse d-lg-flex gs-search" role="search" action="${ctx}/movies" method="get">
       <label for="gsQ" class="visually-hidden">영화 제목 검색</label>
       <div class="input-group gs-search-box">

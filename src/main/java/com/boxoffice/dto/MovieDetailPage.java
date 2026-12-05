@@ -5,7 +5,7 @@ import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.List;
 
-/** 영화 상세 화면 하나 (03_movies, FR-07). MovieService가 채운다 */
+// 영화 상세 화면 하나 (FR-07) : MovieService가 채움
 public class MovieDetailPage {
 
     private static final DateTimeFormatter DAY = DateTimeFormatter.ofPattern("yyyy.MM.dd");
@@ -13,23 +13,23 @@ public class MovieDetailPage {
     private Movie movie;
     private LocalDate latestStored;  // 저장된 가장 최근 날
     private List<TrendRow> trend = new ArrayList<>();
-    private List<Milestone> milestones = new ArrayList<>();  // 관객 돌파 (06_compare)
+    private List<Milestone> milestones = new ArrayList<>();  // 관객 돌파
 
     private int audiAcc;
     private int bestRank;
     private int days;
     private int maxScreens;
-    private Integer nowRank;  // 저장된 가장 최근 날의 순위. 10위 밖이면 null
+    private Integer nowRank;  // 저장된 가장 최근 날의 순위, 10위 밖이면 null
     private LocalDate lastTopDay;  // 마지막으로 10위 안에 든 날
-    private String heroDayText;  // 개봉 12일차 · 재개봉 4일차. 지금 10위 안일 때만
+    private String heroDayText;  // 예) 개봉 12일차 · 재개봉 4일차, 지금 10위 안일 때만
     private boolean reissue;
 
-    /** 지금 10위 안이면 "지금 5위", 아니면 "마지막 10위 안 2026.09.22" (F11) */
+    // 지금 상태 글자 : 10위 안이면 "지금 5위", 아니면 "마지막 10위 안 2026.09.22"
     public String getStateText() {
         return nowRank != null ? "지금 " + nowRank + "위" : "마지막 10위 안 " + DAY.format(lastTopDay);
     }
 
-    /** 제목 아래 정보. 없는 값은 빠진다 (M12) */
+    // 제목 아래 정보 : 없는 값은 제외
     public List<String> getInfos() {
         List<String> infos = new ArrayList<>();
         if (!movie.getDirectors().isEmpty()) {
@@ -56,7 +56,7 @@ public class MovieDetailPage {
         return DAY.format(latestStored) + " 기준 · 10위 안에 있던 날의 기록" + (reissue ? " · 누적은 첫 개봉 때 포함" : "");
     }
 
-    /** 저장되지 않은 날이 낀 구간이 있는가 — 차트의 빈 곳을 "10위 밖"이라고만 할 수 없다 (T2) */
+    // 저장되지 않은 날이 낀 구간이 있는지 : 있으면 차트의 빈 곳을 "10위 밖"이라고만 할 수 없음
     public boolean isAnyUnknown() {
         for (TrendRow row : trend) {
             if (row.isGap() && row.isUnknown()) {

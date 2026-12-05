@@ -1,9 +1,9 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 <%@ taglib prefix="c" uri="jakarta.tags.core" %>
 <%--
-  날짜별 박스오피스 (02_boxoffice, FR-04). BoxOfficeServlet이 넘겨주는 값:
-    box(BoxOfficePage) — DB를 읽었을 때만 / dbError — 못 읽었을 때만
-  box.rows가 비면 box.emptyTitle·emptyText를 보여 준다 (자료 없음·못 받음·받는 중).
+  날짜별 박스오피스 화면 (FR-04) : BoxOfficeServlet이 넘겨주는 값
+    box(BoxOfficePage) : DB를 읽었을 때만 / dbError : 못 읽었을 때만
+  box.rows가 비면 box.emptyTitle, emptyText 표시 (자료 없음 / 못 받음 / 받는 중)
 --%>
 <c:set var="ctx" value="${pageContext.request.contextPath}" />
 <jsp:include page="/WEB-INF/views/common/header.jsp">
@@ -78,7 +78,7 @@
 </main>
 
 <script>
-  // 처음 여는 날짜는 KOBIS에서 받아 오느라 몇 초 걸린다. 0.3초 넘게 걸릴 때만 불러오는 중이라고 알린다 (I02와 같은 방식)
+  // 불러오는 중 안내 : 처음 여는 날짜는 KOBIS에서 받아 오느라 몇 초 걸리므로 0.3초 넘게 걸릴 때만 표시 (수집 화면과 같은 방식)
   (function () {
     var form = document.getElementById('dateForm');
     if (!form) {
@@ -90,8 +90,8 @@
     var unlock = null;
     var locked = false;
 
-    // 이미 부르는 중이면 또 보내지 않는다 — 두 번째 요청은 "받는 중이에요"를 받아 그 화면이 보이게 된다 (S2).
-    // 브라우저의 중지를 눌러 화면이 그대로 남을 수 있으므로 15초 뒤에는 풀어 준다
+    // 이미 부르는 중이면 또 보내지 않음 : 두 번째 요청은 "받는 중이에요"를 받아 그 화면이 보이게 됨
+    // 브라우저의 중지를 눌러 화면이 그대로 남을 수 있으므로 15초 뒤에는 풀기
     function lock(event) {
       if (locked) {
         event.preventDefault();
@@ -105,7 +105,7 @@
     function start(day) {
       clearTimeout(timer);
       timer = setTimeout(function () {
-        // 지난 안내가 남아 있으면 이번 것도 안 되는 것처럼 보인다
+        // 지난 안내가 남아 있으면 이번 것도 안 되는 것처럼 보임
         document.querySelectorAll('#notice, #emptyBox').forEach(function (el) {
           el.hidden = true;
         });
@@ -133,7 +133,7 @@
     });
     form.querySelectorAll('a[data-day]').forEach(function (link) {
       link.addEventListener('click', function (event) {
-        // 새 탭·새 창으로 여는 것은 이 화면이 바뀌지 않으므로 알리지 않는다
+        // 새 탭·새 창으로 여는 것은 이 화면이 바뀌지 않으므로 알리지 않음
         if (event.button === 0 && !event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey) {
           if (lock(event)) {
             start(link.dataset.day);
@@ -141,7 +141,7 @@
         }
       });
     });
-    // 끝나면 새 화면으로 바뀐다. 뒤로 가기로 옛 화면에 돌아왔을 때도 지운다
+    // 끝나면 새 화면으로 바뀜, 뒤로 가기로 옛 화면에 돌아왔을 때도 지움
     window.addEventListener('pageshow', end);
   })();
 </script>

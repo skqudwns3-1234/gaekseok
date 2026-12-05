@@ -21,18 +21,16 @@ import com.boxoffice.dto.DailyBoxOffice;
 import com.boxoffice.dto.FillResult;
 import com.boxoffice.dto.Movie;
 
-/**
- * 수집 흐름 확인 (01_collect 전체 점검, P112–P114). Eclipse에서 Run As → Java Application.
- *
- * DB도 KOBIS도 쓰지 않으므로 몇 번이든 다시 돌릴 수 있다. CollectServiceCheck는 실제 DB에 처음 저장할 때 한 번만 돌릴 수 있어서,
- * 멈춤·건너뜀·연속 실패 같은 흐름은 여기서 본다.
- */
+// 수집 흐름 확인
+// 실행 : Eclipse에서 Run As → Java Application
+// DB도 KOBIS도 쓰지 않으므로 몇 번이든 다시 실행 가능
+// CollectServiceCheck는 실제 DB에 처음 저장할 때 한 번만 실행할 수 있으므로, 중단·건너뜀·연속 실패 같은 흐름은 여기서 확인
 public class CollectFlowCheck {
 
     private static int failures = 0;
 
     public static void main(String[] args) throws Exception {
-        // R1: 낮 12시 경계
+        // 낮 12시 경계
         lastDay("R1 자정", "2026-11-30T00:00:00", "2026-11-28");
         lastDay("R1 낮 12시 직전", "2026-11-30T11:59:59.999999999", "2026-11-28");
         lastDay("R1 낮 12시", "2026-11-30T12:00:00", "2026-11-29");
@@ -40,7 +38,7 @@ public class CollectFlowCheck {
         lastDay("R1 새해 첫날 오전", "2026-01-01T00:10:00", "2025-12-30");
         lastDay("R1 3월 1일 오후", "2026-03-01T15:00:00", "2026-02-28");
 
-        // R2: 받을 수 있는 범위 밖이면 부르지 않는다
+        // 받을 수 있는 범위 밖이면 부르지 않음
         LocalDate first = CollectService.FIRST_DAY;
         LocalDate last = CollectService.lastDay();
         refused("R2 2024-12-31부터", LocalDate.of(2024, 12, 31), first.plusDays(3));
@@ -58,13 +56,13 @@ public class CollectFlowCheck {
 
         recent();
 
-        // X3: 하루만 실패하면 나머지는 계속
+        // 하루만 실패하면 나머지는 계속
         Fake f = new Fake();
         f.client.failDays.put("20260602", KobisException.Kind.NETWORK);
         CollectResult r = f.collect(day(1), day(5));
         check("X3 하루만 실패 " + text(r), r.getSavedDays() == 4 && r.getFailedDays() == 1 && r.getStopReason() == null);
 
-        // X4: 연속 3일이면 멈춤, 중간에 성공하면 다시 센다
+        // 연속 3일이면 중단, 중간에 성공하면 다시 셈
         f = new Fake();
         for (int d = 2; d <= 9; d++) {
             f.client.failDays.put("2026060" + d, KobisException.Kind.NETWORK);
@@ -78,7 +76,7 @@ public class CollectFlowCheck {
         r = f.collect(day(1), day(6));
         check("X4 사이에 성공하면 멈추지 않음 " + text(r), r.getSavedDays() == 2 && r.getFailedDays() == 4 && r.getStopReason() == null);
 
-        // X2·X5: 키·faultInfo는 바로 멈춤
+        // 키·faultInfo 오류는 바로 중단
         for (KobisException.Kind kind : new KobisException.Kind[] {KobisException.Kind.KEY, KobisException.Kind.FAULT, KobisException.Kind.CONFIG}) {
             f = new Fake();
             f.client.failDays.put("20260602", kind);
@@ -86,21 +84,21 @@ public class CollectFlowCheck {
             check("X2·X5 " + kind + "는 바로 멈춤 " + text(r), r.getSavedDays() == 1 && r.getNotTriedDays() == 3 && r.getStopReason() != null);
         }
 
-        // X11: 이미 있는 날은 부르지 않음
+        // 이미 있는 날은 부르지 않음
         f = new Fake();
         f.stored.add(day(1));
         f.stored.add(day(3));
         r = f.collect(day(1), day(3));
         check("X11 있는 날은 건너뜀 " + text(r), r.getSavedDays() == 1 && r.getSkippedDays() == 2 && f.client.dailyCalls == 1);
 
-        // R5: 상세 연결이 3번 이어서 끊기면 남은 상세는 시도하지 않고, 박스오피스는 계속 저장
+        // 상세 연결이 3번 이어서 끊기면 남은 상세는 시도하지 않고, 박스오피스는 계속 저장
         f = new Fake();
         f.client.failAllDetails = KobisException.Kind.NETWORK;
         r = f.collect(day(1), day(4));
         check("R5 상세만 멈춤 " + text(r), r.getSavedDays() == 4 && f.client.movieCalls == 3 && r.getFailedDetails() == 3 && r.isDetailsStopped() && r.getStopReason() == null);
         check("R5 기록에도 남음", r.toLogMessage().contains("남은 상세는 시도 안 함"));
 
-        // 상세 실패가 두 번이면 계속, 성공하면 다시 센다
+        // 상세 실패가 두 번이면 계속, 성공하면 다시 셈
         f = new Fake();
         f.client.failFirstDetails = 2;
         r = f.collect(day(1), day(1));
@@ -112,13 +110,13 @@ public class CollectFlowCheck {
         r = f.collect(day(1), day(1));
         check("상세 내용 문제는 다 시도 " + text(r), f.client.movieCalls == 10 && r.getFailedDetails() == 10 && !r.isDetailsStopped());
 
-        // 상세에서 호출 제한(FAULT)이면 전체를 멈추고, R5 문구는 나오지 않음
+        // 상세에서 호출 제한(FAULT)이면 전체를 중단하고, 상세 중단 문구는 나오지 않음
         f = new Fake();
         f.client.failAllDetails = KobisException.Kind.FAULT;
         r = f.collect(day(1), day(4));
         check("X5 상세에서 거절되면 전체 멈춤 " + text(r), r.getSavedDays() == 1 && r.getNotTriedDays() == 3 && r.getStopReason() != null && !r.isDetailsStopped());
 
-        // BR-04: 예전에 실패한 상세는 관리자 수집에서만 다시
+        // 예전에 실패한 상세는 관리자 수집에서만 다시 시도 (BR-04)
         f = new Fake();
         f.oldWithoutDetail.add("20990001");
         f.stored.add(day(1));
@@ -131,7 +129,7 @@ public class CollectFlowCheck {
         f.stored.add(day(1));
         check("자동 보충 — 있는 날은 기록도 없음", f.fillDay(day(1)) == FillResult.ALREADY && f.logs == 0);
 
-        // E3: 실패하면 10분 동안 다시 부르지 않는다
+        // 실패하면 10분 동안 다시 부르지 않음
         f = new Fake();
         f.client.failDays.put("20260601", KobisException.Kind.NETWORK);
         check("E3 연결 실패", f.fillDay(day(1)) == FillResult.FAILED && f.client.dailyCalls == 1 && f.logs == 1);
@@ -170,7 +168,7 @@ public class CollectFlowCheck {
         r = f.collect(day(1), day(1));
         check("X12 다른 쪽이 먼저 저장했으면 건너뜀", r.getSkippedDays() == 1 && r.getSavedDays() == 0);
 
-        // X14: 예상 못 한 예외 뒤에도 다시 수집할 수 있음
+        // 예상 못 한 예외 뒤에도 다시 수집할 수 있음
         f = new Fake();
         f.explode = true;
         try {
@@ -180,7 +178,7 @@ public class CollectFlowCheck {
             check("X14 예외 뒤 다음 수집이 됨", new Fake().collect(day(1), day(1)).getSavedDays() == 1);
         }
 
-        // X13: 동시에 두 번
+        // 동시에 두 번
         Fake slow = new Fake();
         slow.client.started = new CountDownLatch(1);
         slow.client.release = new CountDownLatch(1);
@@ -214,8 +212,8 @@ public class CollectFlowCheck {
         System.out.println(failures == 0 ? "== 모두 통과 ==" : "== 실패 " + failures + "개 ==");
     }
 
-    /** DB 대신 기억만 하는 서비스 */
-    /** S1 기본 화면: 마지막 날 + 최근 7일의 빈 날 (U1~U8) */
+    // DB 대신 기억만 하는 서비스
+    // 기본 화면 : 마지막 날 + 최근 7일의 빈 날
     private static void recent() throws SQLException {
         LocalDate first = day(1);
         LocalDate end = day(20);
@@ -347,7 +345,7 @@ public class CollectFlowCheck {
         }
     }
 
-    /** KOBIS 대신 만든 응답을 돌려주는 클라이언트. 날마다 다른 영화 10편 */
+    // KOBIS 대신 만든 응답을 돌려주는 클라이언트 : 날마다 다른 영화 10편
     private static class FakeClient extends KobisClient {
         final java.util.Map<String, KobisException.Kind> failDays = new java.util.HashMap<>();
         KobisException.Kind failAllDetails;

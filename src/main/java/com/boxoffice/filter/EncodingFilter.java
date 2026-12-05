@@ -10,13 +10,10 @@ import jakarta.servlet.ServletResponse;
 import jakarta.servlet.annotation.WebFilter;
 import jakarta.servlet.http.HttpServletResponse;
 
-/**
- * 모든 요청·응답을 UTF-8로 맞추는 필터 (0-4).
- *
- * 요청이 Servlet·JSP에 닿기 전에 먼저 지나간다. 서블릿마다 setCharacterEncoding을 적지 않아도 되고,
- * 서버(Tomcat) 설정이 달라도 폼으로 보낸 한글이 깨지지 않는다.
- * 응답 형식(contentType)은 건드리지 않는다 — 바꾸면 CSS·JS 파일도 HTML로 보내져 깨진다.
- */
+// 모든 요청·응답을 UTF-8로 맞추는 필터
+// 요청이 Servlet·JSP에 닿기 전에 먼저 지나감 : 서블릿마다 setCharacterEncoding을 적지 않아도 됨
+// 서버(Tomcat) 설정이 달라도 폼으로 보낸 한글이 깨지지 않음
+// 응답 형식(contentType)은 건드리지 않음 : 바꾸면 CSS·JS 파일도 HTML로 보내져 깨짐
 @WebFilter("/*")
 public class EncodingFilter implements Filter {
 
@@ -25,12 +22,12 @@ public class EncodingFilter implements Filter {
     @Override
     public void doFilter(ServletRequest request, ServletResponse response, FilterChain chain)
             throws IOException, ServletException {
-        // 값을 처음 꺼내기(getParameter) 전에 정해야 효과가 있다 — 그래서 맨 앞 필터에서
+        // 한글 데이터 처리 : 값을 처음 꺼내기(getParameter) 전에 정해야 효과가 있어 맨 앞 필터에서 처리
         request.setCharacterEncoding(ENCODING);
         response.setCharacterEncoding(ENCODING);
 
-        // 주소 글자가 깨져 있으면(?q=%zz) 값을 처음 꺼내는 곳에서 예외가 난다. JSP 안에서 나면 500이 되므로
-        // 여기서 먼저 꺼내 보고, 깨졌으면 보낸 쪽 잘못(400)으로 끝낸다 (02 전체 점검 S9)
+        // 깨진 주소 글자(?q=%zz) 미리 확인 : 값을 처음 꺼내는 곳에서 예외가 나고, JSP 안에서 나면 500이 됨
+        // 그래서 여기서 먼저 꺼내 보고, 깨졌으면 보낸 쪽 잘못(400)으로 끝냄
         try {
             request.getParameterMap();
         } catch (IllegalStateException e) {
@@ -38,7 +35,7 @@ public class EncodingFilter implements Filter {
             return;
         }
 
-        // 다음 단계(다른 필터 → Servlet·JSP)로 넘긴다. 빠뜨리면 모든 화면이 빈 화면이 된다
+        // 다음 단계(다른 필터 → Servlet·JSP)로 넘기기 : 빠뜨리면 모든 화면이 빈 화면이 됨
         chain.doFilter(request, response);
     }
 }

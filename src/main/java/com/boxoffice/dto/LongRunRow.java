@@ -3,7 +3,7 @@ package com.boxoffice.dto;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 
-/** 롱런 한 줄 (09_stats) — 고른 기간에 10위 안이던 날 수 */
+// 롱런 한 줄 : 고른 기간에 10위 안이던 날 수
 public class LongRunRow {
 
     private static final DateTimeFormatter DAY = DateTimeFormatter.ofPattern("yyyy.MM.dd");
@@ -15,9 +15,9 @@ public class LongRunRow {
     private LocalDate firstDay;  // 고른 기간 안에서 처음·마지막 10위 날
     private LocalDate lastDay;
     private int audiAcc;  // 10위 안 마지막 날까지의 누적 관객
-    private LocalDate firstTopDay;  // 저장된 자료 전체에서 처음 10위에 든 날 — 재개봉 판단 (BR-06)
+    private LocalDate firstTopDay;  // 저장된 자료 전체에서 처음 10위에 든 날 : 재개봉 판단에 사용 (BR-06)
     private boolean reissue;
-    private boolean before;  // 저장을 시작한 날 이미 10위 안 — 그 앞의 일수를 모름 (V6)
+    private boolean before;  // 저장을 시작한 날 이미 10위 안 : 그 앞의 일수를 모름
 
     public String getYearText() {
         return openDt == null ? "미상" : String.valueOf(openDt.getYear());

@@ -3,7 +3,7 @@ package com.boxoffice.dto;
 import java.math.BigDecimal;
 import java.time.LocalDate;
 
-/** 관람 기록 입력값과 칸별 안내 (05_watch-wish). 적은 글자를 그대로 담아 두었다가 오류 때 다시 보여 준다 (EX-18) */
+// 관람 기록 입력값과 칸별 안내 : 적은 글자를 그대로 담아 두었다가 오류 때 다시 표시 (EX-18)
 public class WatchForm {
 
     private String day = "";
@@ -13,7 +13,7 @@ public class WatchForm {
     private String ratingError;
     private String reviewError;
 
-    // 검사를 통과한 값 — 저장할 때는 이것만 쓴다
+    // 검사를 통과한 값 : 저장할 때는 이것만 사용
     private LocalDate dayValue;
     private BigDecimal ratingValue;
     private String reviewValue;  // 없으면 null

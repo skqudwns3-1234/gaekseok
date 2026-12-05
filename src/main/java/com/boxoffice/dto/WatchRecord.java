@@ -3,14 +3,14 @@ package com.boxoffice.dto;
 import java.math.BigDecimal;
 import java.time.LocalDate;
 
-/** watch_records 한 줄 (05_watch-wish). 영화 제목·개봉일은 수정·삭제 화면에 쓰려고 같이 읽는다 */
+// watch_records 한 줄 : 영화 제목·개봉일은 수정·삭제 화면에 쓰려고 같이 조회
 public class WatchRecord {
 
     private int recordId;
     private int memberId;
     private String movieCd;
     private LocalDate watchedOn;
-    private BigDecimal rating;  // 1.0~5.0. double이면 3.3이 정확히 담기지 않아 BigDecimal
+    private BigDecimal rating;  // 1.0~5.0, double이면 3.3이 정확히 담기지 않아 BigDecimal
     private String review;  // 없으면 null
 
     private String movieNm;

@@ -8,7 +8,7 @@ import java.sql.Statement;
 
 import com.boxoffice.dto.Member;
 
-/** members (04_member). 연결은 서비스에서 받는다 */
+// members 테이블 DAO : 연결은 서비스에서 받음
 public class MemberDao {
 
     private static final String BY_LOGIN_ID =
@@ -16,10 +16,10 @@ public class MemberDao {
 
     private static final String LOCK = "SELECT member_id FROM members WHERE member_id = ? FOR UPDATE";
 
-    // role은 적지 않는다 — 가입은 늘 DB 기본값 USER (BR-15)
+    // role은 적지 않음 : 가입은 늘 DB 기본값 USER (BR-15)
     private static final String INSERT = "INSERT INTO members (login_id, password_hash, nickname) VALUES (?, ?, ?)";
 
-    /** 회원 줄을 트랜잭션이 끝날 때까지 잠근다 — 같은 회원의 저장은 한 번에 하나씩 (05 Y6). 회원이 없으면 false */
+    // 회원 줄을 트랜잭션이 끝날 때까지 잠금 : 같은 회원의 저장은 한 번에 하나씩, 회원이 없으면 false
     public boolean lock(Connection conn, int memberId) throws SQLException {
         try (PreparedStatement ps = conn.prepareStatement(LOCK)) {
             ps.setInt(1, memberId);
@@ -29,7 +29,8 @@ public class MemberDao {
         }
     }
 
-    /** 없으면 null. DB는 대소문자를 구분하지 않으므로 같은 글자인지는 서비스가 다시 본다 */
+    // 아이디로 회원 조회 : 없으면 null
+    // DB는 대소문자를 구분하지 않으므로 같은 글자인지는 서비스가 다시 확인
     public Member findByLoginId(Connection conn, String loginId) throws SQLException {
         try (PreparedStatement ps = conn.prepareStatement(BY_LOGIN_ID)) {
             ps.setString(1, loginId);
@@ -48,7 +49,7 @@ public class MemberDao {
         }
     }
 
-    /** @return 새 회원 번호. 아이디가 이미 있으면 SQLException (오류 번호 1062) */
+    // 회원 추가 : 새 회원 번호 반환, 아이디가 이미 있으면 SQLException (오류 번호 1062)
     public int insert(Connection conn, Member member) throws SQLException {
         try (PreparedStatement ps = conn.prepareStatement(INSERT, Statement.RETURN_GENERATED_KEYS)) {
             ps.setString(1, member.getLoginId());

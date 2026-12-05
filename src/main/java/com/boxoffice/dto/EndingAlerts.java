@@ -3,18 +3,18 @@ package com.boxoffice.dto;
 import java.util.ArrayList;
 import java.util.List;
 
-/** 홈의 "곧 내려갈 수 있는 찜한 영화" 카드 (07_ending-alert, AC-05-2). 종료 임박인 것만 담는다 */
+// 홈의 "곧 내려갈 수 있는 찜한 영화" 카드 (FR-14) : 종료 임박인 것만 담음
 public class EndingAlerts {
 
-    /** 홈에 보이는 수 (Z8) */
+    // 홈에 보이는 수
     public static final int MAX = 3;
 
     private List<WishRow> items = new ArrayList<>();  // 급한 순, 많아야 MAX편
-    private int total;  // 종료 임박 전체 수 — 제목 옆 숫자
-    private String basisText = "";  // 12.01 박스오피스 기준
+    private int total;  // 종료 임박 전체 수 : 제목 옆 숫자
+    private String basisText = "";  // 예) 12.01 박스오피스 기준
     private String staleText = "";  // 오래된 자료일 때만
 
-    /** 홈에 다 못 보여 "모두 보기"가 필요한가 */
+    // 홈에 다 못 보여 "모두 보기"가 필요한지
     public boolean isMore() {
         return total > items.size();
     }

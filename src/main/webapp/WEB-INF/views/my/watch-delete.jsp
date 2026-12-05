@@ -1,7 +1,8 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 <%@ taglib prefix="c" uri="jakarta.tags.core" %>
 <%--
-  관람 기록 지우기 확인 (05_watch-wish, Y7). WatchDeleteServlet이 넘겨주는 값: record, dayText, yearText / dbError
+  관람 기록 삭제 확인 화면 (FR-12) : WatchDeleteServlet이 넘겨주는 값
+    record, dayText, yearText / dbError
 --%>
 <c:set var="ctx" value="${pageContext.request.contextPath}" />
 <jsp:include page="/WEB-INF/views/common/header.jsp">

@@ -6,10 +6,10 @@ import com.boxoffice.dto.JoinForm;
 import com.boxoffice.dto.LoginMember;
 import com.boxoffice.dto.Member;
 
-/**
- * 회원 규칙 확인 (04_member). Eclipse에서 Run As → Java Application.
- * DB를 쓰지 않으므로 몇 번이든 다시 돌릴 수 있다. 여기의 비밀번호는 시험용 글자일 뿐 실제 회원의 것이 아니다.
- */
+// 회원 규칙 확인
+// 실행 : Eclipse에서 Run As → Java Application
+// DB를 쓰지 않으므로 몇 번이든 다시 실행 가능
+// 여기의 비밀번호는 시험용 글자일 뿐 실제 회원의 것이 아님
 public class MemberCheck {
 
     private static int failures = 0;

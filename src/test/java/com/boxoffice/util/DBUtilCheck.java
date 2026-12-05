@@ -8,13 +8,11 @@ import java.sql.Statement;
 import java.time.LocalDate;
 import java.time.ZoneId;
 
-/**
- * DBUtil 연결 확인 (0-3). Eclipse에서 Run As → Java Application.
- * 데이터를 쓰거나 지우지 않고 읽기만 한다. 0-5 Servlet이 생기기 전에 연결 층만 따로 검증한다.
- *
- * [1] SELECT 1  [2] 한글·이모지 주고받기  [3] 표 9개와 COMMENT 한글
- * [4] 날짜(DB 오늘 = Java 오늘, LocalDate 왕복)  [5] 연결 문자셋·시간대
- */
+// DBUtil 연결 확인
+// 실행 : Eclipse에서 Run As → Java Application
+// 데이터를 쓰거나 지우지 않고 읽기만 함, 서블릿이 생기기 전에 연결 계층만 따로 검증
+// [1] SELECT 1  [2] 한글·이모지 주고받기  [3] 테이블 9개와 COMMENT 한글
+// [4] 날짜(DB 오늘 = Java 오늘, LocalDate 왕복)  [5] 연결 문자셋·시간대
 public class DBUtilCheck {
 
     private static int failures = 0;
@@ -44,7 +42,7 @@ public class DBUtilCheck {
                 }
             }
 
-            // [3] 지금 DB의 표 개수와 COMMENT(001_init.sql에 한글로 적은 설명)
+            // [3] 지금 DB의 테이블 개수와 COMMENT(001_init.sql에 한글로 적은 설명)
             String tableSql = "SELECT TABLE_NAME, TABLE_COMMENT FROM information_schema.TABLES "
                     + "WHERE TABLE_SCHEMA = DATABASE() ORDER BY TABLE_NAME";
             int tables = 0;
@@ -57,7 +55,7 @@ public class DBUtilCheck {
             }
             check("[3] 표 개수 9", tables == 9, String.valueOf(tables));
 
-            // [4] 날짜: DB의 오늘과 Java의 오늘(Asia/Seoul)이 같은지, LocalDate가 하루 밀리지 않고 왕복하는지
+            // [4] 날짜 : DB의 오늘과 Java의 오늘(Asia/Seoul)이 같은지, LocalDate가 하루 밀리지 않고 왕복하는지
             LocalDate javaToday = LocalDate.now(ZoneId.of("Asia/Seoul"));
             try (Statement st = conn.createStatement();
                  ResultSet rs = st.executeQuery("SELECT CURDATE()")) {

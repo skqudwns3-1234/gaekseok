@@ -1,9 +1,9 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 <%@ taglib prefix="c" uri="jakarta.tags.core" %>
 <%--
-  관람 기록 목록 (05_watch-wish, FR-12·18). WatchListServlet이 넘겨주는 값:
-    watch(WatchPage) — DB를 읽었을 때만 / dbError / myFlash — 저장·수정·삭제 뒤 한 번만 보일 안내
-  모바일에서는 표의 줄을 칸 나누기(grid)로 바꾸므로 role을 적어 표라는 뜻이 남게 한다.
+  관람 기록 목록 화면 (FR-12, FR-18) : WatchListServlet이 넘겨주는 값
+    watch(WatchPage) : DB를 읽었을 때만 / dbError / myFlash : 저장·수정·삭제 뒤 한 번만 보일 안내
+  모바일에서는 표의 줄을 칸 나누기(grid)로 바꾸므로 role을 적어 표라는 뜻을 유지
 --%>
 <c:set var="ctx" value="${pageContext.request.contextPath}" />
 <jsp:include page="/WEB-INF/views/common/header.jsp">
@@ -19,7 +19,7 @@
       <a href="${ctx}/my/wish">보고 싶은 영화</a>
       <a href="${ctx}/my/report">취향 리포트</a>
     </nav>
-    <%-- requestScope — 이름만 적으면 세션에 남은 것까지 찾아, 못 읽었을 때도 보이고 지워지지 않는다 --%>
+    <%-- requestScope로 지정 : 이름만 적으면 세션에 남은 것까지 찾아, 못 읽었을 때도 보이고 지워지지 않음 --%>
     <c:if test="${not empty requestScope.myFlash}"><p class="gs-notice" role="status" id="flash"><c:out value="${requestScope.myFlash}" /></p></c:if>
     <c:choose>
       <c:when test="${dbError}">

@@ -17,12 +17,10 @@ import com.boxoffice.dto.CollectResult;
 import com.boxoffice.dto.FillResult;
 import com.boxoffice.util.DBUtil;
 
-/**
- * 수집 서비스 확인 (01_collect). Eclipse에서 Run As → Java Application.
- *
- * 주의: 진짜 DB에 2026-06-01 ~ 06-07을 저장하고 수집 기록(collect_logs)도 남긴다. 가짜 데이터는 넣지 않고 지우지도 않는다.
- * 06-01~06-04가 비어 있을 때 한 번 돌리는 용도 — 이미 있으면 시작하지 않는다.
- */
+// 수집 서비스 확인
+// 실행 : Eclipse에서 Run As → Java Application
+// 주의 : 진짜 DB에 2026-06-01 ~ 06-07을 저장하고 수집 기록(collect_logs)도 남김, 가짜 데이터는 넣지 않고 지우지도 않음
+// 06-01~06-04가 비어 있을 때 한 번 실행하는 용도 : 이미 있으면 시작하지 않음
 public class CollectServiceCheck {
 
     private static final String FAKE_KEY = "FAKEKEY0000000000000000000000000";
@@ -34,7 +32,7 @@ public class CollectServiceCheck {
             return;
         }
 
-        // X3·X9: 06-02만 연결 실패, 상세는 모두 빈 응답 → 그 날만 실패하고 박스오피스는 남는다
+        // 06-02만 연결 실패, 상세는 모두 빈 응답 → 그 날만 실패하고 박스오피스는 남음
         CollectResult r = new CollectService(new Tricky() {
             @Override
             protected String change(String path, String value) throws KobisException {
@@ -50,7 +48,7 @@ public class CollectServiceCheck {
         check("X9 detail_loaded=FALSE로 남음", count("SELECT COUNT(*) FROM movies WHERE detail_loaded") == 0
                 && count("SELECT COUNT(*) FROM movie_genres") == 0);
 
-        // X11: 이미 있는 날은 부르지 않는다
+        // 이미 있는 날은 부르지 않음
         Tricky counting = new Tricky();
         r = new CollectService(counting).collect(day(1), day(1));
         check("X11 건너뜀, 박스오피스 호출 0: " + text(r), r.getSkippedDays() == 1 && counting.dailyCalls.get() == 0);
@@ -62,7 +60,7 @@ public class CollectServiceCheck {
         r = new CollectService(counting).collect(day(1), day(1));
         check("AC-03-2 있는 상세는 다시 안 부름", counting.movieCalls.get() == 0 && r.getNewMovies() == 0);
 
-        // X4: 계속 실패하면 3일에서 멈춘다
+        // 계속 실패하면 3일에서 중단
         r = new CollectService(new Tricky() {
             @Override
             protected String change(String path, String value) throws KobisException {
@@ -71,11 +69,11 @@ public class CollectServiceCheck {
         }).collect(day(4), day(10));
         check("X4 3일 연속 실패면 멈춤: " + text(r), r.getFailedDays() == 3 && r.getNotTriedDays() == 4 && r.getStopReason() != null);
 
-        // X2: 키 오류는 바로 멈춘다
+        // 키 오류는 바로 중단
         r = new CollectService(new FakeKey()).collect(day(4), day(6));
         check("X2 키 오류는 하루 만에 멈춤: " + text(r), r.getFailedDays() == 1 && r.getNotTriedDays() == 2);
 
-        // X10: 10번째 줄이 DB에 안 들어가면 그 날 0줄, 새 영화 줄도 되돌림
+        // 10번째 줄이 DB에 안 들어가면 그 날 0줄, 새 영화 줄도 되돌림
         int moviesBefore = count("SELECT COUNT(*) FROM movies");
         r = new CollectService(new Tricky() {
             @Override
@@ -87,7 +85,7 @@ public class CollectServiceCheck {
         }).collect(day(4), day(4));
         check("X10 도중 실패하면 0줄: " + text(r), r.getFailedDays() == 1 && rows(4) == 0 && count("SELECT COUNT(*) FROM movies") == moviesBefore);
 
-        // X14: 예상 못 한 예외 뒤에도 다음 수집이 된다
+        // 예상 못 한 예외 뒤에도 다음 수집 가능
         try {
             new CollectService(new Tricky() {
                 @Override
@@ -101,7 +99,7 @@ public class CollectServiceCheck {
             check("X14 예외 뒤 다음 수집이 막히지 않음", r != null && r.getSkippedDays() == 1);
         }
 
-        // X12: 같은 날짜를 두 곳에서 동시에 저장
+        // 같은 날짜를 두 곳에서 동시에 저장
         var rows = KobisParser.parseDaily(new Tricky().getDailyBoxOffice(day(4)), day(4));
         CollectService direct = new CollectService(new Tricky());
         AtomicInteger saved = new AtomicInteger();
@@ -118,7 +116,7 @@ public class CollectServiceCheck {
         check("X12 동시 저장: 저장 " + saved + " 건너뜀 " + skipped + " 오류 " + errors,
                 saved.get() == 1 && skipped.get() == 1 && rows(4) == 10);
 
-        // X13: 동시에 두 번 수집 — 하나는 null. 첫 호출을 붙잡아 두어 겹치게 한다
+        // 동시에 두 번 수집 : 하나는 null, 첫 호출을 붙잡아 두어 겹치게 함
         CountDownLatch started = new CountDownLatch(1);
         CountDownLatch release = new CountDownLatch(1);
         CollectResult[] slow = new CollectResult[1];
@@ -148,12 +146,12 @@ public class CollectServiceCheck {
         t.join();
         check("X13 먼저 시작한 것은 끝까지", slow[0] != null && slow[0].getSavedDays() == 1 && rows(5) == 10);
 
-        // FR-02 자동 보충
+        // 자동 보충 (FR-02)
         check("AC-02-1 자동 보충", new CollectService(new Tricky()).fillDay(day(6)) == FillResult.SAVED && rows(6) == 10);
         check("자동 보충 — 있는 날짜는 기록도 안 남김", new CollectService(new Tricky()).fillDay(day(6)) == FillResult.ALREADY);
         check("자동 보충 — 오늘은 안 부름", new CollectService(new Tricky()).fillDay(CollectService.lastDay().plusDays(1)) == FillResult.OUT_OF_RANGE);
 
-        // 마무리: 진짜로 06-01~06-07 (02는 X3에서 일부러 실패시켜 비어 있으므로 02·07이 저장됨)
+        // 마무리 : 진짜로 06-01~06-07 (02는 앞에서 일부러 실패시켜 비어 있으므로 02·07이 저장됨)
         r = new CollectService().collect(day(1), day(7));
         check("마무리 06-01~07: " + text(r), r.getSavedDays() == 2 && r.getSkippedDays() == 5 && r.getFailedDays() == 0);
         check("7일 × 10줄", count("SELECT COUNT(*) FROM daily_box_offices WHERE target_dt BETWEEN '2026-06-01' AND '2026-06-07'") == 70);
@@ -165,7 +163,7 @@ public class CollectServiceCheck {
         System.out.println(failures == 0 ? "== 모두 통과 ==" : "== 실패 " + failures + "개 ==");
     }
 
-    /** 진짜 KOBIS를 부르되, change()가 값을 주면 그것을 대신 돌려준다 */
+    // 진짜 KOBIS를 부르되, change()가 값을 주면 그것을 대신 반환
     private static class Tricky extends KobisClient {
         final AtomicInteger dailyCalls = new AtomicInteger();
         final AtomicInteger movieCalls = new AtomicInteger();
@@ -220,7 +218,7 @@ public class CollectServiceCheck {
         return count("SELECT COUNT(*) FROM daily_box_offices WHERE target_dt = '" + day(d) + "'");
     }
 
-    /** 이 확인 클래스 안의 고정된 문장만 받는다 */
+    // 이 확인 클래스 안의 고정된 문장만 받음
     private static int count(String sql) throws SQLException {
         try (Connection conn = DBUtil.getConnection(); PreparedStatement ps = conn.prepareStatement(sql); ResultSet rs = ps.executeQuery()) {
             rs.next();

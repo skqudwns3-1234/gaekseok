@@ -4,10 +4,8 @@ import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * 영화 한 편 (movies + 장르·국가·감독). 01_collect.
- * 상세를 받기 전에는 코드·제목·개봉일만 있다 (detailLoaded=false).
- */
+// 영화 한 편 (movies + 장르·국가·감독)
+// 상세를 받기 전에는 코드·제목·개봉일만 있음 (detailLoaded=false)
 public class Movie {
 
     private String movieCd;  // KOBIS 영화 코드, 숫자 8자리
@@ -18,7 +16,7 @@ public class Movie {
     private Integer showTm;  // 상영 시간(분), 없으면 null
     private String typeNm;
     private String prdtStatNm;
-    private String watchGradeNm;  // 심의 목록의 마지막 것 (D14)
+    private String watchGradeNm;  // 심의 목록의 마지막 것
     private List<String> genres = new ArrayList<>();  // KOBIS가 준 순서
     private List<String> nations = new ArrayList<>();
     private List<String> directors = new ArrayList<>();  // 0명일 수 있음

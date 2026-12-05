@@ -3,10 +3,8 @@ package com.boxoffice.dto;
 import java.math.BigDecimal;
 import java.time.LocalDate;
 
-/**
- * 일별 박스오피스 한 줄 (daily_box_offices). 01_collect.
- * 제목·개봉일은 이 표에 저장하지 않고, 처음 보는 영화의 기본 줄(movies)을 넣을 때만 쓴다.
- */
+// 일별 박스오피스 한 줄 (daily_box_offices)
+// 제목·개봉일은 이 테이블에 저장하지 않고, 처음 보는 영화의 기본 줄(movies)을 넣을 때만 사용
 public class DailyBoxOffice {
 
     private LocalDate targetDt;
@@ -18,11 +16,11 @@ public class DailyBoxOffice {
     private String rankOldAndNew;  // NEW / OLD (받은 대문자 그대로)
     private int audiCnt;
     private Integer audiInten;
-    private BigDecimal audiChange;  // 실측 최대 101,420.7
+    private BigDecimal audiChange;  // 실제 응답의 최대값 101,420.7
     private int audiAcc;
     private int scrnCnt;
     private int showCnt;
-    private Long salesAmt;  // int를 넘음 (K5)
+    private Long salesAmt;  // int 범위를 넘음
     private BigDecimal salesShare;
     private Long salesAcc;
 

@@ -12,10 +12,9 @@ import com.boxoffice.dto.MilestoneNews;
 import com.boxoffice.dto.Movie;
 import com.boxoffice.dto.TrendRow;
 
-/**
- * 흥행 비교·관객 돌파 규칙 확인 (06_compare). Eclipse에서 Run As → Java Application.
- * DB를 쓰지 않으므로 몇 번이든 다시 돌릴 수 있다.
- */
+// 흥행 비교·관객 돌파 규칙 확인
+// 실행 : Eclipse에서 Run As → Java Application
+// DB를 쓰지 않으므로 몇 번이든 다시 실행 가능
 public class CompareCheck {
 
     private static final LocalDate LATEST = d("2026-11-30");
@@ -37,7 +36,7 @@ public class CompareCheck {
         check("N2 아주 긴 값", CompareService.cleanCodes("20261807," + "9".repeat(5000)).equals(List.of("20261807")));
     }
 
-    /** BR-09. 줄: 날짜 누적 */
+    // 관객 돌파 (BR-09) : 줄은 날짜와 누적
     private static void milestones() {
         check("N14 넘은 날", one("2026-11-25", 100, "2026-11-25 900000", "2026-11-26 1000001").equals("2026.11.26 2일차"));
         check("N14 딱 같으면 그날", one("2026-11-25", 100, "2026-11-25 999999", "2026-11-26 1000000").equals("2026.11.26 2일차"));

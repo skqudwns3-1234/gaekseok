@@ -9,13 +9,10 @@ import java.sql.DriverManager;
 import java.sql.SQLException;
 import java.util.Properties;
 
-/**
- * MySQL 연결을 만들어 주는 도구 (0-3).
- *
- * - 연결 정보는 src/main/resources/db.properties(Git 제외)에서 클래스가 처음 쓰일 때 한 번 읽어 기억한다.
- * - DAO는 try (Connection conn = DBUtil.getConnection(); ...) 로 받아 쓰고, 블록이 끝나면 자동으로 닫힌다.
- * - 실패하면 SQLException을 던지고, 메시지 앞머리 [ ... ]로 원인을 구분한다. 비밀번호는 어떤 메시지에도 넣지 않는다.
- */
+// MySQL 연결을 만들어 주는 정적 클래스
+// 연결 정보 : src/main/resources/db.properties(Git 제외)에서 클래스가 처음 쓰일 때 한 번 읽어 기억
+// 사용법 : DAO가 try (Connection conn = DBUtil.getConnection(); ...)로 받아 쓰고, 블록이 끝나면 자동으로 닫힘
+// 실패 : SQLException을 던지고 메시지 앞머리 [ ... ]로 원인 구분, 비밀번호는 어떤 메시지에도 넣지 않음
 public class DBUtil {
 
     private static final String CONFIG_FILE = "db.properties";
@@ -25,7 +22,7 @@ public class DBUtil {
     private static String user;
     private static String password;
 
-    /** 설정을 읽다가 생긴 문제. null이면 정상. static 블록에서 예외를 던지지 않고 여기 기억해 둔다 */
+    // 설정을 읽다가 생긴 문제 : null이면 정상, static 블록에서 예외를 던지지 않고 여기 기억
     private static final String setupError;
 
     static {
@@ -33,10 +30,10 @@ public class DBUtil {
     }
 
     private DBUtil() {
-        // 객체를 만들지 않고 DBUtil.getConnection()으로만 쓴다
+        // 객체를 만들지 않고 DBUtil.getConnection()으로만 사용
     }
 
-    /** 설정 파일 읽기 + 드라이버 올리기. 문제가 있으면 원인 문장을, 없으면 null을 돌려준다 */
+    // 설정 파일 읽기 + 드라이버 올리기 : 문제가 있으면 원인 문장, 없으면 null 반환
     private static String init() {
         Properties props = new Properties();
 
@@ -45,8 +42,8 @@ public class DBUtil {
                 return "[DB 설정 파일 없음] src/main/resources/db.properties 가 없습니다. "
                         + "db.properties.example 을 복사해 만든 뒤 Tomcat을 다시 시작하세요";
             }
-            // UTF-8로 읽는다 (기본 load(InputStream)은 ISO-8859-1이라 한글이 깨짐).
-            // 메모장 등이 파일 맨 앞에 붙이는 BOM(﻿)은 첫 키 이름을 망가뜨리므로 떼어 낸다
+            // UTF-8로 읽기 : 기본 load(InputStream)은 ISO-8859-1이라 한글이 깨짐
+            // BOM(﻿) 떼어 내기 : 메모장 등이 파일 맨 앞에 붙이면 첫 키 이름이 망가짐
             String text = new String(in.readAllBytes(), StandardCharsets.UTF_8);
             if (text.startsWith("﻿")) {
                 text = text.substring(1);
@@ -67,7 +64,7 @@ public class DBUtil {
             return missing("db.user");
         }
         if (password == null) {
-            // 키 자체가 없을 때만. 빈 값은 허용하고, 로그인 실패 메시지에서 알려 준다
+            // 키 자체가 없을 때만 오류 : 빈 값은 허용하고 로그인 실패 메시지에서 알림
             return missing("db.password");
         }
 
@@ -79,7 +76,7 @@ public class DBUtil {
         return null;
     }
 
-    /** 값의 앞뒤 공백을 지운다 (Properties는 값 끝의 공백을 그대로 두어서 "root "가 다른 사용자가 됨) */
+    // 값의 앞뒤 공백 제거 : Properties는 값 끝의 공백을 그대로 두어서 "root "가 다른 사용자가 됨
     private static String trimmed(Properties props, String key) {
         String value = props.getProperty(key);
         return value == null ? null : value.trim();
@@ -90,13 +87,10 @@ public class DBUtil {
                 + "고친 뒤 Tomcat을 다시 시작하세요";
     }
 
-    /**
-     * 새 연결을 하나 만들어 돌려준다. 닫는 것은 받은 쪽(DAO)이 try-with-resources로 한다.
-     *
-     * @throws SQLException 메시지 앞머리로 원인 구분 —
-     *         [DB 설정 파일 없음] [DB 설정 파일 읽기 실패] [DB 설정 값 없음] [DB 드라이버 없음]
-     *         [DB 로그인 실패] [DB 없음] [DB 연결 불가] [DB 오류]
-     */
+    // DB 접속 함수 : 새 연결을 하나 만들어 반환, 닫는 것은 받은 쪽(DAO)이 try-with-resources로 처리
+    // 실패 메시지 앞머리로 원인 구분 :
+    //   [DB 설정 파일 없음] [DB 설정 파일 읽기 실패] [DB 설정 값 없음] [DB 드라이버 없음]
+    //   [DB 로그인 실패] [DB 없음] [DB 연결 불가] [DB 오류]
     public static Connection getConnection() throws SQLException {
         if (setupError != null) {
             throw new SQLException(setupError);
@@ -104,12 +98,12 @@ public class DBUtil {
         try {
             return DriverManager.getConnection(url, user, password);
         } catch (SQLException e) {
-            // 원래 예외(e)와 SQLState·MySQL 오류 번호는 그대로 두고, 앞머리만 붙여 다시 던진다
+            // 원래 예외(e)와 SQLState·MySQL 오류 번호는 그대로 두고 앞머리만 붙여 다시 던짐
             throw new SQLException(describe(e), e.getSQLState(), e.getErrorCode(), e);
         }
     }
 
-    /** MySQL 오류 번호·SQLState로 원인을 나눈다 */
+    // MySQL 오류 번호·SQLState로 원인 구분
     private static String describe(SQLException e) {
         int code = e.getErrorCode();
         String state = e.getSQLState();
@@ -128,7 +122,7 @@ public class DBUtil {
         return "[DB 오류] " + original;
     }
 
-    /** 드라이버 메시지는 여러 줄로 길어서 첫 줄만 쓴다 */
+    // 드라이버 메시지의 첫 줄만 사용 : 여러 줄로 길기 때문
     private static String firstLine(String message) {
         if (message == null) {
             return "";

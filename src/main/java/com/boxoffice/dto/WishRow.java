@@ -5,7 +5,8 @@ import java.time.format.DateTimeFormatter;
 
 import com.boxoffice.service.EndingRule.Level;
 
-/** 보고 싶은 영화 목록 한 줄 (05_watch-wish) + 종료 임박 판단 재료와 결과 (07). 누적 관객은 10위 안에 있던 마지막 날까지의 값이다 */
+// 보고 싶은 영화 목록 한 줄 + 종료 임박 판단 재료와 결과 (FR-13, FR-14)
+// 누적 관객은 10위 안에 있던 마지막 날까지의 값
 public class WishRow {
 
     private static final DateTimeFormatter DAY = DateTimeFormatter.ofPattern("yyyy.MM.dd");
@@ -14,17 +15,17 @@ public class WishRow {
     private String movieNm;
     private LocalDate openDt;  // 없으면 null
     private int audiAcc;
-    private Integer nowRank;  // 저장된 가장 최근 날의 순위. 10위 밖이면 null
+    private Integer nowRank;  // 저장된 가장 최근 날의 순위, 10위 밖이면 null
     private LocalDate lastTopDay;
 
-    // 07 종료 임박 — 재료는 WishDao가, 결과는 EndingRule이 채운다
-    private Integer nowScreens;  // 기준일 스크린. 10위 밖이면 null
-    private Integer prevScreens;  // 7일 전(같은 요일) 스크린. 그날 10위 밖이거나 수집 안 했으면 null
+    // 종료 임박 판단 : 재료는 WishDao가, 결과는 EndingRule이 채움
+    private Integer nowScreens;  // 기준일 스크린, 10위 밖이면 null
+    private Integer prevScreens;  // 7일 전(같은 요일) 스크린, 그날 10위 밖이거나 수집 안 했으면 null
     private Integer lastRank;  // 마지막으로 10위 안이던 날의 순위
     private int outDays;  // 마지막 10위 뒤 저장된 날 수 (수집이 빈 날은 세지 않음)
     private double drop;  // 스크린이 준 비율 (종료 임박일 때만)
     private Level level = Level.NONE;
-    private LocalDate basis;  // 기준일 — 가장 최근에 수집한 날
+    private LocalDate basis;  // 기준일 : 가장 최근에 수집한 날
     private String reason;  // 이유 한 줄
 
     public String getYearText() {
@@ -39,7 +40,7 @@ public class WishRow {
         return String.format("%,d", audiAcc);
     }
 
-    /** 영화 상세(MovieDetailPage.getStateText)와 같은 글자 */
+    // 영화 상세(MovieDetailPage.getStateText)와 같은 글자
     public String getStateText() {
         if (nowRank != null) {
             return "지금 " + nowRank + "위";

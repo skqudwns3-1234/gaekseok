@@ -9,10 +9,9 @@ import com.boxoffice.dto.WatchPage;
 import com.boxoffice.dto.WatchRow;
 import com.boxoffice.dto.WishRow;
 
-/**
- * 관람 기록 규칙 확인 (05_watch-wish). Eclipse에서 Run As → Java Application.
- * DB를 쓰지 않으므로 몇 번이든 다시 돌릴 수 있다. 오늘은 2026-12-01로 고정한다.
- */
+// 관람 기록 규칙 확인
+// 실행 : Eclipse에서 Run As → Java Application
+// DB를 쓰지 않으므로 몇 번이든 다시 실행 가능, 오늘은 2026-12-01로 고정
 public class WatchCheck {
 
     private static final LocalDate TODAY = LocalDate.of(2026, 12, 1);

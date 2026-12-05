@@ -13,19 +13,17 @@ import com.boxoffice.dto.MonthRow;
 import com.boxoffice.dto.Share;
 import com.boxoffice.dto.StatsPage;
 
-/** 통계 계산 (09_stats, FR-16). DB를 쓰지 않는 계산만 한다 */
+// 통계 계산 (FR-16) : DB 없이 계산만 함
 public final class StatsRule {
 
-    /** 롱런 줄 수 */
+    // 롱런 줄 수
     public static final int LONG_RUNS = 10;
 
     private StatsRule() {
     }
 
-    /**
-     * 주소의 month를 다듬는다 — "2026-08"처럼 네 자리-두 자리이고 저장된 달일 때만 (V1, G2).
-     * @return 쓸 달. 비었으면 null(전체). 쓸 수 없으면 null이고 notice에 까닭을 남긴다
-     */
+    // 주소의 month 정리 : "2026-08"처럼 네 자리-두 자리이고 저장된 달일 때만 사용
+    // 반환 : 사용할 달, 비었으면 null(전체), 사용할 수 없으면 null이고 notice에 이유를 남김
     static YearMonth pickMonth(String value, List<MonthRow> months, StatsPage page) {
         if (value == null || value.isBlank()) {
             return null;
@@ -34,7 +32,7 @@ public final class StatsRule {
         try {
             month = value.strip().matches("[0-9]{4}-[0-9]{2}") ? YearMonth.parse(value.strip()) : null;
         } catch (DateTimeParseException e) {
-            month = null;  // 2026-13
+            month = null;  // 예) 2026-13
         }
         for (MonthRow row : months) {
             if (row.getMonth().equals(month) && !row.isMissing()) {
@@ -45,7 +43,7 @@ public final class StatsRule {
         return null;
     }
 
-    /** 고른 기간 — 달이면 그달 중 저장된 날, 아니면 저장된 전체 */
+    // 고른 기간 : 달이면 그달 중 저장된 날, 아니면 저장된 전체
     static LocalDate[] period(YearMonth month, LocalDate storedFirst, LocalDate storedLast) {
         if (month == null) {
             return new LocalDate[] {storedFirst, storedLast};
@@ -55,10 +53,8 @@ public final class StatsRule {
         return new LocalDate[] {from, to};
     }
 
-    /**
-     * 첫 달부터 마지막 달까지 빈 달을 "자료 없음" 줄로 채우고(U2), 두 해 이상이면 이름에 연도를 붙인다(U1).
-     * @param months 저장된 달, 이른 달부터
-     */
+    // 첫 달부터 마지막 달까지 빈 달을 "자료 없음" 줄로 채우고, 두 해 이상이면 이름에 연도를 붙임
+    // months : 저장된 달, 이른 달부터
     static List<MonthRow> fill(List<MonthRow> months) {
         List<MonthRow> all = new ArrayList<>();
         if (months.isEmpty()) {
@@ -80,7 +76,7 @@ public final class StatsRule {
         return all;
     }
 
-    /** 월별 막대 폭 — 가장 많은 달이 100 */
+    // 월별 막대 폭 : 가장 많은 달이 100
     static void widths(List<MonthRow> months) {
         long max = 0;
         for (MonthRow row : months) {
@@ -91,7 +87,7 @@ public final class StatsRule {
         }
     }
 
-    /** 장르 점유율 — 많은 순, 3% 미만은 "그 밖" (V5, 08과 같은 계산) */
+    // 장르 점유율 : 많은 순, 3% 미만은 "그 밖" (취향 리포트와 같은 계산)
     static List<Share> genres(Map<String, Double> audience) {
         List<Share> rows = new ArrayList<>();
         for (Map.Entry<String, Double> e : GenreShare.fractions(audience).entrySet()) {
@@ -101,7 +97,7 @@ public final class StatsRule {
         return GenreShare.foldRest(rows, row -> row.getPublicPercent() >= GenreShare.SHOW_PERCENT);
     }
 
-    /** 롱런 줄에 재개봉(BR-06)·"1.1 전부터"(V6)를 붙인다 */
+    // 롱런 줄에 재개봉(BR-06)·"1.1 전부터" 표시 붙이기
     static void marks(List<LongRunRow> rows, LocalDate storedFirst) {
         for (LongRunRow row : rows) {
             row.setReissue(row.getFirstTopDay() != null && ReleaseDay.isReissue(row.getOpenDt(), row.getFirstTopDay()));

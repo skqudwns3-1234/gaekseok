@@ -1,10 +1,10 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 <%@ taglib prefix="c" uri="jakarta.tags.core" %>
 <%--
-  내 취향 리포트 (08_report, FR-15, 시안 3차 P056). ReportServlet이 넘겨주는 값:
-    report(ReportPage) — DB를 읽었을 때만 / dbError
-  막대는 CSS 폭(%)으로만 그린다 — 스크립트가 필요 없고, 옆에 숫자가 같이 있어 색을 못 봐도 읽힌다 (R4).
-  막대 폭 값은 Share가 숫자로만 만든다(getMyWidth) — style에 다른 글자가 들어가지 않는다.
+  내 취향 리포트 화면 (FR-15) : ReportServlet이 넘겨주는 값
+    report(ReportPage) : DB를 읽었을 때만 / dbError
+  막대는 CSS 폭(%)으로만 그림 : 스크립트가 필요 없고, 옆에 숫자가 같이 있어 색을 못 봐도 알 수 있음
+  막대 폭 값은 Share가 숫자로만 만듦(getMyWidth) : style에 다른 글자가 들어가지 않음
 --%>
 <c:set var="ctx" value="${pageContext.request.contextPath}" />
 <jsp:include page="/WEB-INF/views/common/header.jsp">

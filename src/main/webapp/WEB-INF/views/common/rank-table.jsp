@@ -1,9 +1,9 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 <%@ taglib prefix="c" uri="jakarta.tags.core" %>
 <%--
-  순위표 조각 (02_boxoffice) — 홈과 날짜별이 같이 쓴다. request의 box(BoxOfficePage)를 읽는다.
-  좁은 화면에서는 누적·스크린 칸(.lg)을 숨기고 같은 값을 작은 글자(.sm)로 보여 준다.
-  제목을 누르면 영화 상세로 간다 (03). 비교 담기는 06에서 넣는다.
+  순위표 조각 : 홈과 날짜별이 같이 사용, request의 box(BoxOfficePage)를 읽음
+  좁은 화면에서는 누적·스크린 칸(.lg)을 숨기고 같은 값을 작은 글자(.sm)로 표시
+  제목을 누르면 영화 상세로 이동
 --%>
 <table class="gs-rank" id="rankTable">
   <caption class="visually-hidden"><c:out value="${box.dateText}" /> 박스오피스 순위</caption>

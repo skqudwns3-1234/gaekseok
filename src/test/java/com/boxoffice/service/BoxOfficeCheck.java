@@ -12,10 +12,9 @@ import com.boxoffice.dto.BoxOfficePage;
 import com.boxoffice.dto.BoxOfficeRow;
 import com.boxoffice.dto.FillResult;
 
-/**
- * 박스오피스 화면 규칙 확인 (02_boxoffice). Eclipse에서 Run As → Java Application.
- * DB도 KOBIS도 쓰지 않으므로 몇 번이든 다시 돌릴 수 있다.
- */
+// 박스오피스 화면 규칙 확인
+// 실행 : Eclipse에서 Run As → Java Application
+// DB도 KOBIS도 쓰지 않으므로 몇 번이든 다시 실행 가능
 public class BoxOfficeCheck {
 
     private static int failures = 0;
@@ -30,7 +29,7 @@ public class BoxOfficeCheck {
         System.out.println(failures == 0 ? "== 모두 통과 ==" : "== 실패 " + failures + "개 ==");
     }
 
-    /** BR-06 */
+    // 개봉 N일차 (BR-06)
     private static void releaseDay() {
         LocalDate open = d("2026-06-24");
         text("V12 개봉 첫날", open, open, open, "1일차", "개봉 1일차");
@@ -50,7 +49,7 @@ public class BoxOfficeCheck {
         check(name + " → " + r.getText() + " / " + r.getHeroText(), r.getText().equals(text) && r.getHeroText().equals(hero));
     }
 
-    /** E5 역주행 경계 */
+    // 역주행 경계 (FR-17)
     private static void comeback() {
         LocalDate open = d("2026-03-01");
         back("V14 14일차는 아님", row(1, 2, "OLD", 10, open), open.plusDays(13), false);
@@ -94,7 +93,7 @@ public class BoxOfficeCheck {
         check("V16 쉼표", r.getAudiAccText().equals("16,924,757") && r.getAudiCntText().equals("901,577"));
     }
 
-    /** 볼 날짜 정하기. 저장: 2026-04-01 ~ 11-29, 받을 수 있는 마지막 날 11-29, 오늘 11-30 */
+    // 볼 날짜 정하기 : 저장 2026-04-01 ~ 11-29, 받을 수 있는 마지막 날 11-29, 오늘 11-30
     private static void chooseDay() throws SQLException {
         shown("고르지 않음", null, "2026-11-29", null);
         shown("빈 값", "", "2026-11-29", null);
@@ -112,7 +111,7 @@ public class BoxOfficeCheck {
         shown("V4 기원전", "-0001-01-01", "2026-04-01", "2026.04.01부터 볼 수 있어요. 2026.04.01 자료를 보여 드려요.");
         shown("V4 첫 날", "2026-04-01", "2026-04-01", null);
 
-        // 낮 12시 전: 받을 수 있는 마지막 날이 11-28
+        // 낮 12시 전 : 받을 수 있는 마지막 날이 11-28
         Fake f = new Fake();
         f.stored.remove(d("2026-11-29"));
         f.last = d("2026-11-28");
@@ -133,7 +132,7 @@ public class BoxOfficeCheck {
         check("V19 마지막 날에는 다음이 없음", p.getNextIso() == null && "2026-11-28".equals(p.getPrevIso()) && p.getPrevText().equals("11.28"));
         check("날짜 글자 " + p.getDateText(), p.getDateText().equals("2026.11.29 (일)"));
 
-        // PC 시계가 뒤로 간 경우 — 저장된 자료는 볼 수 있다
+        // PC 시계가 뒤로 간 경우 : 저장된 자료는 볼 수 있음
         f = new Fake();
         f.last = d("2026-11-01");
         p = f.load(null);
@@ -147,7 +146,7 @@ public class BoxOfficeCheck {
                 p.getDay().equals(d(day)) && (notice == null ? p.getNotice() == null : notice.equals(p.getNotice())) && !p.getRows().isEmpty());
     }
 
-    /** 없는 날짜를 받으려 했을 때 */
+    // 없는 날짜를 받으려 했을 때
     private static void failedFill() throws SQLException {
         for (FillResult fail : new FillResult[] {FillResult.FAILED, FillResult.WAITING, FillResult.BUSY}) {
             Fake f = new Fake();
@@ -187,7 +186,7 @@ public class BoxOfficeCheck {
         check("S1 고르지 않았거나 마지막 날로 돌려보낼 때는 빈 날까지", f.collect.recentCalls == 4);
     }
 
-    /** 전날과 비교, 공동 순위 */
+    // 전날과 비교, 공동 순위
     private static void comparing() throws SQLException {
         Fake f = new Fake();
         f.rows.put(d("2026-06-23"), list(row("A", 1), row("B", 2), row("C", 3)));
@@ -240,7 +239,7 @@ public class BoxOfficeCheck {
         return LocalDate.parse(s);
     }
 
-    /** DB 대신 기억만 하는 서비스 */
+    // DB 대신 기억만 하는 서비스
     private static class Fake extends BoxOfficeService {
         final TreeMap<LocalDate, Boolean> stored = new TreeMap<>();
         final Map<LocalDate, List<BoxOfficeRow>> rows = new TreeMap<>();

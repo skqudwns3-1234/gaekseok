@@ -11,7 +11,7 @@ import java.util.List;
 
 import com.boxoffice.dto.CollectLog;
 
-/** collect_logs (01_collect). 수집이 끝날 때 한 줄 넣고, 화면에는 최근 것부터 보여 준다 */
+// collect_logs 테이블 DAO : 수집이 끝날 때 한 줄 추가, 화면에는 최근 것부터 표시
 public class CollectLogDao {
 
     private static final String INSERT =

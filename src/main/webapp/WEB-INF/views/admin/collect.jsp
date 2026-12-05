@@ -2,11 +2,11 @@
 <%@ taglib prefix="c" uri="jakarta.tags.core" %>
 <%@ taglib prefix="fmt" uri="jakarta.tags.fmt" %>
 <%--
-  박스오피스 수집 (01_collect, 샘플 A). CollectServlet이 넘겨주는 값:
-    status(CollectStatus) · logs(CollectLog 목록) — DB를 읽었을 때만 / dbError — 못 읽었을 때만
-    collectResult(CollectResult) · collectError(문장) — 방금 수집했을 때 한 번만
-    fromError · toError — 입력 오류 문장, 이때 입력값은 param에서 다시 보여 줌
-    firstDay·lastDay(yyyy-MM-dd) · firstDayText·lastDayText(yyyy.MM.dd) · maxDays
+  박스오피스 수집 화면 (FR-01) : CollectServlet이 넘겨주는 값
+    status(CollectStatus), logs(CollectLog 목록) : DB를 읽었을 때만 / dbError : 못 읽었을 때만
+    collectResult(CollectResult), collectError(문장) : 방금 수집했을 때 한 번만
+    fromError, toError : 입력 오류 문장, 이때 입력값은 param에서 다시 표시
+    firstDay, lastDay(yyyy-MM-dd) / firstDayText, lastDayText(yyyy.MM.dd) / maxDays
 --%>
 <jsp:include page="/WEB-INF/views/common/header.jsp">
   <jsp:param name="title" value="박스오피스 수집" />
@@ -135,13 +135,13 @@
 </main>
 
 <script>
-  // 요청 중 안내 (I02). 같은 요청이 두 번 도는 것은 서버가 막고(BR-17), 여기서는 지금 무엇을 하는 중인지만 보여 준다
+  // 요청 중 안내 : 같은 요청이 두 번 도는 것은 서버가 막고(BR-17), 여기서는 지금 무엇을 하는 중인지만 표시
   (function () {
     var form = document.getElementById('collectForm');
     var button = document.getElementById('collectButton');
     var pending = document.getElementById('collectPending');
 
-    // 지난 요청의 안내와 결과를 지운다 — 남아 있으면 이번 요청도 틀린 것처럼 보인다
+    // 지난 요청의 안내와 결과 지우기 : 남아 있으면 이번 요청도 틀린 것처럼 보임
     function clearLast() {
       document.querySelectorAll('.gs-field-error, #collectError, #collectResult').forEach(function (el) {
         el.remove();
@@ -170,7 +170,7 @@
         (from === to ? from : from + ' ~ ' + to) + ' 수집을 요청했어요. 끝나면 결과가 나옵니다.';
     });
 
-    // 끝나면 서버가 보낸 새 화면으로 바뀌므로 문장이 남지 않는다. 뒤로 가기로 옛 화면에 돌아왔을 때도 지운다
+    // 끝나면 서버가 보낸 새 화면으로 바뀌므로 문장이 남지 않음, 뒤로 가기로 옛 화면에 돌아왔을 때도 지움
     window.addEventListener('pageshow', endPending);
   })();
 </script>

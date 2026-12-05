@@ -18,13 +18,13 @@ import com.boxoffice.dto.MovieSearch;
 import com.boxoffice.dto.TrendRow;
 import com.boxoffice.util.DBUtil;
 
-/** 영화 찾기·영화 상세 (03_movies, FR-06·07). 저장된 자료만 읽는다 — KOBIS를 부르지 않는다 */
+// 영화 찾기·영화 상세 서비스 (FR-06, FR-07) : 저장된 자료만 조회, KOBIS를 부르지 않음
 public class MovieService {
 
     private final MovieDao movieDao = new MovieDao();
     private final BoxOfficeDao boxOfficeDao = new BoxOfficeDao();
 
-    /** 영화 찾기. 조건에 맞는 편수를 먼저 세고 그 쪽의 20편만 읽는다 */
+    // 영화 찾기 : 조건에 맞는 편수를 먼저 세고 그 쪽의 20편만 조회
     public MovieListPage list(MovieSearch search) throws SQLException {
         MovieListPage page = new MovieListPage(search);
         try (Connection conn = DBUtil.getConnection()) {
@@ -43,7 +43,7 @@ public class MovieService {
         return page;
     }
 
-    /** 목록에 없는 장르·국가·연도(주소를 손으로 고친 것)는 조건에서 뺀다 (EX-21) */
+    // 목록에 없는 장르·국가·연도(주소를 손으로 고친 것)는 조건에서 제외 (EX-21)
     static void dropUnknown(MovieListPage page) {
         MovieSearch s = page.getSearch();
         if (!page.getGenres().contains(s.getGenre())) {
@@ -57,7 +57,7 @@ public class MovieService {
         }
     }
 
-    /** 영화 상세. 코드 모양이 다르거나 없는 영화면 null (EX-09) */
+    // 영화 상세 : 코드 모양이 다르거나 없는 영화면 null (EX-09)
     public MovieDetailPage detail(String code) throws SQLException {
         if (code == null || !code.matches("[0-9]{8}")) {
             return null;
@@ -69,7 +69,7 @@ public class MovieService {
             }
             List<TrendRow> days = boxOfficeDao.findByMovie(conn, code);
             if (days.isEmpty()) {
-                return null;  // 박스오피스 줄이 있어야 저장되는 영화라 보통은 없다
+                return null;  // 박스오피스 줄이 있어야 저장되는 영화라 보통은 없음
             }
             LocalDate latest = boxOfficeDao.findLastDay(conn);
             List<LocalDate> stored = boxOfficeDao.findDays(conn, days.get(0).getDay(), latest);
@@ -77,7 +77,7 @@ public class MovieService {
         }
     }
 
-    /** DB 없이 확인할 수 있게 나눔 (src/test) */
+    // 확인용 : DB 없이 계산만 확인할 수 있게 나눔 (src/test)
     static MovieDetailPage build(Movie movie, List<TrendRow> days, List<LocalDate> storedDays, LocalDate latest) {
         MovieDetailPage page = new MovieDetailPage();
         page.setMovie(movie);

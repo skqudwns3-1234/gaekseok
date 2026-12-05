@@ -1,6 +1,6 @@
 package com.boxoffice.dto;
 
-/** 홈의 "최근 관객 돌파" 한 줄 (06_compare, FR-09) */
+// 홈의 "최근 관객 돌파" 한 줄 (FR-09)
 public class MilestoneNews {
 
     private final String movieCd;
@@ -23,7 +23,7 @@ public class MilestoneNews {
         return movieNm;
     }
 
-    /** 53일차 · 재개봉 3일차 */
+    // 일차 글자 : 예) 53일차 · 재개봉 3일차
     public String getDayText() {
         return (reissue ? "재개봉 " : "") + milestone.getDayText();
     }

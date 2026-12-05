@@ -4,7 +4,7 @@ import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 
-/** 영화 상세에 보일 내 상태 (05_watch-wish, Y10) */
+// 영화 상세에 보일 내 상태
 public class MyMovie {
 
     private static final DateTimeFormatter DAY = DateTimeFormatter.ofPattern("yyyy.MM.dd");

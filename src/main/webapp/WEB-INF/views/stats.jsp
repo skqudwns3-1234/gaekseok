@@ -1,9 +1,10 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 <%@ taglib prefix="c" uri="jakarta.tags.core" %>
 <%--
-  통계 (09_stats, FR-16). StatsServlet이 넘겨주는 값: stats(StatsPage) — DB를 읽었을 때만 / dbError
-  막대는 08 리포트와 같은 CSS 폭(%)과 숫자. 폭 값은 DTO가 숫자로만 만든다.
-  관객은 박스오피스 10위 안 관객의 합이다 — 극장 전체 관객이 아님을 화면에 적는다 (V4).
+  통계 화면 (FR-16) : StatsServlet이 넘겨주는 값
+    stats(StatsPage) : DB를 읽었을 때만 / dbError
+  막대는 취향 리포트와 같은 CSS 폭(%)과 숫자, 폭 값은 DTO가 숫자로만 만듦
+  관객은 박스오피스 10위 안 관객의 합 : 극장 전체 관객이 아님을 화면에 표시
 --%>
 <c:set var="ctx" value="${pageContext.request.contextPath}" />
 <jsp:include page="/WEB-INF/views/common/header.jsp">

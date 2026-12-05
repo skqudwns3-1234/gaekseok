@@ -16,7 +16,7 @@ import com.boxoffice.dto.WishRow;
 import com.boxoffice.service.EndingRule.Level;
 import com.boxoffice.util.DBUtil;
 
-/** 보고 싶은 영화 (05_watch-wish, FR-13). 켜기와 끄기를 따로 받아 두 번 눌러도 뒤집히지 않는다 (Y1) */
+// 보고 싶은 영화 서비스 (FR-13) : 켜기와 끄기를 따로 받아 두 번 눌러도 뒤집히지 않음
 public class WishService {
 
     public enum Result { OK, NO_MOVIE, NO_MEMBER }
@@ -25,17 +25,18 @@ public class WishService {
     private final MovieDao movieDao = new MovieDao();
     private final MemberDao memberDao = new MemberDao();
 
-    /** 이미 담은 영화면 담긴 그대로 (EX-19) */
+    // 담기 : 이미 담은 영화면 담긴 그대로 (EX-19)
     public Result add(int memberId, String code) throws SQLException {
         return change(memberId, code, true);
     }
 
-    /** 담지 않은 영화면 그대로 */
+    // 빼기 : 담지 않은 영화면 그대로
     public Result remove(int memberId, String code) throws SQLException {
         return change(memberId, code, false);
     }
 
-    /** 회원 줄을 잠가 켜기·끄기·기록 저장이 동시에 와도 하나씩 처리한다 — 잠그지 않으면 서로 기다리다 오류가 난다(교착) */
+    // 회원 줄을 잠가 켜기·끄기·기록 저장이 동시에 와도 하나씩 처리
+    // 잠그지 않으면 서로 기다리다 오류가 남 (교착 상태)
     private Result change(int memberId, String code, boolean wish) throws SQLException {
         if (!WatchService.isCode(code)) {
             return Result.NO_MOVIE;
@@ -64,7 +65,7 @@ public class WishService {
         }
     }
 
-    /** 안내에 쓸 영화 제목. add·remove가 OK를 돌려준 코드만 받는다 */
+    // 안내에 쓸 영화 제목 : add·remove가 OK를 돌려준 코드만 받음
     public String title(String code) throws SQLException {
         try (Connection conn = DBUtil.getConnection()) {
             Movie movie = movieDao.findByCode(conn, code);
@@ -72,7 +73,7 @@ public class WishService {
         }
     }
 
-    /** 찜 목록 — 영화마다 종료 임박 단계와 이유가 붙어 있다 (07) */
+    // 찜 목록 : 영화마다 종료 임박 단계와 이유가 붙어 있음 (FR-14)
     public List<WishRow> list(int memberId) throws SQLException {
         List<WishRow> rows;
         try (Connection conn = DBUtil.getConnection()) {
@@ -85,17 +86,18 @@ public class WishService {
         return rows;
     }
 
-    /** 종료 임박 → 내려갔을 수 있어요 → 나머지. 같은 단계 안에서는 담은 순 그대로 (07 Q1) — sort는 같은 값의 순서를 바꾸지 않는다 */
+    // 정렬 : 종료 임박 → 내려갔을 수 있어요 → 나머지, 같은 단계 안에서는 담은 순 그대로
+    // sort는 같은 값의 순서를 바꾸지 않음
     static void warningsFirst(List<WishRow> rows) {
         rows.sort(Comparator.comparingInt(row -> row.getLevel() == Level.SOON ? 0 : row.getLevel() == Level.GONE ? 1 : 2));
     }
 
-    /** 홈 카드 — 종료 임박이 없으면 null (카드를 숨김, AC-05-2) */
+    // 홈 카드 : 종료 임박이 없으면 null (카드를 숨김)
     public EndingAlerts alerts(int memberId) throws SQLException {
         return alerts(list(memberId), WatchService.today());
     }
 
-    /** 홈 카드. 이미 읽은 찜 목록에서 만든다 — HomeServlet은 찜이 0편인지도 같이 본다 (07 Q2) */
+    // 홈 카드 : 이미 읽은 찜 목록에서 만듦, HomeServlet은 찜이 0편인지도 같이 확인
     public static EndingAlerts alerts(List<WishRow> rows, LocalDate today) {
         List<WishRow> soon = new ArrayList<>();
         for (WishRow row : rows) {

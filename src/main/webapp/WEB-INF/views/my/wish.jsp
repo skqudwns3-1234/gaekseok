@@ -1,8 +1,8 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 <%@ taglib prefix="c" uri="jakarta.tags.core" %>
 <%--
-  보고 싶은 영화 (05_watch-wish, FR-13). WishServlet이 넘겨주는 값:
-    wishes(WishRow 목록, 종료 임박 단계·이유 포함 — 07) · wishBasis · wishStale — DB를 읽었을 때만 / dbError / myFlash
+  보고 싶은 영화 화면 (FR-13) : WishServlet이 넘겨주는 값
+    wishes(WishRow 목록, 종료 임박 단계·이유 포함), wishBasis, wishStale : DB를 읽었을 때만 / dbError / myFlash
 --%>
 <c:set var="ctx" value="${pageContext.request.contextPath}" />
 <jsp:include page="/WEB-INF/views/common/header.jsp">
@@ -18,7 +18,7 @@
       <a href="${ctx}/my/wish" class="on" aria-current="page">보고 싶은 영화</a>
       <a href="${ctx}/my/report">취향 리포트</a>
     </nav>
-    <%-- requestScope — 이름만 적으면 세션에 남은 것까지 찾아, 못 읽었을 때도 보이고 지워지지 않는다 --%>
+    <%-- requestScope로 지정 : 이름만 적으면 세션에 남은 것까지 찾아, 못 읽었을 때도 보이고 지워지지 않음 --%>
     <c:if test="${not empty requestScope.myFlash}"><div class="gs-notice gs-undo" role="status" id="flash"><p><c:out value="${requestScope.myFlash}" /></p><c:if test="${not empty requestScope.myUndo}"><form method="post" action="${ctx}/my/wish" data-lock-once><input type="hidden" name="action" value="add"><input type="hidden" name="code" value="<c:out value='${requestScope.myUndo}' />"><input type="hidden" name="from" value="list"><button type="submit">다시 담기</button></form></c:if></div></c:if>
     <c:choose>
       <c:when test="${dbError}">

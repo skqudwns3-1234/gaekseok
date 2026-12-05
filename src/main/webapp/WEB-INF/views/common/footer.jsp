@@ -1,7 +1,7 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 <%--
-  공통 바닥 (0-4): 출처 표시(FR-19, KOBIS 약관) + Bootstrap JS + </body></html>.
-  header.jsp가 연 <html>·<body>를 여기서 닫는다 — 이 파일에서 <html>을 다시 열지 않는다.
+  공통 바닥 : 출처 표시(FR-19, KOBIS 약관) + Bootstrap JS + </body></html>
+  header.jsp가 연 <html>, <body>를 여기서 닫음 : 이 파일에서 <html>을 다시 열지 않음
 --%>
 <footer class="gs-footer mt-auto">
   <div class="container gs-container d-flex flex-wrap justify-content-between gap-2">

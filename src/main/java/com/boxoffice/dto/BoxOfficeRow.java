@@ -3,10 +3,8 @@ package com.boxoffice.dto;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 
-/**
- * 순위표 한 줄 (02_boxoffice). DAO가 채운 값과 서비스가 계산한 값(tied·comeback·dayText…)을 함께 담는다.
- * 화면 글자는 getter에서 만든다 — JSTL fmt는 LocalDate를 못 받고, 숫자 쉼표 모양이 브라우저 언어를 따라 바뀐다 (NFR-10).
- */
+// 순위표 한 줄 : DAO가 채운 값과 서비스가 계산한 값(tied·comeback·dayText…)을 함께 담음
+// 화면 글자는 getter에서 만듦 : JSTL fmt는 LocalDate를 못 받고, 숫자 쉼표 모양이 브라우저 언어를 따라 바뀜 (NFR-10)
 public class BoxOfficeRow {
 
     private static final DateTimeFormatter DAY = DateTimeFormatter.ofPattern("yyyy.MM.dd");
@@ -27,16 +25,16 @@ public class BoxOfficeRow {
     // ---- 서비스가 계산 ----
     private boolean tied;  // 공동 순위 (BR-01)
     private boolean reissue;  // 재개봉 (BR-06)
-    private boolean comeback;  // 역주행 (E5)
+    private boolean comeback;  // 역주행 (FR-17)
     private String dayText;  // 12일차 · 개봉 전 상영 · 10위 안 5일차
     private String heroDayText;  // 개봉 12일차 · 재개봉 3일차
 
-    /** KOBIS의 NEW는 "처음 나옴"이 아니라 "전날 순위에 없던 영화" (api-spec A1, P114 실측) */
+    // KOBIS의 NEW는 "처음 나옴"이 아니라 "전날 순위에 없던 영화" (실제 응답으로 확인)
     public boolean isNewEntry() {
         return "NEW".equals(rankOldAndNew);
     }
 
-    /** CSS 클래스 이름: new · up · down · same */
+    // CSS 클래스 이름 : new · up · down · same
     public String getChangeKind() {
         if (isNewEntry()) {
             return "new";
@@ -57,7 +55,7 @@ public class BoxOfficeRow {
         }
     }
 
-    /** 기호를 읽지 못하는 화면 읽기 프로그램용 */
+    // 기호를 읽지 못하는 화면 읽기 프로그램용 글자
     public String getChangeLabel() {
         switch (getChangeKind()) {
             case "new":

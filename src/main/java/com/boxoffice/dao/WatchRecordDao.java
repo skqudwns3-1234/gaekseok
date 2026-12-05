@@ -13,17 +13,15 @@ import com.boxoffice.dto.WatchPage;
 import com.boxoffice.dto.WatchRecord;
 import com.boxoffice.dto.WatchRow;
 
-/**
- * watch_records (05_watch-wish). 연결은 서비스에서 받는다.
- * 한 건을 읽고 고치고 지우는 SQL에는 모두 회원 조건이 있다 — 남의 번호를 넣으면 0줄이다 (BR-14).
- */
+// watch_records 테이블 DAO : 연결은 서비스에서 받음
+// 한 건을 읽고 고치고 지우는 SQL에는 모두 회원 조건 : 남의 번호를 넣으면 0줄 (BR-14)
 public class WatchRecordDao {
 
     private static final String SAME_DAY =
             "SELECT COUNT(*) FROM watch_records WHERE member_id = ? AND movie_cd = ? AND watched_on = ? AND record_id <> ?";
     private static final String INSERT =
             "INSERT INTO watch_records (member_id, movie_cd, watched_on, rating, review) VALUES (?, ?, ?, ?, ?)";
-    // 영화는 바꾸지 않는다 (BR-12)
+    // 영화는 바꾸지 않음 (BR-12)
     private static final String UPDATE =
             "UPDATE watch_records SET watched_on = ?, rating = ?, review = ? WHERE record_id = ? AND member_id = ?";
     private static final String DELETE = "DELETE FROM watch_records WHERE record_id = ? AND member_id = ?";
@@ -32,7 +30,7 @@ public class WatchRecordDao {
             + "FROM watch_records r JOIN movies m ON m.movie_cd = r.movie_cd WHERE r.record_id = ? AND r.member_id = ?";
     private static final String COUNT =
             "SELECT COUNT(*) AS total, COUNT(DISTINCT movie_cd) AS movies FROM watch_records WHERE member_id = ?";
-    // has_day — stored는 MySQL 예약어라 이름으로 못 쓴다
+    // 별칭 has_day : stored는 MySQL 예약어라 이름으로 못 씀
     private static final String LIST =
             "SELECT r.record_id, r.movie_cd, r.watched_on, r.rating, r.review, m.movie_nm, m.open_dt, d.rank_no, "
             + "EXISTS (SELECT 1 FROM daily_box_offices x WHERE x.target_dt = r.watched_on) AS has_day "
@@ -44,7 +42,7 @@ public class WatchRecordDao {
             "SELECT watched_on, rating FROM watch_records WHERE member_id = ? AND movie_cd = ? "
             + "ORDER BY watched_on DESC, record_id DESC LIMIT 1";
 
-    /** 그날 그 영화의 기록이 이미 있는가. 수정할 때는 자기 번호(exceptId)를 뺀다 */
+    // 그날 그 영화의 기록이 이미 있는지 확인 : 수정할 때는 자기 번호(exceptId)를 뺌
     public boolean existsSameDay(Connection conn, int memberId, String movieCd, LocalDate day, int exceptId) throws SQLException {
         try (PreparedStatement ps = conn.prepareStatement(SAME_DAY)) {
             ps.setInt(1, memberId);
@@ -69,7 +67,7 @@ public class WatchRecordDao {
         }
     }
 
-    /** @return 고친 줄 수. 없거나 남의 것이면 0 */
+    // 기록 수정 : 고친 줄 수 반환, 없거나 남의 것이면 0
     public int update(Connection conn, WatchRecord r) throws SQLException {
         try (PreparedStatement ps = conn.prepareStatement(UPDATE)) {
             ps.setObject(1, r.getWatchedOn());
@@ -81,7 +79,7 @@ public class WatchRecordDao {
         }
     }
 
-    /** @return 지운 줄 수. 없거나 남의 것이면 0 */
+    // 기록 삭제 : 지운 줄 수 반환, 없거나 남의 것이면 0
     public int delete(Connection conn, int memberId, int recordId) throws SQLException {
         try (PreparedStatement ps = conn.prepareStatement(DELETE)) {
             ps.setInt(1, recordId);
@@ -90,7 +88,7 @@ public class WatchRecordDao {
         }
     }
 
-    /** 없거나 남의 것이면 null */
+    // 내 기록 한 건 조회 : 없거나 남의 것이면 null
     public WatchRecord findMine(Connection conn, int memberId, int recordId) throws SQLException {
         try (PreparedStatement ps = conn.prepareStatement(FIND_MINE)) {
             ps.setInt(1, recordId);
@@ -113,7 +111,7 @@ public class WatchRecordDao {
         }
     }
 
-    /** 기록 수와 서로 다른 영화 수를 page에 담는다 */
+    // 기록 수와 서로 다른 영화 수를 page에 담기
     public void count(Connection conn, int memberId, WatchPage page) throws SQLException {
         try (PreparedStatement ps = conn.prepareStatement(COUNT)) {
             ps.setInt(1, memberId);
@@ -125,7 +123,7 @@ public class WatchRecordDao {
         }
     }
 
-    /** 관람일 최신순. 같은 날이면 나중에 적은 것이 먼저 (Y5) */
+    // 기록 목록 조회 : 관람일 최신순, 같은 날이면 나중에 적은 것이 먼저
     public List<WatchRow> findAll(Connection conn, int memberId, int limit, int offset) throws SQLException {
         List<WatchRow> rows = new ArrayList<>();
         try (PreparedStatement ps = conn.prepareStatement(LIST)) {
@@ -151,7 +149,7 @@ public class WatchRecordDao {
         return rows;
     }
 
-    /** 그 영화의 내 기록 수와 마지막 관람을 my에 담는다 */
+    // 그 영화의 내 기록 수와 마지막 관람을 my에 담기
     public void fillMine(Connection conn, int memberId, String movieCd, MyMovie my) throws SQLException {
         try (PreparedStatement ps = conn.prepareStatement(COUNT_OF_MOVIE)) {
             ps.setInt(1, memberId);

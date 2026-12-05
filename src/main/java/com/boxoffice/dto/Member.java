@@ -1,11 +1,11 @@
 package com.boxoffice.dto;
 
-/** members 한 줄 (04_member). 비밀번호 해시가 들어 있으므로 화면·세션으로 내보내지 않는다 — 그때는 LoginMember */
+// members 한 줄 : 비밀번호 해시가 들어 있으므로 화면·세션으로 내보내지 않음 (그때는 LoginMember 사용)
 public class Member {
 
     private int memberId;
     private String loginId;
-    private String passwordHash;  // jBCrypt 60자. 원문은 어디에도 두지 않는다
+    private String passwordHash;  // jBCrypt 60자, 원본 비밀번호는 어디에도 두지 않음
     private String nickname;
     private String role;  // USER · ADMIN
 

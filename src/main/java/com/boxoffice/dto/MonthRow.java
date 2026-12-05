@@ -3,7 +3,7 @@ package com.boxoffice.dto;
 import java.time.LocalDate;
 import java.time.YearMonth;
 
-/** 통계의 한 달 (09_stats) — 그달 박스오피스 10위 안 관객 합 */
+// 통계의 한 달 : 그달 박스오피스 10위 안 관객 합
 public class MonthRow {
 
     private YearMonth month;
@@ -11,15 +11,15 @@ public class MonthRow {
     private long audience;
     private LocalDate firstDay;  // 그달 저장된 첫날
     private LocalDate lastDay;  // 그달 저장된 마지막 날
-    private double width;  // 막대 폭(%) — 가장 많은 달이 100
-    private boolean withYear;  // 자료가 두 해 이상이면 이름에 연도를 붙인다 (09 U1)
+    private double width;  // 막대 폭(%) : 가장 많은 달이 100
+    private boolean withYear;  // 자료가 두 해 이상이면 이름에 연도를 붙임
 
-    /** 저장된 날이 하나도 없는 달 — 앞뒤 달 사이에 끼어 있어 줄로만 보인다 (09 U2) */
+    // 저장된 날이 하나도 없는 달 : 앞뒤 달 사이에 끼어 있어 줄로만 표시
     public boolean isMissing() {
         return days == 0;
     }
 
-    /** "8월", 두 해 이상이면 "2025.12" */
+    // 달 이름 : "8월", 두 해 이상이면 "2025.12"
     public String getLabel() {
         return withYear ? String.format("%d.%02d", month.getYear(), month.getMonthValue()) : month.getMonthValue() + "월";
     }
@@ -32,7 +32,7 @@ public class MonthRow {
         return String.format("%,d", audience);
     }
 
-    /** 다 찬 달은 "31일", 덜 찬 달은 "12.01까지 · 1일치" (V3) */
+    // 일수 글자 : 다 찬 달은 "31일", 덜 찬 달은 "12.01까지 · 1일치"
     public String getDaysText() {
         if (isMissing()) {
             return "자료 없음";

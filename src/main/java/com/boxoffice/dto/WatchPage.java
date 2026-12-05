@@ -3,7 +3,7 @@ package com.boxoffice.dto;
 import java.util.ArrayList;
 import java.util.List;
 
-/** 관람 기록 목록 화면 하나 (05_watch-wish) */
+// 관람 기록 목록 화면 하나
 public class WatchPage {
 
     public static final int PAGE_SIZE = 20;
@@ -17,7 +17,7 @@ public class WatchPage {
         return Math.max(1, (total + PAGE_SIZE - 1) / PAGE_SIZE);
     }
 
-    /** 화면에 놓을 쪽 번호 — 영화 찾기와 같은 규칙 */
+    // 화면에 놓을 쪽 번호 : 영화 찾기와 같은 규칙
     public List<Integer> getPages() {
         return MovieListPage.pages(page, getLastPage());
     }

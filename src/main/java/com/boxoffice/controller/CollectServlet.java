@@ -17,11 +17,10 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
 
-/**
- * 박스오피스 수집 화면 (01_collect, FR-01).
- * 관리자(ADMIN) 확인은 LoginFilter가 먼저 한다 (04_member).
- * GET은 현황·폼·기록, POST는 기간 검사 → 수집 → redirect (새로고침해도 다시 수집하지 않게 — PRG, EX-23).
- */
+// 박스오피스 수집 화면 : /admin/collect (FR-01)
+// 관리자(ADMIN) 확인은 LoginFilter가 먼저 처리
+// GET은 현황·폼·기록 표시, POST는 기간 검사 → 수집 → redirect
+// redirect하는 이유 : 새로고침해도 다시 수집하지 않도록 (PRG, EX-23)
 @WebServlet("/admin/collect")
 public class CollectServlet extends HttpServlet {
 
@@ -31,13 +30,15 @@ public class CollectServlet extends HttpServlet {
     private static final String FLASH_RESULT = "collectResult";
     private static final String FLASH_ERROR = "collectError";
 
-    // 요청마다 달라지는 값을 두지 않는 객체라 필드로 둔다 (Servlet 하나를 여러 요청이 같이 씀)
+    // 서비스 객체 : 요청마다 바뀌는 값이 없어 필드로 한 번만 생성 (서블릿 하나를 여러 요청이 같이 사용)
     private final transient CollectService service = new CollectService();
 
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
+        // 1. redirect 전에 세션에 담아 둔 수집 결과 꺼내기
         moveFlash(request);
+        // 2. 현황·폼·기록을 담아 collect.jsp로 포워딩
         show(request, response);
     }
 
@@ -45,15 +46,17 @@ public class CollectServlet extends HttpServlet {
     protected void doPost(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
 
+        // 1. 기간 파라미터 검사
         LocalDate from = readDate(request, "from", "fromError", "시작일");
         LocalDate to = readDate(request, "to", "toError", "종료일");
         if (from == null || to == null || !isValidPeriod(request, from, to)) {
-            // 잘못된 입력은 저장한 것이 없으므로 redirect하지 않고 입력값을 그대로 둔 채 다시 보여 준다 (EX-05)
+            // 잘못된 입력 : 저장한 것이 없으므로 redirect하지 않고 입력값을 그대로 둔 채 다시 표시 (EX-05)
             response.setStatus(HttpServletResponse.SC_BAD_REQUEST);
             show(request, response);
             return;
         }
 
+        // 2. 수집 실행 후 결과를 세션에 담기 : redirect 뒤의 화면에서 한 번 보여 주기 위함
         HttpSession session = request.getSession();
         try {
             CollectResult result = service.collect(from, to);
@@ -63,12 +66,15 @@ public class CollectServlet extends HttpServlet {
                 flash(session, FLASH_RESULT, result);
             }
         } catch (SQLException e) {
+            // DB 오류 : 이미 저장된 날짜는 그대로 남음
             log("[수집] DB 오류로 멈춤: " + e.getMessage(), e);
             flash(session, FLASH_ERROR, "DB 오류로 수집을 끝내지 못했어요. 저장된 날짜는 그대로 있어요.");
         }
+        // 3. 수집 화면으로 redirect
         response.sendRedirect(request.getContextPath() + "/admin/collect");
     }
 
+    // 수집 화면 표시 : 받을 수 있는 기간, 현황, 최근 기록을 담아 포워딩
     private void show(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
         LocalDate last = CollectService.lastDay();
         request.setAttribute("firstDay", CollectService.FIRST_DAY.toString());
@@ -87,16 +93,17 @@ public class CollectServlet extends HttpServlet {
         request.getRequestDispatcher("/WEB-INF/views/admin/collect.jsp").forward(request, response);
     }
 
-    /** 수집하는 동안 다른 탭에서 로그아웃했으면 담을 세션이 없다 — 수집은 끝났고 기록은 DB에 있으므로 그냥 넘어간다 (W3) */
+    // 결과를 세션에 담기 : 수집 중 다른 탭에서 로그아웃했으면 세션이 없음
+    // 수집은 끝났고 기록은 DB에 있으므로 그냥 넘어감
     private static void flash(HttpSession session, String name, Object value) {
         try {
             session.setAttribute(name, value);
         } catch (IllegalStateException e) {
-            // 세션이 이미 없어짐. redirect하면 LoginFilter가 로그인 화면으로 보낸다
+            // 세션이 이미 없어짐 : redirect하면 LoginFilter가 로그인 화면으로 보냄
         }
     }
 
-    /** redirect 전에 세션에 담아 둔 결과를 한 번만 꺼내 쓴다 */
+    // redirect 전에 세션에 담아 둔 결과를 한 번만 꺼내 사용
     private void moveFlash(HttpServletRequest request) {
         HttpSession session = request.getSession(false);
         if (session == null) {
@@ -108,6 +115,7 @@ public class CollectServlet extends HttpServlet {
         }
     }
 
+    // 날짜 파라미터 읽기 : 비었거나 날짜가 아니면 오류 문구를 담고 null
     private LocalDate readDate(HttpServletRequest request, String name, String errorName, String label) {
         String value = request.getParameter(name);
         if (value == null || value.isBlank()) {
@@ -122,7 +130,7 @@ public class CollectServlet extends HttpServlet {
         }
     }
 
-    /** 2025-01-01 ≤ 시작일 ≤ 종료일 ≤ 받을 수 있는 마지막 날, 최대 31일 (BR-02·03) */
+    // 기간 검사 : 2025-01-01 ≤ 시작일 ≤ 종료일 ≤ 받을 수 있는 마지막 날, 최대 31일 (BR-02, BR-03)
     private boolean isValidPeriod(HttpServletRequest request, LocalDate from, LocalDate to) {
         LocalDate last = CollectService.lastDay();
         boolean inRange = true;
@@ -149,6 +157,7 @@ public class CollectServlet extends HttpServlet {
         return true;
     }
 
+    // 종료일이 너무 늦을 때 문구 : 어제면 낮 12시 안내, 그 뒤면 집계 전 안내
     private String tooLateMessage(LocalDate to, LocalDate last) {
         boolean isYesterday = to.equals(LocalDate.now(CollectService.SEOUL).minusDays(1));
         return isYesterday

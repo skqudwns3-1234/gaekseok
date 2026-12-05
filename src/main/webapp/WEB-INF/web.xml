@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!--
-  배포 설명서 (0-6). Servlet·Filter 등록은 지금처럼 @WebServlet·@WebFilter 주석으로 하고,
-  이 파일에는 주석으로 할 수 없는 "오류가 났을 때 보여 줄 화면"만 적는다.
+  배포 설명서 : 서블릿·필터 등록은 @WebServlet, @WebFilter 어노테이션으로 하고,
+  이 파일에는 어노테이션으로 할 수 없는 "오류가 났을 때 보여 줄 화면"과 세션 설정만 적음
 
-  metadata-complete="false" — 반드시 false. true면 Tomcat이 @WebServlet·@WebFilter를 읽지 않아
-  홈 주소와 인코딩 필터가 모두 사라진다 (0-6 V1).
+  metadata-complete="false" : 반드시 false, true면 Tomcat이 @WebServlet, @WebFilter를 읽지 않아
+  홈 주소와 인코딩 필터가 모두 사라짐
 -->
 <web-app xmlns="https://jakarta.ee/xml/ns/jakartaee"
          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
@@ -15,8 +15,10 @@
     <display-name>객석</display-name>
 
     <!--
-      세션 쿠키 (04_member, L6). HttpOnly — 스크립트가 세션 번호를 읽지 못하게,
-      SameSite=Lax — 다른 사이트의 폼이 보낸 POST에는 쿠키가 붙지 않게, COOKIE — 주소에 세션 번호를 붙이지 않게.
+      세션 쿠키 설정
+      HttpOnly : 스크립트가 세션 번호를 읽지 못하도록
+      SameSite=Lax : 다른 사이트의 폼이 보낸 POST에는 쿠키가 붙지 않도록
+      COOKIE : 주소에 세션 번호를 붙이지 않도록
     -->
     <session-config>
         <session-timeout>30</session-timeout>
@@ -31,16 +33,16 @@
     </session-config>
 
     <!--
-      오류 화면 (R1, EX-22). Tomcat 기본 오류 화면은 서버 버전과 (예외일 때) 스택 트레이스를 보여 주므로
-      모든 오류를 사이트 모양의 error.jsp 하나로 보낸다. 상태 코드(404·500 …)는 그대로 유지된다.
-      주의: Servlet이 setStatus(500)만 하고 직접 forward하는 경우(홈 DB 오류)는 여기로 오지 않는다 —
-      sendError()나 잡지 않은 예외일 때만 온다.
+      오류 화면 (EX-22) : Tomcat 기본 오류 화면은 서버 버전과 (예외일 때) 스택 트레이스를 보여 주므로
+      모든 오류를 사이트 모양의 error.jsp 하나로 보냄, 상태 코드(404, 500 …)는 그대로 유지
+      주의 : 서블릿이 setStatus(500)만 하고 직접 forward하는 경우(홈 DB 오류)는 여기로 오지 않음
+      sendError()나 잡지 않은 예외일 때만 옴
     -->
     <error-page>
         <error-code>400</error-code>
         <location>/WEB-INF/views/error.jsp</location>
     </error-page>
-    <!-- 권한 없음 (EX-14, 01_collect) -->
+    <!-- 권한 없음 (EX-14) -->
     <error-page>
         <error-code>403</error-code>
         <location>/WEB-INF/views/error.jsp</location>
@@ -57,7 +59,7 @@
         <error-code>500</error-code>
         <location>/WEB-INF/views/error.jsp</location>
     </error-page>
-    <!-- Servlet·JSP가 잡지 않은 예외 — 화면에는 500으로 나간다 -->
+    <!-- 서블릿·JSP가 잡지 않은 예외 : 화면에는 500으로 나감 -->
     <error-page>
         <exception-type>java.lang.Throwable</exception-type>
         <location>/WEB-INF/views/error.jsp</location>

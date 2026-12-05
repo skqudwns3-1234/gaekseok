@@ -3,9 +3,7 @@ package com.boxoffice.dto;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 
-/**
- * 지금 DB에 저장된 양 — 수집 화면 맨 위 숫자 4개. 01_collect.
- */
+// 지금 DB에 저장된 양 : 수집 화면 맨 위 숫자 4개
 public class CollectStatus {
 
     private int days;  // 저장한 날

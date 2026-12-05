@@ -3,10 +3,8 @@ package com.boxoffice.dto;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 
-/**
- * 영화 상세의 흥행 추이 한 줄 (03_movies).
- * 10위 안에 있던 하루이거나, 그 사이 10위 밖이던 기간(gap)이다 (EX-12).
- */
+// 영화 상세의 흥행 추이 한 줄
+// 10위 안에 있던 하루이거나, 그 사이 10위 밖이던 기간(gap) (EX-12)
 public class TrendRow {
 
     private static final DateTimeFormatter DAY = DateTimeFormatter.ofPattern("yyyy.MM.dd");
@@ -16,15 +14,15 @@ public class TrendRow {
     private int audiCnt;
     private int audiAcc;
     private int scrnCnt;
-    private String dayText;  // 12일차 · 개봉 전 상영
-    private long nth;  // 며칠째. 개봉 전이면 0 이하 (06_compare)
+    private String dayText;  // 예) 12일차 · 개봉 전 상영
+    private long nth;  // 며칠째, 개봉 전이면 0 이하
 
     private boolean gap;
     private LocalDate gapTo;
     private int gapDays;
-    private boolean unknown;  // 기간 안에 저장되지 않은 날이 있음 — 10위 밖이었는지 알 수 없다
+    private boolean unknown;  // 기간 안에 저장되지 않은 날이 있음 : 10위 밖이었는지 알 수 없음
 
-    /** 10위 밖이던 기간. from·to 모두 포함 */
+    // 10위 밖이던 기간 : from·to 모두 포함
     public static TrendRow gap(LocalDate from, LocalDate to, int days, boolean unknown) {
         TrendRow row = new TrendRow();
         row.gap = true;

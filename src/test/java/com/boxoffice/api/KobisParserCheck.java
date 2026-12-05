@@ -13,11 +13,10 @@ import org.json.JSONObject;
 import com.boxoffice.dto.DailyBoxOffice;
 import com.boxoffice.dto.Movie;
 
-/**
- * KOBIS 파싱·호출 실패 확인 (01_collect). Eclipse에서 Run As → Java Application.
- * 저장해 둔 샘플 응답(src/test/resources/kobis)을 조금씩 망가뜨려 본다. DB는 쓰지 않는다.
- * 호출 실패는 가짜 키로만 일으키고, 메시지에 그 키가 나오지 않는지 본다 (X1).
- */
+// KOBIS 파싱·호출 실패 확인
+// 실행 : Eclipse에서 Run As → Java Application
+// 저장해 둔 샘플 응답(src/test/resources/kobis)을 조금씩 망가뜨려 확인, DB는 쓰지 않음
+// 호출 실패는 가짜 키로만 일으키고, 메시지에 그 키가 나오지 않는지 확인
 public class KobisParserCheck {
 
     private static final LocalDate DAY = LocalDate.of(2026, 11, 22);
@@ -94,14 +93,14 @@ public class KobisParserCheck {
         System.out.println(failures == 0 ? "== 모두 통과 ==" : "== 실패 " + failures + "개 ==");
     }
 
-    /** 주소·키를 바꿔 부르는 클라이언트 */
+    // 주소·키를 바꿔 부르는 클라이언트
     private static class Client extends KobisClient {
         Client(String baseUrl, String key) {
             super(baseUrl, key);
         }
     }
 
-    /** 정해진 본문을 돌려주는 클라이언트 */
+    // 정해진 본문을 돌려주는 클라이언트
     private static class Body extends KobisClient {
         private final String body;
 

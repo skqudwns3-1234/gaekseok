@@ -6,11 +6,9 @@ import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * 수집 한 번의 결과. 01_collect.
- * redirect 뒤 화면에 한 번 보여 주려고 세션에 잠깐 담기므로 Serializable로 둔다.
- * 실패 이유에는 우리가 정한 문구만 넣는다 — KOBIS 호출 예외의 원래 메시지에는 인증키가 들어갈 수 있다 (X1).
- */
+// 수집 한 번의 결과
+// redirect 뒤 화면에 한 번 보여 주려고 세션에 잠깐 담으므로 Serializable
+// 실패 이유에는 정해 둔 문구만 넣음 : KOBIS 호출 예외의 원래 메시지에는 인증키가 들어갈 수 있음
 public class CollectResult implements Serializable {
 
     private static final long serialVersionUID = 1L;
@@ -50,12 +48,12 @@ public class CollectResult implements Serializable {
         failedDetails++;
     }
 
-    /** 연결·키·거절처럼 다른 날짜를 불러도 똑같이 실패할 문제가 있었음 (02_boxoffice E3) */
+    // 연결·키·거절처럼 다른 날짜를 불러도 똑같이 실패할 문제가 있었음
     public void setKobisDown(boolean kobisDown) {
         this.kobisDown = kobisDown;
     }
 
-    /** 연결이 이어서 끊겨 남은 상세를 시도하지 않았음 (R5) */
+    // 연결이 이어서 끊겨 남은 상세를 시도하지 않았음
     public void setDetailsStopped(boolean detailsStopped) {
         this.detailsStopped = detailsStopped;
     }
@@ -112,7 +110,7 @@ public class CollectResult implements Serializable {
         return notTriedDays;
     }
 
-    /** 도중에 멈춘 이유. 끝까지 했으면 null */
+    // 도중에 중단된 이유 : 끝까지 했으면 null
     public String getStopReason() {
         return stopReason;
     }
@@ -121,7 +119,7 @@ public class CollectResult implements Serializable {
         return failures;
     }
 
-    /** 수집 기록(collect_logs.message)에 남길 요약. 문제가 없으면 null */
+    // 수집 기록(collect_logs.message)에 남길 요약 : 문제가 없으면 null
     public String toLogMessage() {
         StringBuilder sb = new StringBuilder();
         if (stopReason != null) {

@@ -12,13 +12,13 @@ import java.util.List;
 import com.boxoffice.dto.LongRunRow;
 import com.boxoffice.dto.MonthRow;
 
-/** 통계 (09_stats). 모두 읽기만 한다. 장르 합계는 ReportDao.findPublicGenres를 같이 쓴다 */
+// 통계를 읽는 DAO : 모두 읽기만, 장르 합계는 ReportDao.findPublicGenres를 같이 사용
 public class StatsDao {
 
     private static final String MONTHS =
             "SELECT DATE_FORMAT(target_dt, '%Y-%m') AS ym, COUNT(DISTINCT target_dt) AS days, SUM(audi_cnt) AS audience, "
             + "MIN(target_dt) AS first_day, MAX(target_dt) AS last_day FROM daily_box_offices GROUP BY DATE_FORMAT(target_dt, '%Y-%m') ORDER BY ym";
-    /** 같은 일수면 누적 관객이 많은 순 → 제목 → 코드 (V7) */
+    // 같은 일수면 누적 관객이 많은 순 → 제목 → 코드
     private static final String LONG_RUN =
             "SELECT d.movie_cd, m.movie_nm, m.open_dt, COUNT(*) AS days, MIN(d.target_dt) AS first_day, MAX(d.target_dt) AS last_day, "
             + "MAX(d.audi_acc) AS acc, (SELECT MIN(x.target_dt) FROM daily_box_offices x WHERE x.movie_cd = d.movie_cd) AS first_top "

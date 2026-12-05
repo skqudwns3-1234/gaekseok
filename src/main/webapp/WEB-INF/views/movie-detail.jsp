@@ -1,9 +1,9 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 <%@ taglib prefix="c" uri="jakarta.tags.core" %>
 <%--
-  영화 상세 + 흥행 추이 (03_movies, FR-07, 시안 MovieDetail3). MovieDetailServlet이 넘겨주는 값:
-    detail(MovieDetailPage) — DB를 읽었을 때만 / my(MyMovie) — 로그인했을 때만 (05) / dbError — 못 읽었을 때만
-  차트는 assets/js/trend.js가 아래 표(#trend)를 읽어 그린다 — 값을 두 번 만들지 않고, 차트가 안 떠도 표는 보인다 (F7).
+  영화 상세 + 흥행 추이 화면 (FR-07) : MovieDetailServlet이 넘겨주는 값
+    detail(MovieDetailPage) : DB를 읽었을 때만 / my(MyMovie) : 로그인했을 때만 / dbError : 못 읽었을 때만
+  차트는 assets/js/trend.js가 아래 표(#trend)를 읽어 그림 : 값을 두 번 만들지 않고, 차트가 안 떠도 표는 표시
 --%>
 <c:set var="ctx" value="${pageContext.request.contextPath}" />
 <jsp:include page="/WEB-INF/views/common/header.jsp">
@@ -65,7 +65,7 @@
         <div class="gs-cols">
         <section aria-labelledby="trendTitle">
         <h2 class="gs-section-title" id="trendTitle">흥행 추이</h2>
-        <%-- 탭과 차트는 trend.js가 켠다. 스크립트나 차트가 안 되면 표만 보인다 (M20) --%>
+        <%-- 탭과 차트는 trend.js가 켬 : 스크립트나 차트가 안 되면 표만 표시 --%>
         <div class="gs-tabs" role="tablist" aria-labelledby="trendTitle" id="trendTabs" hidden>
           <button type="button" role="tab" id="tabChart" aria-controls="panelChart" aria-selected="true">차트</button>
           <button type="button" role="tab" id="tabTable" aria-controls="panelTable" aria-selected="false" tabindex="-1">표</button>
@@ -114,7 +114,7 @@
         </section>
         </div>
       </div>
-      <%-- defer: 화면을 먼저 그리고, 적힌 순서대로 실행한다. 차트를 못 받아도 trend.js는 돈다 --%>
+      <%-- defer : 화면을 먼저 그리고 적힌 순서대로 실행, 차트를 못 받아도 trend.js는 실행 --%>
       <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js" defer></script>
       <script src="${ctx}/assets/js/form-lock.js?v=1201a" defer></script>
       <script src="${ctx}/assets/js/trend.js?v=1201a" defer></script>

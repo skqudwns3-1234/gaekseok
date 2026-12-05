@@ -24,13 +24,11 @@ import com.boxoffice.dto.MovieSearch;
 import com.boxoffice.dto.TrendRow;
 import com.boxoffice.util.DBUtil;
 
-/**
- * 흥행 비교 (06_compare, FR-08). 개봉한 날(또는 이번 재개봉 첫날)을 1일차로 맞춰 2~3편을 나란히 놓는다.
- * 저장된 자료만 읽는다.
- */
+// 흥행 비교 서비스 (FR-08) : 개봉한 날(또는 이번 재개봉 첫날)을 1일차로 맞춰 2~3편을 나란히 배치
+// 저장된 자료만 조회
 public class CompareService {
 
-    /** 가로축은 여기까지 (H5) */
+    // 가로축 끝 일차
     static final int MAX_NTH = 60;
     private static final int[] NTH_ROWS = {1, 3, 7, 14, 30};
     private static final int MAX_CODES_LENGTH = 200;
@@ -60,7 +58,7 @@ public class CompareService {
         return page;
     }
 
-    /** 주소의 codes를 다듬는다 — 숫자 8자리만, 겹치는 것은 한 번만, 순서는 그대로 (EX-10) */
+    // 주소의 codes 정리 : 숫자 8자리만, 겹치는 것은 한 번만, 순서는 그대로 (EX-10)
     static List<String> cleanCodes(String codesParam) {
         Set<String> codes = new LinkedHashSet<>();
         String text = codesParam == null ? "" : codesParam;
@@ -80,7 +78,7 @@ public class CompareService {
         int over = 0;
         for (String code : cleanCodes(codesParam)) {
             if (page.isFull()) {
-                over++;  // 버릴 영화는 읽지 않는다 (V4)
+                over++;  // 버릴 영화는 조회하지 않음
                 continue;
             }
             Movie movie = movieDao.findByCode(conn, code);
@@ -107,7 +105,7 @@ public class CompareService {
         }
     }
 
-    /** DB 없이 확인할 수 있게 나눔 (src/test) */
+    // 확인용 : DB 없이 계산만 확인할 수 있게 나눔 (src/test)
     static CompareMovie toMovie(Movie movie, List<TrendRow> days, List<LocalDate> stored, LocalDate latest) {
         MovieDetailPage detail = MovieService.build(movie, days, stored, latest);
         CompareMovie m = new CompareMovie(movie);
@@ -116,7 +114,7 @@ public class CompareService {
         m.setReissue(detail.isReissue());
         m.setMilestones(MilestoneRule.of(detail.getTrend()));
 
-        // 두 번 재개봉했으면 마지막 재개봉만 — 앞의 것과 N일차가 겹치기 때문 (H6)
+        // 두 번 재개봉했으면 마지막 재개봉만 : 앞의 것과 N일차가 겹치기 때문
         TrendRow last = days.get(days.size() - 1);
         LocalDate start = last.getDay().minusDays(last.getNth() - 1);
         m.setStartDay(start);
@@ -165,7 +163,7 @@ public class CompareService {
         page.setResults(movieDao.search(conn, search, MAX_RESULTS, 0));
     }
 
-    /** 예시 3줄 (H11) — 모두 저장된 자료에서 뽑는다. 두 편이 안 되는 줄은 빠진다 */
+    // 예시 3줄 : 모두 저장된 자료에서 뽑음, 두 편이 안 되는 줄은 제외
     private void addExamples(ComparePage page, Connection conn, LocalDate latest) throws SQLException {
         List<MovieRow> top = new ArrayList<>();
         for (BoxOfficeRow row : boxOfficeDao.findByDate(conn, latest)) {
@@ -236,7 +234,8 @@ public class CompareService {
         return row;
     }
 
-    /** 돌파까지 걸린 날 한 줄. 아무도 못 넘은 기준이면 null. 가장 빠른 값을 굵게 — 재개봉작은 빼고 고른다 */
+    // 돌파까지 걸린 날 한 줄 : 아무도 못 넘은 기준이면 null
+    // 가장 빠른 값을 굵게 표시, 재개봉작은 빼고 고름
     private static CompareRow mileRow(ComparePage page, int index) {
         CompareRow row = new CompareRow(page.getMovies().get(0).getMilestones().get(index).getLevelText());
         boolean any = false;
@@ -256,7 +255,7 @@ public class CompareService {
         }
         if (best != null) {
             for (CompareRow.Cell cell : row.getCells()) {
-                // 같은 일차면 둘 다
+                // 같은 일차면 둘 다 굵게
                 cell.setBest(best.getText().equals(cell.getText()));
             }
         }

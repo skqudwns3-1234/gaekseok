@@ -6,10 +6,10 @@ import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.List;
 
-/** 내 취향 리포트 화면 하나 (08_report, FR-15). ReportRule이 채운다 */
+// 내 취향 리포트 화면 하나 (FR-15) : ReportRule이 채움
 public class ReportPage {
 
-    /** 서로 다른 영화가 이만큼 있어야 만든다 (BR-10, RQ15) */
+    // 서로 다른 영화가 이만큼 있어야 리포트를 만듦 (BR-10)
     public static final int MIN_MOVIES = 5;
 
     private static final DateTimeFormatter DAY = DateTimeFormatter.ofPattern("yyyy.MM.dd");
@@ -29,13 +29,13 @@ public class ReportPage {
     private int noDirector;  // 감독 정보 없는 영화 수
     private LocalDate publicFrom;  // 대중을 본 기간
     private LocalDate publicTo;
-    private boolean wholePeriod;  // 관람한 기간에 수집한 자료가 없어 수집 전체와 비교했나
+    private boolean wholePeriod;  // 관람한 기간에 수집한 자료가 없어 수집 전체와 비교했는지
 
     public boolean isEnough() {
         return movieCount >= MIN_MOVIES;
     }
 
-    /** 70% 이상 · 40~69% · 40% 미만 (R5) */
+    // 겹치는 정도 문구 : 70% 이상 · 40~69% · 40% 미만
     public String getMatchText() {
         if (match >= 70) {
             return "대중과 많이 겹쳐요";

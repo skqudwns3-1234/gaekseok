@@ -15,7 +15,7 @@ import com.boxoffice.dto.DailyBoxOffice;
 import com.boxoffice.dto.Milestone;
 import com.boxoffice.dto.TrendRow;
 
-/** daily_box_offices (01_collect·02_boxoffice). 연결은 서비스에서 받는다 */
+// daily_box_offices 테이블 DAO : 연결은 서비스에서 받음
 public class BoxOfficeDao {
 
     private static final String EXISTS = "SELECT COUNT(*) FROM daily_box_offices WHERE target_dt = ?";
@@ -30,7 +30,7 @@ public class BoxOfficeDao {
             + "(SELECT MIN(target_dt) FROM daily_box_offices), (SELECT MAX(target_dt) FROM daily_box_offices), "
             + "(SELECT COUNT(*) FROM movies), (SELECT COUNT(*) FROM movies WHERE detail_loaded = FALSE)";
 
-    // first_dt: 저장된 자료에서 그 영화가 처음 10위에 든 날 (BR-06). 공동 순위는 매출 많은 순 (BR-01, E6)
+    // first_dt : 저장된 자료에서 그 영화가 처음 10위에 든 날 (BR-06), 공동 순위는 매출 많은 순 (BR-01)
     private static final String FIND_BY_DATE =
             "SELECT d.rank_no, d.rank_inten, d.rank_old_and_new, d.audi_cnt, d.audi_inten, d.audi_acc, d.scrn_cnt, "
             + "m.movie_cd, m.movie_nm, m.open_dt, "
@@ -47,7 +47,7 @@ public class BoxOfficeDao {
     private static final String BY_MOVIE =
             "SELECT target_dt, rank_no, audi_cnt, audi_acc, scrn_cnt FROM daily_box_offices WHERE movie_cd = ? ORDER BY target_dt";
 
-    /** 이미 받은 날짜인가. 한 날짜의 10줄은 한 트랜잭션이라 한 줄이라도 있으면 다 있는 것 (D3) */
+    // 이미 받은 날짜인지 확인 : 한 날짜의 10줄은 한 트랜잭션이라 한 줄이라도 있으면 다 있는 것
     public boolean existsDate(Connection conn, LocalDate day) throws SQLException {
         try (PreparedStatement ps = conn.prepareStatement(EXISTS)) {
             ps.setObject(1, day);
@@ -81,7 +81,7 @@ public class BoxOfficeDao {
         }
     }
 
-    /** 그날 순위표. 자료가 없으면 빈 목록 */
+    // 그날 순위표 조회 : 자료가 없으면 빈 목록
     public List<BoxOfficeRow> findByDate(Connection conn, LocalDate day) throws SQLException {
         List<BoxOfficeRow> rows = new ArrayList<>();
         try (PreparedStatement ps = conn.prepareStatement(FIND_BY_DATE)) {
@@ -107,17 +107,17 @@ public class BoxOfficeDao {
         return rows;
     }
 
-    /** 저장된 가장 이른 날. 하나도 없으면 null */
+    // 저장된 가장 이른 날 조회 : 하나도 없으면 null
     public LocalDate findFirstDay(Connection conn) throws SQLException {
         return day(conn, FIRST_DAY);
     }
 
-    /** 저장된 가장 최근 날. 하나도 없으면 null */
+    // 저장된 가장 최근 날 조회 : 하나도 없으면 null
     public LocalDate findLastDay(Connection conn) throws SQLException {
         return day(conn, LAST_DAY);
     }
 
-    /** from~to 중 저장된 날 */
+    // from~to 중 저장된 날 조회
     public List<LocalDate> findDays(Connection conn, LocalDate from, LocalDate to) throws SQLException {
         List<LocalDate> days = new ArrayList<>();
         try (PreparedStatement ps = conn.prepareStatement(DAYS)) {
@@ -132,7 +132,7 @@ public class BoxOfficeDao {
         return days;
     }
 
-    /** 그 영화가 10위 안에 든 날, until까지 이른 날부터 (03_movies F9) */
+    // 그 영화가 10위 안에 든 날 조회 : until까지, 이른 날부터
     public List<LocalDate> findTopDays(Connection conn, String movieCd, LocalDate until) throws SQLException {
         List<LocalDate> days = new ArrayList<>();
         try (PreparedStatement ps = conn.prepareStatement(TOP_DAYS)) {
@@ -147,7 +147,7 @@ public class BoxOfficeDao {
         return days;
     }
 
-    /** 그 영화의 흥행 추이, 이른 날부터 (03_movies) */
+    // 그 영화의 흥행 추이 조회 : 이른 날부터
     public List<TrendRow> findByMovie(Connection conn, String movieCd) throws SQLException {
         List<TrendRow> rows = new ArrayList<>();
         try (PreparedStatement ps = conn.prepareStatement(BY_MOVIE)) {
@@ -167,10 +167,11 @@ public class BoxOfficeDao {
         return rows;
     }
 
-    /** 관객 기준을 최근에 넘은 영화 코드, 최근 것부터 (06_compare) */
+    // 관객 기준을 최근에 넘은 영화 코드 조회 : 최근 것부터
     public List<String> findRecentPassed(Connection conn, int limit) throws SQLException {
         List<String> codes = new ArrayList<>();
-        // 전날 줄이 있고 그 사이에 기준을 넘은 줄 (BR-09). 기준은 Milestone.LEVELS의 정수라 입력이 들어가지 않는다
+        // 전날 줄이 있고 그 사이에 기준을 넘은 줄 (BR-09)
+        // 기준은 Milestone.LEVELS의 정수라 사용자 입력이 들어가지 않음
         StringBuilder passed = new StringBuilder();
         for (int level : Milestone.LEVELS) {
             passed.append(passed.length() == 0 ? "" : " OR ").append("(p.audi_acc < ").append(level).append(" AND d.audi_acc >= ").append(level).append(")");

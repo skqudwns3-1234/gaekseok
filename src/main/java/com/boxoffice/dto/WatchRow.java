@@ -4,7 +4,7 @@ import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 
-/** 관람 기록 목록 한 줄 (05_watch-wish) */
+// 관람 기록 목록 한 줄
 public class WatchRow {
 
     private static final DateTimeFormatter DAY = DateTimeFormatter.ofPattern("yyyy.MM.dd");
@@ -16,9 +16,9 @@ public class WatchRow {
     private LocalDate watchedOn;
     private BigDecimal rating;
     private String review;  // 없으면 null
-    private Integer rank;  // 관람한 날의 순위. 10위 밖이거나 자료가 없으면 null
-    private boolean stored;  // 관람한 날의 박스오피스를 받아 두었는가
-    private String releaseText;  // 개봉 12일차 · 개봉 전 상영. 알 수 없으면 null
+    private Integer rank;  // 관람한 날의 순위, 10위 밖이거나 자료가 없으면 null
+    private boolean stored;  // 관람한 날의 박스오피스를 받아 두었는지
+    private String releaseText;  // 예) 개봉 12일차 · 개봉 전 상영, 알 수 없으면 null
 
     public String getYearText() {
         return openDt == null ? "미상" : String.valueOf(openDt.getYear());
@@ -28,7 +28,7 @@ public class WatchRow {
         return DAY.format(watchedOn);
     }
 
-    /** FR-18 — "개봉 54일차 · 그날 2위". 10위 밖과 자료 없음을 나눠 적는다 */
+    // 관람 시점 글자 (FR-18) : 예) "개봉 54일차 · 그날 2위", 10위 밖과 자료 없음을 나눠 적음
     public String getWhenText() {
         String rankText = rank != null ? "그날 " + rank + "위" : stored ? "그날 10위 밖" : "순위 자료 없음";
         return releaseText == null ? rankText : releaseText + " · " + rankText;

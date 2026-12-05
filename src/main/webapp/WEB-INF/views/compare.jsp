@@ -1,9 +1,9 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 <%@ taglib prefix="c" uri="jakarta.tags.core" %>
 <%--
-  흥행 비교 (06_compare, FR-08, 시안 Compare3·CompareEmpty3). CompareServlet이 넘겨주는 값:
-    cmp(ComparePage) — DB를 읽었을 때만 / dbError — 못 읽었을 때만
-  고른 영화는 주소(codes)에만 있다. 차트는 assets/js/compare.js가 아래 전체 표(#allDays)를 읽어 그린다.
+  흥행 비교 화면 (FR-08) : CompareServlet이 넘겨주는 값
+    cmp(ComparePage) : DB를 읽었을 때만 / dbError : 못 읽었을 때만
+  고른 영화는 주소(codes)에만 있음, 차트는 assets/js/compare.js가 아래 전체 표(#allDays)를 읽어 그림
 --%>
 <c:set var="ctx" value="${pageContext.request.contextPath}" />
 <jsp:include page="/WEB-INF/views/common/header.jsp">
@@ -106,7 +106,7 @@
               <a href="${ctx}/compare?codes=${cmp.codes}&amp;metric=cnt"<c:if test="${cmp.metric eq 'cnt'}"> class="on" aria-current="true"</c:if>>그날 관객</a>
               <a href="${ctx}/compare?codes=${cmp.codes}&amp;metric=rank"<c:if test="${cmp.metric eq 'rank'}"> class="on" aria-current="true"</c:if>>순위</a>
             </nav>
-            <%-- 차트는 compare.js가 켠다. 스크립트나 차트가 안 되면 아래 표만 보인다 --%>
+            <%-- 차트는 compare.js가 켬 : 스크립트나 차트가 안 되면 아래 표만 표시 --%>
             <div id="chartBox" hidden>
               <div class="gs-chart"><canvas id="cmpChart" data-metric="${cmp.metric}" role="img" aria-label="개봉 N일차별 ${cmp.metricText} 비교 차트. 같은 값이 아래 표에 있어요."></canvas></div>
               <p class="gs-legend">빈 곳: <c:out value="${cmp.blankText}" /> / 60일차까지</p>

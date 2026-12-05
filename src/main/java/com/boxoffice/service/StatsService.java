@@ -12,7 +12,7 @@ import com.boxoffice.dto.MonthRow;
 import com.boxoffice.dto.StatsPage;
 import com.boxoffice.util.DBUtil;
 
-/** 통계 (09_stats, FR-16). 저장된 자료만 읽고 계산은 StatsRule에 맡긴다 */
+// 통계 서비스 (FR-16) : 저장된 자료만 읽고 계산은 StatsRule이 담당
 public class StatsService {
 
     private final StatsDao statsDao = new StatsDao();
@@ -23,7 +23,7 @@ public class StatsService {
         try (Connection conn = DBUtil.getConnection()) {
             List<MonthRow> months = statsDao.findMonths(conn);
             if (months.isEmpty()) {
-                return page;  // 자료 0일 (G1)
+                return page;  // 자료 0일
             }
             months = StatsRule.fill(months);
             StatsRule.widths(months);

@@ -23,7 +23,7 @@
 | dao | `BoxOfficeDao`·`MovieDao` 더함 | 그날 10줄(공동 순위는 매출순, 처음 10위에 든 날 함께), 저장된 첫날·끝날, 1위의 장르·감독 |
 | dto | `BoxOfficeRow`·`BoxOfficePage`·`FillResult` (새) | 화면 한 줄 / 화면 전체 / 받은 결과 |
 | controller | `HomeServlet` 바꿈 · `BoxOfficeServlet` (새, `/boxoffice`) | 서비스 호출 → `box` 또는 `dbError` → forward |
-| 지움 (E10) | `DbStatus` · `TableInfo` · `DbStatusDao` | 0단계 DB 확인 (커밋 `4a6bb26`에 남음) |
+| 지움 (E10) | `DbStatus` · `TableInfo` · `DbStatusDao` | 0단계 DB 확인 (커밋 `d4a094c`에 남음) |
 
 - 고른 날짜를 보여 줄 수 없을 때: **기본 화면**(홈·날짜 없음)은 저장된 가장 최근 날 + 안내 / **사람이 고른 날짜**는 그 날짜 그대로 빈 상태(이전·다음으로 계속 움직일 수 있게)
 - 이상한 날짜·범위 밖은 400이 아니라 볼 수 있는 날짜 + 안내 한 줄 (주소를 손으로 고쳐도 화면이 나옴)

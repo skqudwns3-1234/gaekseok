@@ -6,21 +6,19 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
 
-/**
- * 홈·날짜별 박스오피스 화면 하나에 필요한 것 (02_boxoffice). BoxOfficeService가 채운다.
- * rows가 비어 있으면 emptyTitle·emptyText를 보여 준다.
- */
+// 홈·날짜별 박스오피스 화면 하나에 필요한 값 : BoxOfficeService가 채움
+// rows가 비어 있으면 emptyTitle·emptyText를 표시
 public class BoxOfficePage {
 
     private static final DateTimeFormatter DAY = DateTimeFormatter.ofPattern("yyyy.MM.dd");
     private static final DateTimeFormatter DAY_OF_WEEK = DateTimeFormatter.ofPattern("yyyy.MM.dd (E)", Locale.KOREAN);
     private static final DateTimeFormatter MONTH_DAY = DateTimeFormatter.ofPattern("MM.dd");
 
-    private LocalDate day;  // 보여 주는 날짜. 저장된 자료가 하나도 없으면 null
-    private LocalDate firstDay;  // 볼 수 있는 가장 이른 날 (E2)
+    private LocalDate day;  // 보여 주는 날짜, 저장된 자료가 하나도 없으면 null
+    private LocalDate firstDay;  // 볼 수 있는 가장 이른 날
     private LocalDate lastDay;  // 볼 수 있는 마지막 날
     private LocalDate latestStored;  // 저장된 가장 최근 날
-    private String notice;  // 고른 날짜와 다른 날짜를 보여 줄 때의 안내. 없으면 null
+    private String notice;  // 고른 날짜와 다른 날짜를 보여 줄 때의 안내, 없으면 null
     private String emptyTitle;
     private String emptyText;
 
@@ -29,8 +27,8 @@ public class BoxOfficePage {
     private List<String> topGenres = new ArrayList<>();
     private List<BoxOfficeRow> entered = new ArrayList<>();  // 전날 10위 밖 → 오늘 10위 안
     private List<BoxOfficeRow> left = new ArrayList<>();  // 전날 10위 안 → 오늘 10위 밖
-    private List<MilestoneNews> news = new ArrayList<>();  // 최근 관객 돌파, 홈에서만 (06_compare)
-    private boolean comparable;  // 전날 자료가 있어 비교할 수 있는가
+    private List<MilestoneNews> news = new ArrayList<>();  // 최근 관객 돌파, 홈에서만
+    private boolean comparable;  // 전날 자료가 있어 비교할 수 있는지
 
     // ---------- 화면 글자 ----------
 
@@ -58,7 +56,7 @@ public class BoxOfficePage {
         return latestStored == null ? "" : DAY.format(latestStored);
     }
 
-    /** 이전 날. 더 갈 수 없으면 null */
+    // 이전 날 : 더 갈 수 없으면 null
     public String getPrevIso() {
         LocalDate prev = previousDay();
         return prev == null ? null : prev.toString();
@@ -69,7 +67,7 @@ public class BoxOfficePage {
         return prev == null ? "" : MONTH_DAY.format(prev);
     }
 
-    /** 다음 날. 더 갈 수 없으면 null */
+    // 다음 날 : 더 갈 수 없으면 null
     public String getNextIso() {
         LocalDate next = nextDay();
         return next == null ? null : next.toString();
@@ -88,7 +86,7 @@ public class BoxOfficePage {
         return day == null || !day.isBefore(lastDay) ? null : day.plusDays(1);
     }
 
-    /** 1위. 없으면 null */
+    // 1위 : 없으면 null
     public BoxOfficeRow getTop() {
         return rows.isEmpty() ? null : rows.get(0);
     }

@@ -11,10 +11,9 @@ import com.boxoffice.dto.MovieListPage;
 import com.boxoffice.dto.MovieSearch;
 import com.boxoffice.dto.TrendRow;
 
-/**
- * 영화 찾기·상세 규칙 확인 (03_movies). Eclipse에서 Run As → Java Application.
- * DB를 쓰지 않으므로 몇 번이든 다시 돌릴 수 있다.
- */
+// 영화 찾기·상세 규칙 확인
+// 실행 : Eclipse에서 Run As → Java Application
+// DB를 쓰지 않으므로 몇 번이든 다시 실행 가능
 public class MovieCheck {
 
     private static int failures = 0;
@@ -103,7 +102,7 @@ public class MovieCheck {
         return p.getSearch().getGenre() + " " + p.getSearch().getNation() + " " + p.getSearch().getYear();
     }
 
-    /** F9 재개봉 기준일 */
+    // 재개봉 기준일
     private static void reissue() {
         LocalDate a = d("2026-01-25");
         check("M17 한 번만 들었으면 그날", start(a, all()).equals(a));
@@ -138,7 +137,7 @@ public class MovieCheck {
         LocalDate latest = d("2026-11-30");
         MovieDetailPage edge = page("2005-11-10", latest, all(), "2026-01-25 8 1 1 1", "2026-02-25 8 1 1 1", "2026-03-29 8 1 1 1");
         check("M17 추이도 30일 쉬면 그대로, 31일이면 새로", text(edge, "2026-02-25").equals("32일차") && text(edge, "2026-03-29").equals("1일차"));
-        // 이터널 선샤인 모양
+        // 이터널 선샤인과 같은 모양
         MovieDetailPage p = page("2005-11-10", latest, all(), "2026-01-25 8 4700 573000 100", "2026-01-26 10 2100 575000 90", "2026-11-27 10 2500 609000 120", "2026-11-29 8 5126 614784 130", "2026-11-30 9 1711 616495 105");
         check("M17 11-30은 재개봉 4일차 " + p.getHeroDayText(), "재개봉 4일차".equals(p.getHeroDayText()) && p.isReissue());
         check("M17 추이의 01-26은 2일차, 11-27은 1일차", text(p, "2026-01-26").equals("2일차") && text(p, "2026-11-27").equals("1일차"));

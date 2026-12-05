@@ -8,21 +8,19 @@ import java.util.function.Predicate;
 
 import com.boxoffice.dto.Share;
 
-/**
- * 장르 비율 — 08 취향 리포트와 09 통계가 같이 쓴다 (P159). DB를 쓰지 않는 계산만 한다.
- * 관객은 SQL에서 이미 그 영화의 장르 수로 나눠 더해 온다 (BR-10). 장르 없는 영화는 빈 글자 키로 온다.
- */
+// 장르 비율 계산 : 취향 리포트와 통계가 같이 사용, DB 없이 계산만 함
+// 관객은 SQL에서 이미 그 영화의 장르 수로 나눠 더해 옴 (BR-10), 장르 없는 영화는 빈 글자 키
 public final class GenreShare {
 
     static final String UNKNOWN = "미상";
     static final String REST = "그 밖";
-    /** 이 비율(%) 아래인 장르는 "그 밖" 한 줄로 합친다 (08 R6, 09 V5) */
+    // 이 비율(%) 아래인 장르는 "그 밖" 한 줄로 합침
     static final double SHOW_PERCENT = 3;
 
     private GenreShare() {
     }
 
-    /** 장르 → 비율(0~1). 빈 글자 키는 미상. 합이 0이면 모두 0 */
+    // 장르 → 비율(0~1) : 빈 글자 키는 미상, 합이 0이면 모두 0
     static Map<String, Double> fractions(Map<String, Double> audience) {
         double total = 0;
         for (double v : audience.values()) {
@@ -36,7 +34,7 @@ public final class GenreShare {
         return share;
     }
 
-    /** show에 맞는 줄은 그대로, 나머지는 "그 밖 N개" 한 줄로 합쳐 맨 끝에 둔다. rows는 이미 정렬돼 있어야 한다 */
+    // show에 맞는 줄은 그대로, 나머지는 "그 밖 N개" 한 줄로 합쳐 맨 끝에 둠 : rows는 이미 정렬돼 있어야 함
     static List<Share> foldRest(List<Share> rows, Predicate<Share> show) {
         List<Share> shown = new ArrayList<>();
         double count = 0;
@@ -59,7 +57,7 @@ public final class GenreShare {
         return shown;
     }
 
-    /** 합친 줄 수 — foldRest가 만든 "그 밖" 줄에서 */
+    // 합친 줄 수 : foldRest가 만든 "그 밖" 줄에서 꺼냄
     static int restCount(List<Share> rows) {
         if (rows.isEmpty()) {
             return 0;

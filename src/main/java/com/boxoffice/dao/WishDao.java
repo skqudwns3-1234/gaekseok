@@ -10,13 +10,13 @@ import java.util.List;
 
 import com.boxoffice.dto.WishRow;
 
-/** wishes (05_watch-wish). (회원, 영화)가 키라 한 영화를 두 번 담을 수 없다 */
+// wishes 테이블 DAO : (회원, 영화)가 키라 한 영화를 두 번 담을 수 없음
 public class WishDao {
 
     private static final String INSERT = "INSERT INTO wishes (member_id, movie_cd) VALUES (?, ?)";
     private static final String DELETE = "DELETE FROM wishes WHERE member_id = ? AND movie_cd = ?";
     private static final String EXISTS = "SELECT COUNT(*) FROM wishes WHERE member_id = ? AND movie_cd = ?";
-    // 기준일(latest)은 한 번만 구하고, 영화마다 기준일·7일 전·마지막 10위 날의 값을 하위 질의로 읽는다 (07)
+    // 기준일(latest)은 한 번만 구하고, 영화마다 기준일·7일 전·마지막 10위 날의 값을 하위 질의로 읽음
     private static final String LIST =
             "SELECT w.movie_cd, m.movie_nm, m.open_dt, MAX(d.audi_acc) AS acc, MAX(d.target_dt) AS last_top, b.latest, "
             + "(SELECT n.rank_no FROM daily_box_offices n WHERE n.movie_cd = w.movie_cd AND n.target_dt = b.latest) AS now_rank, "
@@ -40,7 +40,7 @@ public class WishDao {
         }
     }
 
-    /** @return 지운 줄 수. 담지 않았으면 0 */
+    // 찜 삭제 : 지운 줄 수 반환, 담지 않았으면 0
     public int delete(Connection conn, int memberId, String movieCd) throws SQLException {
         try (PreparedStatement ps = conn.prepareStatement(DELETE)) {
             ps.setInt(1, memberId);
@@ -60,7 +60,7 @@ public class WishDao {
         }
     }
 
-    /** 최근에 담은 순. 종료 임박 판단 재료도 같이 (07) */
+    // 찜 목록 조회 : 최근에 담은 순, 종료 임박 판단 재료도 같이
     public List<WishRow> findAll(Connection conn, int memberId) throws SQLException {
         List<WishRow> rows = new ArrayList<>();
         try (PreparedStatement ps = conn.prepareStatement(LIST)) {
